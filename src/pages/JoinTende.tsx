@@ -1,3 +1,5 @@
+import { useFormFeedback } from "@/hooks/useFormFeedback";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -8,6 +10,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import { Callout, ContentBand, ImageTextRow, PageHeading } from "@/components/InstitutionalLayout";
 
 const JoinTende = () => {
+  const a11y = useFormFeedback();
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
@@ -21,8 +24,9 @@ const JoinTende = () => {
   const update = (field: string, value: string) =>
     setForm((prev) => ({ ...prev, [field]: value }));
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!a11y.validate(e.currentTarget)) return;
 
     const trimmedName = form.fullName.trim();
     const trimmedEmail = form.email.trim();
@@ -66,9 +70,11 @@ const JoinTende = () => {
         extra: { location: form.location.trim() || undefined },
       });
 
+      a11y.setStatus("We have received your details and will be in touch.");
       setSubmitted(true);
       toast({ title: "Welcome to Tende.", description: "Check your inbox for a confirmation." });
     } catch {
+      a11y.setStatus("Something went wrong. Please try again.");
       toast({ title: "Something went wrong. Please try again.", variant: "destructive" });
     } finally {
       setLoading(false);
@@ -86,6 +92,7 @@ const JoinTende = () => {
       </ContentBand>
 
       <ContentBand tone="tint">
+        <div aria-live="polite">{submitted && a11y.feedback}</div>
         <div className="mx-auto max-w-2xl">
           {submitted ? (
             <ScrollReveal>
@@ -100,21 +107,23 @@ const JoinTende = () => {
             </ScrollReveal>
           ) : (
             <ScrollReveal>
-              <form onSubmit={handleSubmit} className="rounded-md border border-border bg-background p-8 md:p-12">
+              <form noValidate onSubmit={handleSubmit} className="rounded-md border border-border bg-background p-8 md:p-12">
                 <h2 className="font-heading text-2xl font-bold text-foreground md:text-3xl">
                   Tell us about yourself
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  All fields marked with * are required.
+                  Fields marked (required) are required.
                 </p>
 
                 <div className="mt-8 space-y-6">
                   <div>
                     <Label htmlFor="fullName" className="text-sm font-semibold text-foreground">
-                      Full Name *
+                      Full Name (required)
                     </Label>
                     <Input
                       id="fullName"
+                      autoComplete="name"
+                      {...a11y.field("fullName")}
                       value={form.fullName}
                       onChange={(e) => update("fullName", e.target.value)}
                       placeholder="Your full name"
@@ -122,14 +131,17 @@ const JoinTende = () => {
                       required
                       className="mt-1.5"
                     />
+                    {a11y.error("fullName")}
                   </div>
 
                   <div>
                     <Label htmlFor="email" className="text-sm font-semibold text-foreground">
-                      Email Address *
+                      Email Address (required)
                     </Label>
                     <Input
                       id="email"
+                      autoComplete="email"
+                      {...a11y.field("email")}
                       type="email"
                       value={form.email}
                       onChange={(e) => update("email", e.target.value)}
@@ -138,6 +150,7 @@ const JoinTende = () => {
                       required
                       className="mt-1.5"
                     />
+                    {a11y.error("email")}
                   </div>
 
                   <div>
@@ -146,12 +159,16 @@ const JoinTende = () => {
                     </Label>
                     <Input
                       id="phone"
+                      autoComplete="tel"
+                      {...a11y.field("phone")}
+                      type="tel"
                       value={form.phone}
                       onChange={(e) => update("phone", e.target.value)}
                       placeholder="+1 or +234..."
                       maxLength={30}
                       className="mt-1.5"
                     />
+                    {a11y.error("phone")}
                   </div>
 
                   <div>
@@ -184,17 +201,18 @@ const JoinTende = () => {
                   </div>
                 </div>
 
-                <button
+                <Button
                   type="submit"
                   disabled={loading}
                   className="mt-8 w-full rounded-md border-2 border-secondary bg-secondary px-8 py-3 font-body text-sm font-semibold text-secondary-foreground transition-all duration-300 disabled:opacity-50"
                 >
                   {loading ? "Submitting..." : "Join the Tende Community"}
-                </button>
+                </Button>
 
                 <p className="mt-4 text-center text-xs text-muted-foreground">
                   Your information is kept private and will only be used to connect you with the Tende community.
                 </p>
+                {a11y.feedback}
               </form>
             </ScrollReveal>
           )}

@@ -1,3 +1,4 @@
+import { useFormFeedback } from "@/hooks/useFormFeedback";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Callout, ContentBand, TextCards, ImageTextRow, PageHeading } from "@/components/InstitutionalLayout";
@@ -6,11 +7,13 @@ import { volunteerUrl } from "@/lib/institutionalContent";
 import { toast } from "sonner";
 
 const Contact = () => {
+  const a11y = useFormFeedback();
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!a11y.validate(e.currentTarget)) return;
     setLoading(true);
     const res = await submitForm({
       formSource: "contact",
@@ -21,9 +24,11 @@ const Contact = () => {
     });
     setLoading(false);
     if (!res.ok) {
+      a11y.setStatus("Something went wrong. Please try again.");
       toast.error("Something went wrong. Please try again.");
       return;
     }
+    a11y.setStatus("Thank you for your message. We will respond shortly.");
     toast.success("Thank you for your message. We will respond shortly.");
     setForm({ name: "", email: "", subject: "", message: "" });
   };
@@ -79,28 +84,34 @@ const Contact = () => {
           </div>
           <div>
             <h2 className="mb-6 font-heading text-2xl font-bold text-foreground">Get in Touch</h2>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form noValidate onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="contact-name" className="mb-1 block text-sm font-medium text-foreground">Full Name</label>
+                  <label htmlFor="contact-name" className="mb-1 block text-sm font-medium text-foreground">Full Name (required)</label>
                   <input
                     type="text"
                     required
                     id="contact-name"
+                    {...a11y.field("contact-name")}
+                    autoComplete="name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-all duration-300 input-gold-focus focus:outline-none"
                   />
+                  {a11y.error("contact-name")}
                 </div>
                 <div>
-                  <label htmlFor="contact-email" className="mb-1 block text-sm font-medium text-foreground">Email</label>
+                  <label htmlFor="contact-email" className="mb-1 block text-sm font-medium text-foreground">Email (required)</label>
                   <input
                     type="email"
                     required
                     id="contact-email"
+                    {...a11y.field("contact-email")}
+                    autoComplete="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-all duration-300 input-gold-focus focus:outline-none"
                   />
+                  {a11y.error("contact-email")}
                 </div>
                 <div>
                   <label htmlFor="contact-subject" className="mb-1 block text-sm font-medium text-foreground">Subject</label>
@@ -113,15 +124,17 @@ const Contact = () => {
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-message" className="mb-1 block text-sm font-medium text-foreground">Message</label>
+                  <label htmlFor="contact-message" className="mb-1 block text-sm font-medium text-foreground">Message (required)</label>
                   <textarea
                     rows={5}
                     required
                     id="contact-message"
+                    {...a11y.field("contact-message")}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-all duration-300 input-gold-focus focus:outline-none"
                   />
+                  {a11y.error("contact-message")}
                 </div>
                 <Button
                   type="submit"
@@ -130,6 +143,7 @@ const Contact = () => {
                 >
                   {loading ? "Sending..." : "Get in Touch"}
                 </Button>
+                {a11y.feedback}
               </form>
           </div>
         </div>
@@ -137,7 +151,7 @@ const Contact = () => {
 
       <ContentBand title="Enquiry Types" tone="muted">
         <TextCards items={[
-      { title: "Partnerships and Sponsorship", description: <>To discuss partnerships or sponsorship opportunities, email <a href="mailto:partnership@daughterofellen.org" className="text-secondary-text underline underline-offset-4">partnership@daughterofellen.org</a> with the subject line: Partnership Enquiry.</> },
+      { title: "Partnerships and Sponsorship", description: <>To discuss partnerships or sponsorship opportunities, email <a href="mailto:partnerships@daughterofellen.org" className="text-secondary-text underline underline-offset-4">partnerships@daughterofellen.org</a> with the subject line: Partnership Enquiry.</> },
       { title: "Speaker Nominations", description: <>To nominate a speaker or panelist for the inaugural conference, email <a href="mailto:info@daughterofellen.org" className="text-secondary-text underline underline-offset-4">info@daughterofellen.org</a> with the subject line: Speaker Nomination. Include the nominee's name, area of expertise or lived experience, and your reason for the nomination.</> },
       { title: "Media and Press", description: <>For media accreditation, press briefings, or interview requests, email <a href="mailto:program@daughterofellen.org" className="text-secondary-text underline underline-offset-4">program@daughterofellen.org</a> with the subject line: Media Request.</> },
       { title: "Volunteer Applications", description: <>To apply for a volunteer role, email <a href="mailto:info@daughterofellen.org" className="text-secondary-text underline underline-offset-4">info@daughterofellen.org</a> with the subject line: Volunteer Application, along with a brief description of your skills and area of interest. You can also <a href={volunteerUrl} target="_blank" rel="noopener noreferrer" className="text-secondary-text underline underline-offset-4">sign up to volunteer online</a>.</> },

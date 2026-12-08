@@ -4,121 +4,85 @@
 
 @layer base {
   :root {
-    --background: 37.500 44.444% 96.471%;
-    --foreground: 24.000 32.609% 18.039%;
-
-    --card: 30 25% 94%;
-    --card-foreground: 0 0% 10%;
-
-    --popover: 30 33% 96%;
-    --popover-foreground: 0 0% 10%;
-
-    --primary: 152.609 45.098% 20.000%;
-    --primary-foreground: 37.500 44.444% 96.471%;
-
-    --secondary: 39.021 56.972% 50.784%;
-    --secondary-foreground: 24.000 32.609% 18.039%;
-    --secondary-hover: 39 57% 44%;
-    --secondary-text: 37 60% 34%;
-
-    --muted: 30 15% 90%;
-    --muted-foreground: 146.667 15.976% 33.137%;
-
-    --accent: 37 55% 50%;
-    --accent-foreground: 30 33% 96%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 30 15% 85%;
-    --input: 30 15% 85%;
-    --ring: 37 55% 50%;
-
-    --radius: 0.5rem;
-    --lightbox: 150 30% 4%;
-    --lightbox-foreground: 0 0% 100%;
-    --authority: 152.609 45.098% 20%;
-    --authority-foreground: 37.5 44.444% 96.471%;
-    --tint: 150 32% 93%;
-
-    --gold: 39.021 56.972% 50.784%;
-    --gold-light: 37 65% 71%;
-    --gold-glow: 37 70% 55%;
-    --forest: 152.609 45.098% 20.000%;
-    --forest-light: 153.443 40.397% 29.608%;
-    --sage: 153.443 40.397% 29.608%;
-    --leaf: 152.079 41.224% 51.961%;
-    --mint: 145 45% 81%;
-    --cream: 37.500 44.444% 96.471%;
-    --cream-dark: 30 25% 90%;
-    --parchment: 40 40% 91%;
-    --ink: 24.000 32.609% 18.039%;
-    --mist: 147.000 9.346% 58.039%;
-
-    --sidebar-background: 30 33% 96%;
-    --sidebar-foreground: 153 44% 20%;
-    --sidebar-primary: 153 44% 20%;
-    --sidebar-primary-foreground: 30 33% 96%;
-    --sidebar-accent: 37 55% 50%;
-    --sidebar-accent-foreground: 30 33% 96%;
-    --sidebar-border: 30 15% 85%;
-    --sidebar-ring: 37 55% 50%;
+    --ocean: 197.586 56.863% 20.000%;
+    --copper: 21.212 41.079% 52.745%;
+    --copper-text: 21.573 45.178% 38.627%;
+    --mist: 192.632 16.379% 54.510%;
+    --mineral: 171.429 11.864% 88.431%;
+    --warm-white: 40.000 29.032% 93.922%;
+    --white: 0.000 0.000% 100.000%;
+    --background: var(--warm-white);
+    --foreground: var(--ocean);
+    --card: var(--mineral);
+    --card-foreground: var(--ocean);
+    --popover: var(--warm-white);
+    --popover-foreground: var(--ocean);
+    --primary: var(--ocean);
+    --primary-foreground: var(--white);
+    --secondary: var(--mineral);
+    --secondary-foreground: var(--ocean);
+    --secondary-hover: var(--ocean);
+    --secondary-text: var(--copper-text);
+    --muted: var(--mineral);
+    --muted-foreground: var(--ocean);
+    --accent: var(--mineral);
+    --accent-foreground: var(--ocean);
+    --destructive: var(--copper-text);
+    --destructive-foreground: var(--white);
+    --border: var(--mist);
+    --input: var(--ocean);
+    --ring: var(--copper);
+    --lightbox: var(--ocean);
+    --lightbox-foreground: var(--white);
+    --authority: var(--ocean);
+    --authority-foreground: var(--white);
+    --tint: var(--mineral);
+    --gold: var(--copper);
+    --gold-light: var(--mineral);
+    --gold-glow: var(--copper);
+    --forest: var(--ocean);
+    --forest-light: var(--ocean);
+    --sage: var(--ocean);
+    --leaf: var(--copper);
+    --mint: var(--mineral);
+    --cream: var(--white);
+    --cream-dark: var(--mineral);
+    --parchment: var(--mineral);
+    --ink: var(--ocean);
+    --sidebar-background: var(--warm-white);
+    --sidebar-foreground: var(--ocean);
+    --sidebar-primary: var(--ocean);
+    --sidebar-primary-foreground: var(--white);
+    --sidebar-accent: var(--mineral);
+    --sidebar-accent-foreground: var(--ocean);
+    --sidebar-border: var(--mist);
+    --sidebar-ring: var(--copper);
+    --radius: 0.375rem;
   }
 
   .dark {
-    --background: 150 30% 8%;
-    --foreground: 140 15% 85%;
-
-    --card: 150 25% 12%;
-    --card-foreground: 140 15% 85%;
-
-    --popover: 150 25% 12%;
-    --popover-foreground: 140 15% 85%;
-
-    --primary: 140 15% 85%;
-    --primary-foreground: 150 30% 8%;
-
-    --secondary: 37 40% 42%;
-    --secondary-foreground: 150 30% 8%;
-    --secondary-hover: 37 40% 36%;
-    --secondary-text: 39 57% 62%;
-
-    --muted: 150 20% 15%;
-    --muted-foreground: 140 10% 60%;
-
-    --accent: 37 40% 42%;
-    --accent-foreground: 150 30% 8%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 150 15% 18%;
-    --input: 150 15% 18%;
-    --ring: 37 40% 42%;
-
-    --tint: 150 24% 11%;
-    --gold: 37 40% 42%;
-    --gold-light: 37 35% 55%;
-    --gold-glow: 37 45% 48%;
-    --forest: 150 30% 8%;
-    --forest-light: 153 20% 30%;
-    --sage: 153 20% 25%;
-    --leaf: 152 35% 42%;
-    --mint: 145 30% 35%;
-    --cream: 140 15% 85%;
-    --cream-dark: 140 10% 70%;
-    --parchment: 40 20% 18%;
-    --ink: 140 15% 85%;
-    --mist: 150 10% 50%;
-
-    --sidebar-background: 150 30% 8%;
-    --sidebar-foreground: 140 15% 85%;
-    --sidebar-primary: 37 40% 42%;
-    --sidebar-primary-foreground: 150 30% 8%;
-    --sidebar-accent: 150 20% 15%;
-    --sidebar-accent-foreground: 140 15% 85%;
-    --sidebar-border: 150 15% 18%;
-    --sidebar-ring: 37 40% 42%;
+    --background: var(--ocean);
+    --foreground: var(--white);
+    --card: var(--ocean);
+    --card-foreground: var(--white);
+    --popover: var(--ocean);
+    --popover-foreground: var(--white);
+    --primary: var(--white);
+    --primary-foreground: var(--ocean);
+    --secondary: var(--mineral);
+    --secondary-foreground: var(--ocean);
+    --muted: var(--ocean);
+    --muted-foreground: var(--white);
+    --accent: var(--mineral);
+    --accent-foreground: var(--ocean);
+    --tint: var(--ocean);
+    --ink: var(--white);
+    --secondary-text: var(--white);
+    --input: var(--mist);
+    --sidebar-background: var(--ocean);
+    --sidebar-foreground: var(--white);
+    --sidebar-primary: var(--white);
+    --sidebar-primary-foreground: var(--ocean);
   }
 }
 
@@ -129,10 +93,13 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased;
+    font-size: 1.125rem;
+    line-height: 1.5;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+    font-weight: 600;
   }
 }
 
@@ -166,7 +133,7 @@
   }
 
   .page-hero-scrim {
-    background: linear-gradient(100deg, hsl(var(--authority) / 0.92) 0%, hsl(var(--authority) / 0.8) 50%, hsl(var(--authority) / 0.62) 100%);
+    background: linear-gradient(100deg, hsl(var(--authority) / 0.92) 0%, hsl(var(--authority) / 0.9) 50%, hsl(var(--authority) / 0.9) 100%);
   }
 
   .section-compact {
@@ -261,15 +228,59 @@
 }
 @layer base {
   * { letter-spacing: 0 !important; }
-  a:focus-visible, summary:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 2px; }
+  .bg-authority a:focus-visible, .bg-authority button:focus-visible, footer a:focus-visible { outline-color: hsl(var(--white)); }
   [id] { scroll-margin-top: 7rem; }
 }
 @layer components {
   .deco-orb { display: none; }
-  .hero-scrim { background: linear-gradient(100deg, hsl(var(--authority) / 0.9) 0%, hsl(var(--authority) / 0.78) 50%, hsl(var(--authority) / 0.6) 100%); }
+  .hero-scrim { background: hsl(var(--authority) / 0.35); }
+  .link-underline { position: relative; display: inline-block; font-weight: 600; text-decoration: none; padding-bottom: 0.2rem; }
+  .link-underline::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 1.5rem; background: hsl(var(--copper)); transition: width 200ms ease; }
+  .link-underline:hover::after, .group:hover .link-underline::after, .link-underline:focus-visible::after { width: 100%; }
+  .rule-copper { display: block; width: 3rem; height: 2px; background: hsl(var(--copper)); margin-bottom: 1.25rem; }
+  .photo-zoom { overflow: hidden; }
+  .photo-zoom img { transition: transform 250ms ease; }
+  .photo-zoom:hover img, .group:hover .photo-zoom img { transform: scale(1.03); }
   .gold-glow, .gold-glow-hover:hover { box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .motion-reveal { opacity: 1 !important; transform: none !important; }
+}
+
+@layer base {
+  html { scroll-padding-top: 7rem; }
+  :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid hsl(var(--copper)) !important;
+    outline-offset: 2px !important;
+  }
+  p { max-width: 68ch; margin-bottom: 1.5em; }
+  p:last-child { margin-bottom: 0; }
+  main :is(p, li) { font-size: 1.125rem; line-height: 1.5; }
+  main p a { text-decoration: underline; text-underline-offset: 0.2em; }
+  input, select, textarea { border-color: hsl(var(--input)); }
+  a { overflow-wrap: anywhere; }
+}
+@layer components {
+  .text-gradient-gold { background: none; -webkit-text-fill-color: currentColor; color: hsl(var(--secondary-text)); }
+  .gold-divider { background: hsl(var(--copper)); }
+  .glass-nav { background: hsl(var(--authority)); }
+}
+
+@layer base {
+  main :is(input, textarea, select) { font-size: 1.125rem; }
+  main p { text-align: left; }
+  a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+}
+@layer components {
+  .bg-authority .border-primary { border-color: hsl(var(--white)); color: hsl(var(--white)); }
+  .bg-authority .border-primary:hover { background: hsl(var(--white)); color: hsl(var(--ocean)); }
+  .bg-authority .bg-primary { background: hsl(var(--white)); color: hsl(var(--ocean)); }
+  .bg-authority .bg-primary:hover { background: hsl(var(--mineral)); color: hsl(var(--ocean)); }
+  .bg-authority .text-secondary { color: hsl(var(--white)); }
+  main button.bg-secondary, main a.bg-secondary { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+  main button.bg-secondary:hover, main a.bg-secondary:hover { background: hsl(var(--copper-text)); color: hsl(var(--white)); }
+  .bg-authority a.bg-secondary { background: hsl(var(--white)); color: hsl(var(--ocean)); }
+  .bg-authority a.bg-secondary:hover { background: hsl(var(--mineral)); color: hsl(var(--ocean)); }
 }

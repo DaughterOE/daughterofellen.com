@@ -43,6 +43,7 @@ const ctas = {
 } satisfies Record<string, PageCta>;
 
 export const pageConfig: Record<string, PageConfig> = {
+  "/accessibility": { hero: "about.hero", cta: ctas.contact, related: ["/contact", "/get-support", "/about"] },
   "/about": { hero: "about.hero", cta: ctas.partner, related: ["/founder", "/what-we-do", "/projects"] },
   "/founder": { hero: "founder.hero", cta: ctas.contact, related: ["/about", "/abuja-declaration", "/tende"] },
   "/about/founder": { hero: "founder.hero", cta: ctas.contact, related: ["/about", "/abuja-declaration", "/tende"] },

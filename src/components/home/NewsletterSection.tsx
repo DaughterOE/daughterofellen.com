@@ -1,15 +1,18 @@
 import { Button } from "@/components/ui/button";
+import { useFormFeedback } from "@/hooks/useFormFeedback";
 import { useState } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 import { toast } from "@/hooks/use-toast";
 import { submitForm } from "@/lib/submitForm";
 
 export const NewsletterForm = ({ className = "mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center" }: { className?: string }) => {
+  const a11y = useFormFeedback();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!a11y.validate(e.currentTarget)) return;
     setLoading(true);
     const res = await submitForm({
       formSource: "newsletter",
@@ -19,18 +22,23 @@ export const NewsletterForm = ({ className = "mt-8 flex flex-col items-center ga
     });
     setLoading(false);
     if (!res.ok) {
+      a11y.setStatus("Subscription failed. Please try again.");
       toast({ title: "Subscription failed", description: "Please try again.", variant: "destructive" });
       return;
     }
     toast({ title: "Subscribed", description: "Thank you for joining our mailing list." });
+    a11y.setStatus("Thank you for joining our mailing list.");
     setEmail("");
   };
 
   return (
-          <form onSubmit={handleSubmit} className={className}>
-            <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+          <form noValidate onSubmit={handleSubmit} className={`${className} flex-wrap items-end`}>
+            <div className="min-w-0 flex-1">
+            <label htmlFor="newsletter-email" className="mb-2 block text-base">Email address (required)</label>
             <input
               id="newsletter-email"
+              autoComplete="email"
+              {...a11y.field("newsletter-email")}
               type="email"
               required
               value={email}
@@ -38,6 +46,8 @@ export const NewsletterForm = ({ className = "mt-8 flex flex-col items-center ga
               placeholder="Enter your email address"
               className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-all duration-300 input-gold-focus focus:outline-none sm:max-w-sm"
             />
+            {a11y.error("newsletter-email")}
+            </div>
             <Button
               type="submit"
               disabled={loading}
@@ -45,6 +55,7 @@ export const NewsletterForm = ({ className = "mt-8 flex flex-col items-center ga
             >
               {loading ? "..." : "Subscribe"}
             </Button>
+            <div className="basis-full">{a11y.feedback}</div>
           </form>
   );
 };

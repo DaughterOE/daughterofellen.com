@@ -94,7 +94,7 @@ const MediaCard = ({ item }: { item: MediaFeature }) => {
           />
         ) : (
           <div className="flex aspect-[16/9] h-full w-full items-center justify-center bg-gradient-to-br from-forest to-forest-light">
-            <span className="font-heading text-2xl text-secondary">{meta.label}</span>
+            <span className="font-heading text-2xl text-secondary-text">{meta.label}</span>
           </div>
         )}
         <span className={`absolute left-3 top-3 inline-flex items-center gap-1 rounded-md px-3 py-1 text-xs font-semibold ${meta.badgeClass}`}>
@@ -103,7 +103,7 @@ const MediaCard = ({ item }: { item: MediaFeature }) => {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+        <p className="text-xs font-semibold uppercase tracking-wider text-secondary-text">
           {item.outlet_name}
         </p>
         <h3 className="mt-2 font-heading text-xl font-bold leading-snug text-foreground">
@@ -150,9 +150,9 @@ function renderButton(item: MediaFeature) {
     return (
       <div className="space-y-3">
         {ytId ? (
-          <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
+          <div className="aspect-video w-full overflow-hidden rounded-lg bg-authority">
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${ytId}`}
+              src={`https://www.youtube-nocookie.com/embed/${ytId}?cc_load_policy=1`}
               title={item.feature_title}
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -162,8 +162,7 @@ function renderButton(item: MediaFeature) {
           </div>
         ) : null}
         <a href={item.video_url} target="_blank" rel="noreferrer"
-          className={`${baseClasses} text-white`}
-          style={{ backgroundColor: "#FF0000" }}>
+          className={`${baseClasses} bg-primary text-primary-foreground hover:bg-copper-text hover:text-authority-foreground`}>
           Watch on YouTube
         </a>
       </div>

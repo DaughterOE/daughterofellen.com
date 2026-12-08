@@ -1,3 +1,4 @@
+import { useFormFeedback } from "@/hooks/useFormFeedback";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -7,19 +8,21 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
 const Auth = () => {
+  const a11y = useFormFeedback();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!a11y.validate(e.currentTarget)) return;
     setLoading(true);
     if (mode === "signin") {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       setLoading(false);
-      if (error) return toast.error(error.message);
+      if (error) { a11y.setStatus(error.message); return toast.error(error.message); }
       toast.success("Signed in");
       navigate("/admin/media");
     } else {
@@ -29,7 +32,7 @@ const Auth = () => {
         options: { emailRedirectTo: `${window.location.origin}/admin/media` },
       });
       setLoading(false);
-      if (error) return toast.error(error.message);
+      if (error) { a11y.setStatus(error.message); return toast.error(error.message); }
       toast.success("Account created. You may now sign in.");
       setMode("signin");
     }
@@ -43,18 +46,19 @@ const Auth = () => {
           <p className="mt-2 text-sm text-muted-foreground">
             Sign in to manage media features and view form submissions.
           </p>
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form noValidate onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+              <Label htmlFor="email">Email (required)</Label>
+              <Input autoComplete="email" {...a11y.field("email")} id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
             <div>
-              <Label htmlFor="password">Password</Label>
-              <Input id="password" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
+              <Label htmlFor="password">Password (required)</Label>
+              <Input autoComplete={mode === "signin" ? "current-password" : "new-password"} {...a11y.field("password")} id="password" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
             </div>
             <Button type="submit" disabled={loading} className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90">
               {loading ? "Please wait..." : mode === "signin" ? "Sign In" : "Create Account"}
             </Button>
+            {a11y.error("email")}{a11y.error("password")}{a11y.feedback}
           </form>
           <button
             type="button"

@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { useFormFeedback } from "@/hooks/useFormFeedback";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -24,6 +26,7 @@ const AWARENESS_OPTIONS = [
 ];
 
 const ConferenceRegistrationForm = () => {
+  const a11y = useFormFeedback();
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     fullName: "",
@@ -51,14 +54,19 @@ const ConferenceRegistrationForm = () => {
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!a11y.validate(e.currentTarget)) return;
 
     if (!form.confirmsAttendance) {
+      a11y.setStatus("Please confirm attendance.");
+      document.getElementById("confirmsAttendance")?.focus();
       toast({ title: "Please confirm physical attendance", variant: "destructive" });
       return;
     }
     if (form.categories.length === 0) {
+      a11y.setStatus("Please select at least one participation category.");
+      document.getElementById(`cat-${CATEGORIES[0]}`)?.focus();
       toast({ title: "Please select at least one participation category", variant: "destructive" });
       return;
     }
@@ -88,6 +96,7 @@ const ConferenceRegistrationForm = () => {
     setLoading(false);
 
     if (error) {
+      a11y.setStatus("Registration failed. Please try again later.");
       toast({ title: "Registration failed", description: "Please try again later.", variant: "destructive" });
       return;
     }
@@ -109,6 +118,7 @@ const ConferenceRegistrationForm = () => {
       },
     });
 
+    a11y.setStatus("Registration successful. Thank you.");
     toast({ title: "Registration Successful", description: "Thank you! A confirmation email has been sent." });
     setForm({
       fullName: "", email: "", phone: "", whatsapp: "", sameAsPhone: false,
@@ -129,21 +139,21 @@ const ConferenceRegistrationForm = () => {
         </ScrollReveal>
 
         <ScrollReveal delay={150}>
-          <form onSubmit={handleSubmit} className="mt-10 space-y-8">
+          <form noValidate onSubmit={handleSubmit} className="mt-10 space-y-8">
             {/* BASIC INFORMATION */}
             <div className="space-y-4">
               <h3 className="font-heading text-lg font-semibold text-foreground">Basic Information</h3>
               <div>
-                <Label htmlFor="fullName">Full Name *</Label>
-                <Input id="fullName" required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="mt-1" />
+                <Label htmlFor="fullName">Full Name (required)</Label>
+                <Input autoComplete="name" {...a11y.field("fullName")} id="fullName" required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="mt-1" />{a11y.error("fullName")}
               </div>
               <div>
-                <Label htmlFor="email">Email Address *</Label>
-                <Input id="email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="mt-1" />
+                <Label htmlFor="email">Email Address (required)</Label>
+                <Input autoComplete="email" {...a11y.field("email")} id="email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="mt-1" />{a11y.error("email")}
               </div>
               <div>
-                <Label htmlFor="phone">Phone Number (Call Line) *</Label>
-                <Input id="phone" type="tel" required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="mt-1" />
+                <Label htmlFor="phone">Phone Number (Call Line) (required)</Label>
+                <Input autoComplete="tel" {...a11y.field("phone")} id="phone" type="tel" required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="mt-1" />{a11y.error("phone")}
               </div>
               <div className="flex items-center gap-2">
                 <Checkbox
@@ -155,8 +165,8 @@ const ConferenceRegistrationForm = () => {
               </div>
               {!form.sameAsPhone && (
                 <div>
-                  <Label htmlFor="whatsapp">WhatsApp Number *</Label>
-                  <Input id="whatsapp" type="tel" required={!form.sameAsPhone} value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} className="mt-1" />
+                  <Label htmlFor="whatsapp">WhatsApp Number (required)</Label>
+                  <Input autoComplete="tel" {...a11y.field("whatsapp")} id="whatsapp" type="tel" required={!form.sameAsPhone} value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} className="mt-1" />{a11y.error("whatsapp")}
                 </div>
               )}
             </div>
@@ -186,7 +196,7 @@ const ConferenceRegistrationForm = () => {
                 </div>
               </div>
               {form.categories.includes("Other") && (
-                <Input placeholder="Please specify" value={form.otherCategory} onChange={(e) => setForm({ ...form, otherCategory: e.target.value })} className="mt-2" />
+                <div><Label htmlFor="other-category">Other participation category</Label><Input id="other-category" placeholder="Please specify" value={form.otherCategory} onChange={(e) => setForm({ ...form, otherCategory: e.target.value })} className="mt-2" /></div>
               )}
             </div>
 
@@ -205,7 +215,7 @@ const ConferenceRegistrationForm = () => {
                 </div>
               </div>
               {form.requiresSupport && (
-                <Input placeholder="Please describe your support needs" value={form.accessibilityDetails} onChange={(e) => setForm({ ...form, accessibilityDetails: e.target.value })} className="mt-2" />
+                <div><Label htmlFor="support-details">Support needs</Label><Input id="support-details" placeholder="Please describe your support needs" value={form.accessibilityDetails} onChange={(e) => setForm({ ...form, accessibilityDetails: e.target.value })} className="mt-2" /></div>
               )}
             </div>
 
@@ -221,7 +231,7 @@ const ConferenceRegistrationForm = () => {
                 ))}
               </div>
               {form.awareness === "Other" && (
-                <Input placeholder="Please specify" value={form.awarenessOther} onChange={(e) => setForm({ ...form, awarenessOther: e.target.value })} className="mt-2" />
+                <div><Label htmlFor="other-awareness">Other source</Label><Input id="other-awareness" placeholder="Please specify" value={form.awarenessOther} onChange={(e) => setForm({ ...form, awarenessOther: e.target.value })} className="mt-2" /></div>
               )}
             </div>
 
@@ -236,7 +246,7 @@ const ConferenceRegistrationForm = () => {
                   className="mt-0.5"
                 />
                 <Label htmlFor="confirmsAttendance" className="text-sm">
-                  I confirm that I will attend this webinar online on June 20th, 2026 at 3:00 PM WAT *
+                  I confirm that I will attend this webinar online on June 20th, 2026 at 3:00 PM WAT (required)
                 </Label>
               </div>
             </div>
@@ -264,13 +274,14 @@ const ConferenceRegistrationForm = () => {
               </div>
             </div>
 
-            <button
+            <Button
               type="submit"
               disabled={loading}
               className="w-full rounded-md bg-secondary px-10 py-4 font-body text-sm font-semibold text-secondary-foreground transition-all duration-300 disabled:opacity-50"
             >
               {loading ? "Submitting..." : "Register Now"}
-            </button>
+            </Button>
+            {a11y.feedback}
           </form>
         </ScrollReveal>
       </div>

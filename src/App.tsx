@@ -32,6 +32,7 @@ import AdminMedia from "./pages/AdminMedia";
 import AdminSubmissions from "./pages/AdminSubmissions";
 import Unsubscribe from "./pages/Unsubscribe";
 import NotFound from "./pages/NotFound";
+import Accessibility from "./pages/Accessibility";
 import AdminImages from "./pages/AdminImages";
 import { PageEnd } from "@/components/InstitutionalLayout";
 
@@ -45,7 +46,7 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <Navbar />
-        <div id="main-content" tabIndex={-1}>
+        <div>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/what-we-do" element={<WhatWeDo />} />
@@ -76,6 +77,7 @@ const App = () => (
           <Route path="/partner" element={<Partner />} />
           <Route path="/community" element={<Community />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/accessibility" element={<Accessibility />} />
           <Route path="/tende" element={<Tende />} />
           <Route path="/join-tende" element={<JoinTende />} />
           <Route path="/media" element={<Media />} />

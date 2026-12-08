@@ -42,7 +42,7 @@ const Index = () => <main>
         <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{brand.thesis}</p>
       </div>
       <div className="grid gap-8 md:grid-cols-3">
-        {foundations.map((item, i) => <article key={item.title} className="border-t-2 border-secondary pt-6">
+        {foundations.map((item, i) => <article key={item.title} className="border-t-2 border-copper pt-6">
           <span className="text-sm text-muted-foreground">0{i + 1}</span>
           <h3 className="mb-4 mt-3 font-heading text-2xl">{item.title}</h3>
           <p className="leading-relaxed text-muted-foreground">{item.description}</p>
@@ -53,40 +53,50 @@ const Index = () => <main>
 
   <UpcomingEventSection compact />
 
-  <section className="section-compact bg-card">
-    <div className="mx-auto max-w-6xl">
-      <SectionTitle>Find Your Pathway</SectionTitle>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-        {audiences.map(item => <Link key={item.path} to={item.path} className="group flex flex-col overflow-hidden rounded-md border border-border bg-background">
-          <img src={item.image} alt={item.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-          <div className="flex flex-1 flex-col border-t-2 border-secondary p-5">
-            <h3 className="font-heading text-xl leading-snug">{item.label}</h3>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{item.line}</p>
-            <span className="mt-4 inline-block text-sm font-semibold text-secondary-text underline-offset-4 group-hover:underline">Explore</span>
-          </div>
-        </Link>)}
+  <section className="section-compact bg-secondary">
+    <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">
+      <div>
+        <SectionTitle>Find Your Pathway</SectionTitle>
+        <figure className="photo-zoom rounded-md">
+          <img src={familyImg} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+        </figure>
       </div>
+      <ul className="divide-y divide-border border-y border-border self-center">
+        {audiences.map(item => <li key={item.path}>
+          <Link to={item.path} aria-label={`Explore ${item.label}`} className="group grid grid-cols-[4.5rem_1fr] items-center gap-5 py-6">
+            <span className="photo-zoom block rounded-sm"><img src={item.image} alt="" loading="lazy" className="aspect-square w-full object-cover" /></span>
+            <span>
+              <span className="block font-heading text-xl font-semibold leading-snug md:text-2xl">{item.label}</span>
+              <span className="mt-1 block text-base leading-relaxed text-muted-foreground">{item.line}</span>
+              <span className="link-underline mt-2 text-base text-secondary-text">Explore</span>
+            </span>
+          </Link>
+        </li>)}
+      </ul>
     </div>
   </section>
 
   <section className="section-compact bg-background">
     <div className="mx-auto max-w-6xl">
+      <span className="rule-copper" aria-hidden="true" />
       <SectionTitle>Our Projects</SectionTitle>
-      <div className="grid gap-6 md:grid-cols-3">
-        {projects.map(item => <Link key={item.path} to={item.path} className="group flex flex-col overflow-hidden rounded-md border border-border bg-card">
-          <img src={item.image} alt={item.alt} loading="lazy" className={`aspect-[3/2] w-full object-cover ${item.position}`} />
-          <div className="flex flex-1 flex-col p-6">
-            <h3 className="font-heading text-2xl leading-snug">{item.title}</h3>
-            <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{item.line}</p>
-            <span className="mt-5 inline-block text-sm font-semibold text-secondary-text underline-offset-4 group-hover:underline">Learn more</span>
-          </div>
+      <div className="space-y-16">
+        {projects.map((item, i) => <Link key={item.path} to={item.path} aria-label={`Learn more about ${item.title}`} className={`group grid items-center gap-8 ${i === 0 ? "md:grid-cols-[1.6fr_1fr]" : "md:grid-cols-2"} md:gap-12`}>
+          <span className={`photo-zoom block rounded-md ${i === 2 ? "md:order-2" : ""}`}>
+            <img src={item.image} alt={item.alt} loading="lazy" className={`${i === 0 ? "aspect-[4/3]" : "aspect-[3/2]"} w-full object-cover ${item.position}`} />
+          </span>
+          <span className="block">
+            <span className={`block font-heading font-bold leading-tight ${i === 0 ? "text-3xl md:text-5xl" : "text-2xl md:text-3xl"}`}>{item.title}</span>
+            <span className="mt-4 block max-w-md text-lg leading-relaxed text-muted-foreground">{item.line}</span>
+            <span className="link-underline mt-5 text-base text-secondary-text">Learn more</span>
+          </span>
         </Link>)}
       </div>
-      <div className="mt-10"><ActionLink to="/projects" secondary>See all projects</ActionLink></div>
+      <div className="mt-12"><ActionLink to="/projects" secondary>See all projects</ActionLink></div>
     </div>
   </section>
 
-  <section className="section-compact bg-tint">
+  <section className="section-compact bg-secondary">
     <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,340px)_1fr]">
       <img src={founderImg} alt="Eyvonne Eleko, Founder and Chair of Daughter of Ellen" loading="lazy" className="aspect-[3/4] w-full max-w-sm rounded-md object-cover object-top" />
       <div>

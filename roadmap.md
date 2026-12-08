@@ -26,3 +26,11 @@
 - [x] Green overlay on every banner.
 - [x] Remove all icons except social media icons.
 - [ ] DOE to confirm whether the Lagos walk spending figure and budget sheet should be public (left off the site; blocked on DOE decision).
+
+## December 2026 incremental rebrand
+- [x] Apply the website brief's Ocean/Copper palette, Inter typography and supplied logos without redesigning.
+- [x] Improve keyboard access, labels, contrast, titles, motion and accessible media presentation.
+- [x] Add accessibility statement, branded missing-page view and independent-host routing guidance.
+- [x] Verify required pages with automated accessibility, selective tests and desktop/mobile preview checks; see rebrand-verification.md.
+- [ ] Review screen-reader, caption/document access, physical-device zoom and external production hosting before claiming WCAG compliance (blocked on manual launch review and external hosting access).
+- [ ] Supply an approved absolute HTTPS social-share image URL and approve final logo clear space (blocked on DOE assets/approval).

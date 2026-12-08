@@ -4,35 +4,42 @@ import { upcomingEvents } from "@/lib/events";
 
 const UpcomingEventSection = ({ compact = false }: { compact?: boolean }) => {
   const list = upcomingEvents();
+  const [featured, ...rest] = list;
   return (
-    <section className={`${compact ? "section-compact" : "section-padding"} relative overflow-hidden bg-authority text-authority-foreground`}>
-      <div className="relative mx-auto max-w-6xl">
-        <p className="font-body text-sm uppercase tracking-[0.2em] text-secondary">Upcoming Events</p>
-        {list.length === 0 && <p className="mt-6 text-authority-foreground/80">No upcoming events are listed. Explore past events and reports.</p>}
-        <div className="mt-6 space-y-16">
-          {list.map((event, i) => (
-            <article key={event.slug} className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
-              <div className={i % 2 ? "md:order-2" : undefined}>
-                <p className="font-body text-sm uppercase tracking-[0.2em] text-secondary">{event.label}</p>
-                <h2 className="mt-3 font-heading text-3xl font-bold leading-tight md:text-5xl">{event.title}</h2>
-                <div className="gold-divider mt-6 mb-6 max-w-xs" />
-                <p className="max-w-xl text-base leading-relaxed text-authority-foreground/80 md:text-lg">{event.description}</p>
-                <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 text-authority-foreground/80">
-                  <span>{event.date}</span><span>{event.time}</span><span>{event.venue}</span>
-                </div>
-                <div className="mt-8"><Countdown startsAt={event.startsAt} /></div>
-                <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row">
-                  <a href={event.link} target="_blank" rel="noopener noreferrer" className="inline-block rounded-md bg-secondary px-10 py-4 font-body text-sm font-semibold text-secondary-foreground">{event.cta}</a>
-                  <Link to={`/events/${event.slug}`} className="inline-block rounded-md border-2 border-authority-foreground/40 px-8 py-3.5 font-body text-sm font-semibold text-authority-foreground hover:border-authority-foreground hover:bg-authority-foreground/10">View Event Details</Link>
-                </div>
-              </div>
-              {event.image && <div className={i % 2 ? "md:order-1" : undefined}>
-                <img src={event.image} alt={event.imageAlt ?? `Artwork for ${event.title}`} loading="lazy" className="mx-auto w-full max-w-md rounded-md border border-authority-foreground/15 object-contain" />
-              </div>}
-            </article>
-          ))}
-        </div>
-        <div className="mt-12"><Link to="/events#upcoming" className="inline-block rounded-md border-2 border-authority-foreground/40 px-8 py-3.5 font-body text-sm font-semibold text-authority-foreground hover:border-authority-foreground hover:bg-authority-foreground/10">See All Events</Link></div>
+    <section aria-labelledby="upcoming-events-heading" className={`${compact ? "section-compact" : "section-padding"} bg-authority text-authority-foreground`}>
+      <div className="mx-auto max-w-6xl">
+        <span className="rule-copper" aria-hidden="true" />
+        <h2 id="upcoming-events-heading" className="font-heading text-4xl font-bold md:text-5xl">Upcoming Events</h2>
+        {!featured && <div className="mt-8 border-t border-authority-foreground/30 pt-8">
+          <p className="max-w-2xl text-xl leading-relaxed">No upcoming events are listed. Explore past events and reports.</p>
+          <Link to="/events/reports" className="link-underline mt-6 text-authority-foreground">Past events and reports</Link>
+        </div>}
+        {featured && <article className="mt-10 grid items-start gap-10 border-t border-authority-foreground/30 pt-10 md:grid-cols-[1.1fr_1fr] md:gap-14">
+          <div>
+            <p className="text-sm font-semibold uppercase">{featured.label}</p>
+            <p className="mt-4 font-heading text-2xl font-semibold">{featured.date}</p>
+            <h3 className="mt-2 font-heading text-3xl font-bold leading-tight md:text-5xl">{featured.title}</h3>
+            <p className="mt-3 text-lg text-authority-foreground/90">{featured.time} · {featured.venue}</p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-authority-foreground/90">{featured.description}</p>
+            <div className="mt-8"><Countdown startsAt={featured.startsAt} /></div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <a href={featured.link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-md bg-authority-foreground px-8 py-3 text-base font-semibold text-authority transition-colors duration-200 hover:bg-secondary">{featured.cta}<span className="sr-only"> for {featured.title} (opens in new tab)</span></a>
+              <Link to={`/events/${featured.slug}`} className="link-underline text-authority-foreground">View Event Details<span className="sr-only"> for {featured.title}</span></Link>
+            </div>
+          </div>
+          {featured.image && <img src={featured.image} alt={featured.imageAlt ?? `Artwork for ${featured.title}`} loading="lazy" className="w-full max-w-md justify-self-center rounded-md object-contain" />}
+        </article>}
+        {rest.length > 0 && <ul className="mt-12 divide-y divide-authority-foreground/30 border-y border-authority-foreground/30">
+          {rest.map(event => <li key={event.slug} className="grid gap-3 py-7 md:grid-cols-[12rem_1fr_auto] md:items-center md:gap-8">
+            <div><p className="font-heading text-xl font-semibold">{event.date}</p><p className="text-sm font-semibold uppercase text-authority-foreground/85">{event.label}</p></div>
+            <div><h3 className="font-heading text-2xl font-semibold leading-snug">{event.title}</h3><p className="mt-1 text-base text-authority-foreground/90">{event.time} · {event.venue}</p></div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={event.link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-md bg-authority-foreground px-5 py-2 text-base font-semibold text-authority transition-colors duration-200 hover:bg-secondary">{event.cta}<span className="sr-only"> for {event.title} (opens in new tab)</span></a>
+              <Link to={`/events/${event.slug}`} className="link-underline text-authority-foreground">Details<span className="sr-only"> for {event.title}</span></Link>
+            </div>
+          </li>)}
+        </ul>}
+        <div className="mt-12"><Link to="/events#upcoming" className="link-underline text-lg text-authority-foreground">See All Events</Link></div>
       </div>
     </section>
   );
