@@ -1,4 +1,4 @@
-import { reportPath } from "@/lib/events";
+import { events, reportPath } from "@/lib/events";
 import { programs } from "@/lib/institutionalContent";
 import { ActionLink, CalloutBand, ContentBand, ImageTextRow, PageHeading } from "@/components/InstitutionalLayout";
 import GallerySlider from "@/components/GallerySlider";
@@ -36,6 +36,7 @@ const projects = [
 
 const Projects = () => {
   const project = projects[0];
+  const aiEvent = events.find(event => event.slug === "ai-for-accessibility");
   return (
     <main className="pt-24">
       <PageHeading title="Our Projects" description="Building inclusion for neurodivergent individuals and persons with disabilities across Africa." />
@@ -56,23 +57,24 @@ const Projects = () => {
         </ImageTextRow>
       </ContentBand>
 
-      <ContentBand tone="muted">
+      {aiEvent && <ContentBand tone="muted">
         <ImageTextRow slot="projects.workshop" title={<><span className="mb-3 block font-body text-sm uppercase tracking-[0.2em] text-secondary-text">Past Workshop</span>AI for Accessibility: Building Inclusive Solutions for the Future</>}>
           <dl className="grid gap-x-8 gap-y-2 text-base sm:grid-cols-3">
-            <div><dt className="text-xs uppercase tracking-wider">Date</dt><dd className="text-foreground">Friday, August 7, 2026</dd></div>
-            <div><dt className="text-xs uppercase tracking-wider">Time</dt><dd className="text-foreground">6:00 PM to 8:00 PM GMT+1</dd></div>
-            <div><dt className="text-xs uppercase tracking-wider">Location</dt><dd className="text-foreground">Zoom</dd></div>
+            <div><dt className="text-xs uppercase tracking-wider">Date</dt><dd className="text-foreground">{aiEvent.date}</dd></div>
+            <div><dt className="text-xs uppercase tracking-wider">Time</dt><dd className="text-foreground">{aiEvent.time}</dd></div>
+            <div><dt className="text-xs uppercase tracking-wider">Location</dt><dd className="text-foreground">{aiEvent.venue}</dd></div>
           </dl>
+          <p>{aiEvent.durationHours} hours · {aiEvent.participants} participants</p>
           <p>A hands-on intermediate workshop for students and professionals exploring how AI can improve accessibility, productivity, and innovation.</p>
           <div className="flex flex-wrap gap-4 pt-2">
             <ActionLink to={reportPath("ai-for-accessibility")}>View the Report</ActionLink>
-            <ActionLink to="/events" secondary>See All Events</ActionLink>
+            <ActionLink to="/events/past" secondary>Explore Past Events</ActionLink>
           </div>
         </ImageTextRow>
-      </ContentBand>
+      </ContentBand>}
 
       <ContentBand>
-        <ImageTextRow slot="projects.webinar" reverse title={<><span className="mb-3 block font-body text-sm uppercase tracking-[0.2em] text-secondary-text">Inaugural Webinar</span>Living It: Inclusion, Accessibility, Stigma and the Search for Support</>}>
+        <ImageTextRow slot="projects.webinar" reverse title={<><span className="mb-3 block font-body text-sm uppercase tracking-[0.2em] text-secondary-text">Past Webinar</span>Living It: Inclusion, Accessibility, Stigma and the Search for Support</>}>
           <dl className="grid gap-x-8 gap-y-2 text-base sm:grid-cols-3">
             <div><dt className="text-xs uppercase tracking-wider">Date</dt><dd className="text-foreground">June 20th, 2026</dd></div>
             <div><dt className="text-xs uppercase tracking-wider">Time</dt><dd className="text-foreground">3:00 PM WAT</dd></div>

@@ -20,8 +20,7 @@ import lagosSpeaker2 from "@/assets/lagos-city/IMG_6105.jpg";
 import family from "@/assets/hero-family.jpg";
 import studentsLawn from "@/assets/hero-students-lawn.jpg";
 import studentsHighfive from "@/assets/hero-students-highfive.jpg";
-import founderPortrait from "@/assets/evon-anthony.jpeg";
-import founderPortrait2 from "@/assets/evon-michael.jpeg";
+import founderPortrait from "@/assets/eyvonne-eleko-portrait.jpg";
 import accessFundFlyer from "@/assets/access-fund-announcement.jpeg";
 import classroomsFlyer from "@/assets/inclusive-classrooms-flyer.jpeg";
 import stockClassroom from "@/assets/stock/classroom-teacher.jpg";
@@ -43,8 +42,8 @@ export const siteImages = {
   "about.body1": img(abuja3, "Volunteers in green Daughter of Ellen shirts at the Abuja walk", "About: Our Story"),
   "about.body2": img(lagosSupport, "Three walk participants holding a sign that reads Early Support Changes Lives", "About: Foundations"),
   "founder.hero": img(lagosSpeaker, "A Daughter of Ellen speaker in front of the Walk for Neurodiversity banner in Lagos", "Founder: banner"),
-  "founder.body1": img(founderPortrait, "Eyvonne Eleko, Founder and Chair of Daughter of Ellen", "Founder: portrait", "object-top"),
-  "founder.body2": img(founderPortrait2, "Eyvonne Eleko seated in a bright room", "Founder: second portrait", "object-top"),
+  "founder.body1": img(founderPortrait, "Portrait of Eyvonne Eleko", "Founder: portrait", "object-top"),
+  "founder.body2": img(founderPortrait, "Portrait of Eyvonne Eleko", "Founder: second portrait", "object-top"),
   "founder.body3": img(abuja1, "Eyvonne Eleko's vision in action: walkers carrying the Walk for Neurodiversity banner in Abuja", "Founder: vision"),
   "mission.hero": img(abuja2, "Walk participants holding the Walk for Neurodiversity and Disability Inclusion banner in Abuja", "Mission & Vision: banner"),
   "mission.body1": img(stockClassroom2, "A teacher guiding young children drawing around a classroom table", "Mission & Vision: body"),
@@ -84,6 +83,10 @@ export const siteImages = {
   "impact.hero": img(lagosMarch, "Participants marching at the Walk for Neurodiversity and Disability Inclusion in Lagos", "Impact: banner"),
   "impact.body1": img(lagosMarch, "Participants marching at the Walk for Neurodiversity and Disability Inclusion in Lagos", "Impact: body 1"),
   "impact.body2": img(lagosGroup, "Volunteers gathered for a group photo at the Lagos walk", "Impact: body 2"),
+  "donate.hero": img(abuja3, "Daughter of Ellen participants at the Abuja awareness walk", "Donate: banner"),
+  "donate.body1": img(lagosSupport, "Participants holding an Early Support Changes Lives sign at the Lagos walk", "Donate: body"),
+  "tanaa.hero": img(lagosGroup, "Daughter of Ellen participants at the 2026 Lagos awareness walk", "TANAA: banner"),
+  "tanaa.body1": img(abuja3, "Daughter of Ellen participants at the 2026 Abuja awareness walk", "TANAA: purpose"),
   "events.hero": img(lagosSpeaker2, "A speaker addressing walk participants in front of the Daughter of Ellen banner", "Events: banner"),
   "events.body1": img(lagosTalk, "Participants in conversation at a Daughter of Ellen walk", "Upcoming Events: body"),
   "events.body2": img(abuja4, "Daughter of Ellen volunteers at the Abuja walk", "Past Events: body"),

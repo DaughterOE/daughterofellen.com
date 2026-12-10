@@ -8,12 +8,14 @@ const EventCard = ({ event }: { event: DoeEvent }) => {
   return <article className={`grid gap-8 rounded-md border border-border bg-card p-8 md:p-10 ${event.image ? "md:grid-cols-[1fr_220px]" : ""}`}>
     <div>
       <p className="text-sm uppercase tracking-[0.2em] text-secondary-text">{event.label}</p>
-      <h3 className="mt-3 font-heading text-2xl font-bold md:text-3xl">{event.title}</h3>
+      <h2 className="mt-3 font-heading text-2xl font-bold md:text-3xl">{event.title}</h2>
       <dl className="mt-6 grid gap-x-8 gap-y-2 text-muted-foreground sm:grid-cols-3">
         <div><dt className="text-xs uppercase tracking-wider">Date</dt><dd className="text-foreground">{event.date}</dd></div>
         <div><dt className="text-xs uppercase tracking-wider">Time</dt><dd className="text-foreground">{event.time}</dd></div>
         <div><dt className="text-xs uppercase tracking-wider">Location</dt><dd className="text-foreground">{event.venue}</dd></div>
       </dl>
+      {event.durationHours !== undefined && <p className="mt-4">{event.durationHours} hours · {event.participants} participants</p>}
+      {event.confirmationNote && <p className="mt-4">{event.confirmationNote}</p>}
       <p className="mt-6 leading-relaxed text-muted-foreground">{event.description}</p>
       {upcoming && <div className="mt-6"><Countdown startsAt={event.startsAt} tone="light" /></div>}
       <div className="mt-8 flex flex-wrap items-center gap-4">

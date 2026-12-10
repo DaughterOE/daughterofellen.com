@@ -1,4 +1,6 @@
 import { ActionLink, CalloutBand, ContentBand, TextCards, ImageTextRow, PageHeading } from "@/components/InstitutionalLayout";
+import AccessFundEnquiryForm from "@/components/AccessFundEnquiryForm";
+import { organisation } from "@/lib/institutionalContent";
 
 const WHATSAPP_URL = "https://chat.whatsapp.com/GsfURXWU8fK6EnWHG8x2CW";
 
@@ -29,8 +31,7 @@ const AccessFund = () => (
 
     <ContentBand tone="muted">
       <ImageTextRow slot="access-fund.body2" title="A Shared Commitment to Greater Access" reverse>
-        <p>The Daughter of Ellen Access Fund was established through the generous support of The Eyvonne Anthony Brand, reflecting a shared commitment to creating a world where accessibility and inclusion are not privileges, but expectations.</p>
-        <p>For years, both Daughter of Ellen and The Eyvonne Anthony Brand have been guided by a common belief: that meaningful change happens when awareness is matched with action.</p>
+        <p>{organisation.independent}</p>
         <p>While Daughter of Ellen continues to advocate for systemic change through education, community engagement, and policy conversations, the Access Fund represents an opportunity to provide practical support to individuals and families navigating challenges today.</p>
         <p>It is one expression of a shared commitment to removing barriers, expanding opportunity, and investing in the wellbeing of our communities.</p>
       </ImageTextRow>
@@ -84,18 +85,23 @@ const AccessFund = () => (
       <div className="mt-6"><ActionLink to={WHATSAPP_URL}>Join Our WhatsApp Community</ActionLink></div>
     </ContentBand>
 
+    <ContentBand title="Enquire about the Access Fund" tone="muted">
+      <p>Email <a href="mailto:info@daughterofellen.org?subject=Access%20Fund%20Enquiry">info@daughterofellen.org</a> or send a short enquiry below.</p>
+      <p>This is an enquiry, not an application for funding.</p>
+      <AccessFundEnquiryForm />
+    </ContentBand>
+
     <ContentBand tone="tint">
       <ImageTextRow slot="founder.body1" portrait title="A Message from Our Founder">
         <p>When I founded Daughter of Ellen, I envisioned an organization that would do more than raise awareness.</p>
         <p>I wanted us to help build a world where neurodivergent individuals and persons with disabilities could access the opportunities, services, and support they deserve, not simply because someone chose to help, but because inclusion should be how our communities are designed.</p>
         <p>Along the way, I have met countless individuals and families who knew exactly what support they needed but simply could not afford to access it.</p>
         <p>The Daughter of Ellen Access Fund was created with those families in mind.</p>
-        <p>I am deeply grateful that The Eyvonne Anthony Brand has chosen to establish this initiative alongside Daughter of Ellen, allowing us to take another meaningful step toward expanding access within our community.</p>
         <p>While we continue advocating for long-term systemic change, this fund allows us to respond to immediate needs with practical support and hope.</p>
         <p>This is only the beginning, and I look forward to the lives that will be touched through this initiative.</p>
         <div className="pt-2 text-base">
-          <p className="font-heading text-lg font-semibold text-foreground">Eyvonne Anthony</p>
-          <p className="text-sm">Founder &amp; Executive Director</p>
+          <p className="font-heading text-lg font-semibold text-foreground">{organisation.founderName}</p>
+          <p className="text-sm">{organisation.founderTitle}</p>
           <p className="text-sm">Daughter of Ellen Support &amp; Empowerment Initiative</p>
         </div>
       </ImageTextRow>

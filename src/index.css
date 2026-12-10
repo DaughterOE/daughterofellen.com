@@ -11,6 +11,8 @@
     --mineral: 171.429 11.864% 88.431%;
     --warm-white: 40.000 29.032% 93.922%;
     --white: 0.000 0.000% 100.000%;
+    --font-heading: 'Inter', Arial, sans-serif;
+    --font-body: 'Source Sans 3', Arial, sans-serif;
     --background: var(--warm-white);
     --foreground: var(--ocean);
     --card: var(--mineral);
@@ -43,7 +45,7 @@
     --forest: var(--ocean);
     --forest-light: var(--ocean);
     --sage: var(--ocean);
-    --leaf: var(--copper);
+    --leaf: var(--ocean);
     --mint: var(--mineral);
     --cream: var(--white);
     --cream-dark: var(--mineral);
@@ -69,8 +71,8 @@
     --popover-foreground: var(--white);
     --primary: var(--white);
     --primary-foreground: var(--ocean);
-    --secondary: var(--mineral);
-    --secondary-foreground: var(--ocean);
+    --secondary: var(--ocean);
+    --secondary-foreground: var(--white);
     --muted: var(--ocean);
     --muted-foreground: var(--white);
     --accent: var(--mineral);
@@ -93,6 +95,7 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased;
+    font-family: var(--font-body);
     font-size: 1.125rem;
     line-height: 1.5;
   }
@@ -101,17 +104,16 @@
     @apply font-heading;
     font-weight: 600;
   }
+  button, summary, input, select, textarea, nav { font-family: var(--font-heading); }
 }
 
 @layer components {
   .gold-glow {
-    box-shadow: 0 0 20px hsl(var(--gold-glow) / 0.3),
-                0 0 40px hsl(var(--gold-glow) / 0.1);
+    box-shadow: none;
   }
 
   .gold-glow-hover:hover {
-    box-shadow: 0 0 25px hsl(var(--gold-glow) / 0.4),
-                0 0 50px hsl(var(--gold-glow) / 0.15);
+    box-shadow: none;
   }
 
   .glass-nav {
@@ -122,10 +124,7 @@
   }
 
   .text-gradient-gold {
-    background: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-light)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: hsl(var(--secondary-text));
   }
 
   .section-padding {
@@ -133,7 +132,7 @@
   }
 
   .page-hero-scrim {
-    background: linear-gradient(100deg, hsl(var(--authority) / 0.92) 0%, hsl(var(--authority) / 0.9) 50%, hsl(var(--authority) / 0.9) 100%);
+    background: hsl(var(--authority) / 0.9);
   }
 
   .section-compact {
@@ -158,10 +157,10 @@
     box-shadow: 0 0 0 2px hsl(var(--gold) / 0.2);
   }
 
-  /* Decorative gold line divider */
+  /* Legacy divider class uses the approved decorative copper token. */
   .gold-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.4), transparent);
+    background: hsl(var(--copper));
   }
 
   /* Floating CTA animation */
@@ -222,14 +221,16 @@
 }
 
 @layer utilities {
+  .font-body { font-family: var(--font-body); }
+  .font-heading { font-family: var(--font-heading); }
+  .text-secondary { color: hsl(var(--secondary-text)); }
   .animate-count-up {
     animation: countUp 2s ease-out forwards;
   }
 }
 @layer base {
   * { letter-spacing: 0 !important; }
-  a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 2px; }
-  .bg-authority a:focus-visible, .bg-authority button:focus-visible, footer a:focus-visible { outline-color: hsl(var(--white)); }
+  a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
   [id] { scroll-margin-top: 7rem; }
 }
 @layer components {
@@ -252,15 +253,17 @@
 @layer base {
   html { scroll-padding-top: 7rem; }
   :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 3px solid hsl(var(--copper)) !important;
+    outline: 2px solid hsl(var(--copper)) !important;
     outline-offset: 2px !important;
   }
   p { max-width: 68ch; margin-bottom: 1.5em; }
   p:last-child { margin-bottom: 0; }
   main :is(p, li) { font-size: 1.125rem; line-height: 1.5; }
   main p a { text-decoration: underline; text-underline-offset: 0.2em; }
-  input, select, textarea { border-color: hsl(var(--input)); }
+  input, select, textarea { border-color: hsl(var(--input)); background-color: hsl(var(--white)); color: hsl(var(--ocean)); }
   a { overflow-wrap: anywhere; }
+  main :is(h1, h2, h3, h4, p, dd, label, strong) { overflow-wrap: anywhere; }
+  :is(button, a.inline-flex) { white-space: normal; }
 }
 @layer components {
   .text-gradient-gold { background: none; -webkit-text-fill-color: currentColor; color: hsl(var(--secondary-text)); }
@@ -272,7 +275,12 @@
   main :is(input, textarea, select) { font-size: 1.125rem; }
   main p { text-align: left; }
   a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  main :is(input, textarea, select) { background-color: hsl(var(--white)); color: hsl(var(--ocean)); }
+  :is(button, [role="button"], a.inline-flex) { font-family: var(--font-heading); }
 }
+
+/* Body copy stays at the approved reading size even in legacy layouts. */
+main p:not(.font-heading) { font-size: 1.125rem; line-height: 1.5; }
 @layer components {
   .bg-authority .border-primary { border-color: hsl(var(--white)); color: hsl(var(--white)); }
   .bg-authority .border-primary:hover { background: hsl(var(--white)); color: hsl(var(--ocean)); }

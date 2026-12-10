@@ -5,7 +5,6 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const CATEGORIES = [
@@ -77,39 +76,16 @@ const ConferenceRegistrationForm = () => {
       ? [...form.categories.filter(c => c !== "Other"), form.otherCategory]
       : form.categories;
 
-    const { error } = await supabase.from("conference_registrations").insert({
-      full_name: form.fullName,
-      email: form.email,
-      phone: form.phone,
-      whatsapp: whatsapp,
-      participation_categories: categories,
-      other_category: form.otherCategory || null,
-      requires_accessibility_support: form.requiresSupport ?? false,
-      accessibility_details: form.accessibilityDetails || null,
-      awareness_source: form.awareness || null,
-      awareness_other: form.awarenessOther || null,
-      confirms_physical_attendance: form.confirmsAttendance,
-      agrees_to_updates: form.agreesToUpdates,
-      consents_to_contact: form.consentsToContact,
-    });
-
-    setLoading(false);
-
-    if (error) {
-      a11y.setStatus("Registration failed. Please try again later.");
-      toast({ title: "Registration failed", description: "Please try again later.", variant: "destructive" });
-      return;
-    }
-
-    // Trigger confirmation + admin notification emails
     const { submitForm } = await import("@/lib/submitForm");
-    void submitForm({
+    const result = await submitForm({
       formSource: "conference-registration",
       fullName: form.fullName,
       email: form.email,
       phone: form.phone,
       message: `Categories: ${categories.join(", ")}`,
       extra: {
+        categories, otherCategory: form.otherCategory || undefined,
+        confirmsAttendance: form.confirmsAttendance, agreesToUpdates: form.agreesToUpdates, consentsToContact: form.consentsToContact,
         whatsapp,
         requiresAccessibilitySupport: form.requiresSupport ?? false,
         accessibilityDetails: form.accessibilityDetails || undefined,
@@ -117,9 +93,11 @@ const ConferenceRegistrationForm = () => {
         awarenessOther: form.awarenessOther || undefined,
       },
     });
+    setLoading(false);
+    if (!result.ok) { a11y.setStatus("Registration failed. Please try again later."); return; }
 
     a11y.setStatus("Registration successful. Thank you.");
-    toast({ title: "Registration Successful", description: "Thank you! A confirmation email has been sent." });
+    toast({ title: "Registration Successful", description: "Your registration has been saved for DOE." });
     setForm({
       fullName: "", email: "", phone: "", whatsapp: "", sameAsPhone: false,
       categories: [], otherCategory: "", requiresSupport: null, accessibilityDetails: "",

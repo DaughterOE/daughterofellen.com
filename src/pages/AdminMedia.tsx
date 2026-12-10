@@ -149,7 +149,7 @@ const Inner = () => {
           </div>
 
           {editing && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-authority/50 p-4 overflow-y-auto">
               <div className="my-8 w-full max-w-2xl rounded-2xl bg-background p-6 max-h-[90vh] overflow-y-auto">
                 <div className="flex items-center justify-between">
                   <h2 className="font-heading text-xl font-bold">{editing.id ? "Edit" : "Add"} Media Feature</h2>

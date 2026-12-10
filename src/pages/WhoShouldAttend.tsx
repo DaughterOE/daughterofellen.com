@@ -46,12 +46,11 @@ const WhoShouldAttend = () => (
     </ContentBand>
 
     <ContentBand tone="tint">
-      <TextCards columns={2} items={audiences.map((audience, i) => ({ title: audience.title, description: audience.desc }))} />
+      <TextCards headingLevel={2} columns={2} items={audiences.map((audience, i) => ({ title: audience.title, description: audience.desc }))} />
     </ContentBand>
 
-    <ContentBand title="Register Now" tone="muted">
-      <p className="text-lg leading-relaxed text-muted-foreground">Places are limited. Secure yours today.</p>
-      <div className="mt-6"><ActionLink to="https://event.getbookt.io/living-it-inclusion-accessibility-stigma-and-the-search-for-support">Register for the Webinar</ActionLink></div>
+    <ContentBand title="Event Report" tone="muted">
+      <div className="mt-6"><ActionLink to="/events/living-it-webinar#report">Read the Webinar Report</ActionLink></div>
     </ContentBand>
   </main>
 );

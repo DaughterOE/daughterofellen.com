@@ -84,11 +84,12 @@ const Contact = () => {
           </div>
           <div>
             <h2 className="mb-6 font-heading text-2xl font-bold text-foreground">Get in Touch</h2>
-            <form noValidate onSubmit={handleSubmit} className="space-y-4">
+            <form noValidate aria-label="Contact enquiry" onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label htmlFor="contact-name" className="mb-1 block text-sm font-medium text-foreground">Full Name (required)</label>
                   <input
                     type="text"
+                    maxLength={200}
                     required
                     id="contact-name"
                     {...a11y.field("contact-name")}
@@ -103,6 +104,7 @@ const Contact = () => {
                   <label htmlFor="contact-email" className="mb-1 block text-sm font-medium text-foreground">Email (required)</label>
                   <input
                     type="email"
+                    maxLength={255}
                     required
                     id="contact-email"
                     {...a11y.field("contact-email")}
@@ -118,6 +120,7 @@ const Contact = () => {
                   <input
                     type="text"
                     id="contact-subject"
+                    maxLength={200}
                     value={form.subject}
                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
                     className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-all duration-300 input-gold-focus focus:outline-none"
@@ -127,6 +130,7 @@ const Contact = () => {
                   <label htmlFor="contact-message" className="mb-1 block text-sm font-medium text-foreground">Message (required)</label>
                   <textarea
                     rows={5}
+                    maxLength={2000}
                     required
                     id="contact-message"
                     {...a11y.field("contact-message")}

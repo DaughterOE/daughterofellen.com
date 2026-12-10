@@ -1,3 +1,4 @@
+import { organisation } from "@/lib/institutionalContent";
 import { useFormFeedback } from "@/hooks/useFormFeedback";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
@@ -5,7 +6,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
 import ScrollReveal from "@/components/ScrollReveal";
 import { Callout, ContentBand, ImageTextRow, PageHeading } from "@/components/InstitutionalLayout";
 
@@ -49,19 +49,8 @@ const JoinTende = () => {
 
     setLoading(true);
     try {
-      const { error } = await supabase.from("tende_community_signups").insert({
-        full_name: trimmedName,
-        email: trimmedEmail,
-        phone: form.phone.trim() || null,
-        location: form.location.trim() || null,
-        what_brings_you: form.whatBringsYou.trim() || null,
-      });
-
-      if (error) throw error;
-
-      // Also persist to universal contact_submissions and trigger emails
       const { submitForm } = await import("@/lib/submitForm");
-      await submitForm({
+      const result = await submitForm({
         formSource: "tende-community",
         fullName: trimmedName,
         email: trimmedEmail,
@@ -69,10 +58,11 @@ const JoinTende = () => {
         message: form.whatBringsYou.trim() || null,
         extra: { location: form.location.trim() || undefined },
       });
+      if (!result.ok) throw new Error("Submission failed");
 
       a11y.setStatus("We have received your details and will be in touch.");
       setSubmitted(true);
-      toast({ title: "Welcome to Tende.", description: "Check your inbox for a confirmation." });
+      toast({ title: "Welcome to Tende.", description: "Your details have been saved for DOE." });
     } catch {
       a11y.setStatus("Something went wrong. Please try again.");
       toast({ title: "Something went wrong. Please try again.", variant: "destructive" });
@@ -88,6 +78,7 @@ const JoinTende = () => {
       <ContentBand>
         <ImageTextRow slot="join-tende.body1" title="Come as you are.">
           <Callout>You are welcome here.</Callout>
+          <p>{organisation.communitySpelling}</p>
         </ImageTextRow>
       </ContentBand>
 
@@ -107,7 +98,7 @@ const JoinTende = () => {
             </ScrollReveal>
           ) : (
             <ScrollReveal>
-              <form noValidate onSubmit={handleSubmit} className="rounded-md border border-border bg-background p-8 md:p-12">
+              <form noValidate aria-label="Tende community signup" onSubmit={handleSubmit} className="rounded-md border border-border bg-background p-8 md:p-12">
                 <h2 className="font-heading text-2xl font-bold text-foreground md:text-3xl">
                   Tell us about yourself
                 </h2>

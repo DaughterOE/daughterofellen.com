@@ -6,6 +6,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
@@ -19,13 +20,16 @@ interface GallerySliderProps {
 
 const GallerySlider = ({ images, alt }: GallerySliderProps) => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [api, setApi] = useState<CarouselApi>();
 
   const [paused, setPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const plugin = useMemo(() => Autoplay({ delay: 4000, stopOnInteraction: false, playOnInit: !window.matchMedia("(prefers-reduced-motion: reduce)").matches }), []);
   useEffect(() => {
-    if (paused || lightboxIndex !== null) plugin.stop(); else plugin.play();
-  }, [paused, lightboxIndex, plugin]);
+    const autoplay = api?.plugins().autoplay;
+    if (!autoplay) return;
+    if (paused || lightboxIndex !== null) autoplay.stop(); else autoplay.play();
+  }, [paused, lightboxIndex, api]);
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => { if (preference.matches) setPaused(true); };
@@ -36,6 +40,7 @@ const GallerySlider = ({ images, alt }: GallerySliderProps) => {
   return (
     <>
       <Carousel
+        setApi={setApi}
         plugins={[plugin]}
         opts={{ align: "start", loop: true }}
         className="mt-10"
@@ -72,12 +77,12 @@ const GallerySlider = ({ images, alt }: GallerySliderProps) => {
           <DialogPrimitive.Content aria-describedby={undefined} onCloseAutoFocus={event => { event.preventDefault(); trigger.current?.focus(); }} onKeyDown={event => { if (lightboxIndex === null) return; if (event.key === "ArrowLeft") { event.preventDefault(); setLightboxIndex((lightboxIndex - 1 + images.length) % images.length); } if (event.key === "ArrowRight") { event.preventDefault(); setLightboxIndex((lightboxIndex + 1) % images.length); } }} className="fixed inset-0 z-50 flex items-center justify-center p-4 focus:outline-none md:p-16">
             <DialogPrimitive.Title className="sr-only">{alt}</DialogPrimitive.Title>
             {lightboxIndex !== null && (
-              <div className="relative w-full max-w-6xl">
-                <img src={images[lightboxIndex]} alt={`${alt}, photo ${lightboxIndex + 1} of ${images.length}`} className="mx-auto max-h-[78vh] w-auto rounded-md object-contain" />
+              <div className="relative w-full min-w-0 max-w-6xl">
+                <img src={images[lightboxIndex]} alt={`${alt}, photo ${lightboxIndex + 1} of ${images.length}`} className="mx-auto max-h-[60dvh] max-w-full w-auto rounded-md object-contain" />
                 <p className="mt-4 text-center text-base text-lightbox-foreground" aria-live="polite">{alt} · Photo {lightboxIndex + 1} of {images.length}</p>
                 {images.length > 1 && <>
-                  <button type="button" aria-label="Previous photo" onClick={() => setLightboxIndex((lightboxIndex - 1 + images.length) % images.length)} className="absolute left-0 top-1/2 -translate-y-1/2 rounded-md bg-lightbox/60 p-3 text-lightbox-foreground hover:bg-lightbox md:-left-14"><span className="text-sm font-semibold">Previous</span></button>
-                  <button type="button" aria-label="Next photo" onClick={() => setLightboxIndex((lightboxIndex + 1) % images.length)} className="absolute right-0 top-1/2 -translate-y-1/2 rounded-md bg-lightbox/60 p-3 text-lightbox-foreground hover:bg-lightbox md:-right-14"><span className="text-sm font-semibold">Next</span></button>
+                  <div className="mt-4 flex flex-wrap justify-center gap-4"><Button variant="outline" type="button" aria-label="Previous photo" onClick={() => setLightboxIndex((lightboxIndex - 1 + images.length) % images.length)} className="border-lightbox-foreground text-lightbox-foreground hover:bg-lightbox"><span className="text-sm font-semibold">Previous</span></Button>
+                  <Button variant="outline" type="button" aria-label="Next photo" onClick={() => setLightboxIndex((lightboxIndex + 1) % images.length)} className="border-lightbox-foreground text-lightbox-foreground hover:bg-lightbox"><span className="text-sm font-semibold">Next</span></Button></div>
                 </>}
               </div>
             )}

@@ -1,6 +1,6 @@
 import ScrollReveal from "@/components/ScrollReveal";
 
-const WEBINAR_URL = "https://event.getbookt.io/living-it-inclusion-accessibility-stigma-and-the-search-for-support";
+const WEBINAR_URL = "/events/living-it-webinar#report";
 
 const Conference = () => {
   return (
@@ -79,8 +79,8 @@ const Conference = () => {
                 <tbody>
                   {[
                     ["Event Name", "Living It: Inclusion, Accessibility, Stigma and the Search for Support"],
-                    ["Host Organization", "Daughter of Ellen, an initiative of the Evon Anthony Brand"],
-                    ["Webinar Chair", "Eyvonne Eleko, Founder and Chair, Daughter of Ellen"],
+                    ["Host Organization", "Daughter of Ellen, an independent organisation"],
+                    ["Webinar Chair", "Eyvonne Eleko, Founder [TO CONFIRM], Daughter of Ellen"],
                     ["Format", "Inaugural online webinar"],
                     ["Date", "June 20th, 2026"],
                     ["Time", "3:00 PM WAT (West Africa Time)"],
@@ -105,10 +105,10 @@ const Conference = () => {
         <div className="relative mx-auto max-w-xl text-center">
           <ScrollReveal>
             <h2 className="mb-4 font-heading text-3xl font-bold text-primary-foreground md:text-4xl">
-              Register Now
+              Past Webinar
             </h2>
             <p className="text-primary-foreground/80">
-              Secure your place at the inaugural Daughter of Ellen webinar.
+              Read the report from the inaugural Daughter of Ellen webinar.
             </p>
             <div className="mt-8">
               <a
@@ -117,7 +117,7 @@ const Conference = () => {
                 rel="noopener noreferrer"
                 className="inline-block rounded-md bg-secondary px-10 py-4 font-body text-sm font-semibold text-secondary-foreground transition-all duration-300"
               >
-                Register on Bookt
+                View the Report
               </a>
             </div>
           </ScrollReveal>

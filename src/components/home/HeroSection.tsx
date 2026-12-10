@@ -51,14 +51,14 @@ const HeroSection = () => {
       {SLIDES.map((slide, i) => <div key={slide.key} aria-hidden={selected !== i} className={cn("absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none", selected === i ? "opacity-100" : "opacity-0")}>
         {slide.src
           ? <img src={slide.src} alt={slide.alt} className="h-full w-full object-cover object-[center_30%]" decoding="async" />
-          : <video ref={video} muted loop playsInline preload="auto" poster={heroImage} aria-hidden="true" className="h-full w-full object-cover" src="/hero-video.webm" />}
+          : <video ref={video} muted loop playsInline preload="metadata" poster={heroImage} aria-hidden="true" className="h-full w-full object-cover" src="/hero-video.webm" />}
       </div>)}
     </div>
     <div className="hero-scrim absolute inset-0 -z-10" />
     <div className="mx-auto flex min-h-[640px] max-w-7xl flex-col justify-end px-5 pb-8 pt-40 md:min-h-[760px] md:px-12 md:pb-12">
-      <div className="max-w-2xl bg-authority p-6 md:p-10">
+      <div className="max-w-2xl bg-authority/80 p-[16px] md:p-10">
         <span className="rule-copper" aria-hidden="true" />
-        <h1 className="font-heading font-bold leading-[1.02] text-[clamp(2.5rem,6vw,4.75rem)]">{brand.tagline}</h1>
+        <h1 className="font-heading font-bold leading-[1.02] text-3xl sm:text-5xl lg:text-7xl">{brand.tagline}</h1>
         <p className="mt-5 max-w-xl text-lg leading-relaxed md:text-xl">{brand.descriptor}</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Button asChild size="lg" className="bg-authority-foreground text-authority hover:bg-secondary"><Link to="/get-support">Get Support</Link></Button>
@@ -66,11 +66,11 @@ const HeroSection = () => {
           <Button asChild variant="outline" size="lg" className="border-authority-foreground bg-transparent text-authority-foreground hover:bg-authority-foreground hover:text-authority"><Link to="/partner">Partner With Us</Link></Button>
         </div>
       </div>
-      <div role="group" aria-label="Slideshow controls" className="mt-4 flex w-fit flex-wrap items-center gap-2 bg-authority p-2">
-        <button type="button" className={control} onClick={() => go(selected - 1)} aria-label="Previous slide">Previous</button>
+      <div role="group" aria-label="Slideshow controls" className="mt-4 flex w-fit flex-wrap items-center gap-2 bg-authority/80 p-2">
+        <Button variant="outline" type="button" className={control} onClick={() => go(selected - 1)} aria-label="Previous slide">Previous</Button>
         <p className="m-0 flex h-11 min-w-20 items-center justify-center px-2 text-sm font-semibold" aria-live="polite"><span className="sr-only">Slide </span>{selected + 1} / {count}<span className="sr-only">: {SLIDES[selected].label}</span></p>
-        <button type="button" className={control} onClick={() => go(selected + 1)} aria-label="Next slide">Next</button>
-        <button type="button" className={control} onClick={() => setPaused(!paused)} aria-label={paused ? "Play slideshow" : "Pause slideshow"}>{paused ? "Play" : "Pause"}</button>
+        <Button variant="outline" type="button" className={control} onClick={() => go(selected + 1)} aria-label="Next slide">Next</Button>
+        <Button variant="outline" type="button" className={control} onClick={() => setPaused(!paused)} aria-label={paused ? "Play slideshow" : "Pause slideshow"}>{paused ? "Play" : "Pause"}</Button>
       </div>
     </div>
   </section>;

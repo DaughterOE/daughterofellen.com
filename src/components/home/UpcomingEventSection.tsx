@@ -8,11 +8,13 @@ const UpcomingEventSection = ({ compact = false }: { compact?: boolean }) => {
   return (
     <section aria-labelledby="upcoming-events-heading" className={`${compact ? "section-compact" : "section-padding"} bg-authority text-authority-foreground`}>
       <div className="mx-auto max-w-6xl">
-        <span className="rule-copper" aria-hidden="true" />
-        <h2 id="upcoming-events-heading" className="font-heading text-4xl font-bold md:text-5xl">Upcoming Events</h2>
-        {!featured && <div className="mt-8 border-t border-authority-foreground/30 pt-8">
-          <p className="max-w-2xl text-xl leading-relaxed">No upcoming events are listed. Explore past events and reports.</p>
-          <Link to="/events/reports" className="link-underline mt-6 text-authority-foreground">Past events and reports</Link>
+        <h2 id="upcoming-events-heading" className="font-heading text-3xl font-semibold leading-tight md:text-4xl">Upcoming Events</h2>
+        {!featured && <div className="mt-8 border-t border-authority-foreground/30 pt-6">
+          <p className="mb-0 max-w-2xl text-lg leading-relaxed">No upcoming events are listed. Explore past events and reports.</p>
+          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
+            <Link to="/events/reports" className="link-underline text-authority-foreground">Past events and reports</Link>
+            <Link to="/events#upcoming" className="link-underline text-authority-foreground">See All Events</Link>
+          </div>
         </div>}
         {featured && <article className="mt-10 grid items-start gap-10 border-t border-authority-foreground/30 pt-10 md:grid-cols-[1.1fr_1fr] md:gap-14">
           <div>
@@ -39,7 +41,7 @@ const UpcomingEventSection = ({ compact = false }: { compact?: boolean }) => {
             </div>
           </li>)}
         </ul>}
-        <div className="mt-12"><Link to="/events#upcoming" className="link-underline text-lg text-authority-foreground">See All Events</Link></div>
+        {featured && <div className="mt-10"><Link to="/events#upcoming" className="link-underline text-lg text-authority-foreground">See All Events</Link></div>}
       </div>
     </section>
   );

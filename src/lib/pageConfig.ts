@@ -1,5 +1,7 @@
 import type { SiteImageSlot } from "@/lib/siteImages";
 import { communityUrl } from "@/lib/institutionalContent";
+import { pendingPages } from "@/lib/pendingPages";
+import { governancePages } from "@/lib/governance";
 
 export type PageCta = { title: string; text: string; primary: { label: string; to: string }; secondary?: { label: string; to: string } };
 
@@ -19,15 +21,17 @@ export const pageCards: Record<string, { title: string; line: string; slot: Site
   "/projects/access-fund": { title: "DOE Access Fund", line: "Needs-based support for access barriers.", slot: "access-fund.hero" },
   "/abuja-declaration": { title: "The Abuja Declaration", line: "Advocacy and policy for inclusion.", slot: "abuja-declaration.hero" },
   "/events/lagos-awareness-walk": { title: "Lagos Awareness Walk", line: "Walk for Neurodiversity & Disability Inclusion.", slot: "projects.walk" },
-  "/impact": { title: "Impact & Evidence", line: "Tracking outcomes and what DOE learns.", slot: "impact.hero" },
+  "/impact": { title: "Our Impact", line: "Programme engagements, reports and accountability.", slot: "impact.hero" },
   "/events": { title: "Events", line: "Upcoming and past DOE events.", slot: "events.hero" },
   "/learn": { title: "Learn & Train", line: "Training for schools and workplaces.", slot: "learn.hero" },
   "/get-support": { title: "Get Support", line: "Find the right support pathway.", slot: "get-support.hero" },
   "/partner": { title: "Partner With Us", line: "Build inclusion together.", slot: "partner.hero" },
+  "/donate": { title: "Support Our Work", line: "Community, education and access.", slot: "donate.hero" },
+  "/tanaa": { title: "TANAA 1.0", line: "The African Neurodiversity and Accessibility Assembly.", slot: "tanaa.hero" },
   "/get-involved": { title: "Get Involved", line: "Partner, fund or volunteer.", slot: "get-involved.hero" },
   "/contact": { title: "Contact", line: "Reach the Daughter of Ellen team.", slot: "contact.hero" },
   "/tende": { title: "Tende by DOE", line: "Mental health and wellness.", slot: "tende.hero" },
-  "/media": { title: "Media Features", line: "DOE in the media.", slot: "media.hero" },
+  "/media": { title: "Media Coverage", line: "Coverage and appearances.", slot: "media.hero" },
 };
 
 export type PageConfig = { hero: SiteImageSlot; cta: PageCta; related: string[] };
@@ -43,6 +47,8 @@ const ctas = {
 } satisfies Record<string, PageCta>;
 
 export const pageConfig: Record<string, PageConfig> = {
+  ...Object.fromEntries(pendingPages.map(page => [page.path, { hero: page.hero, cta: ctas.contact, related: ["/about", "/contact", "/projects"] }])),
+  ...Object.fromEntries(governancePages.map(page => [page.path, { hero: page.hero, cta: ctas.contact, related: ["/about", "/contact", "/impact"] }])),
   "/accessibility": { hero: "about.hero", cta: ctas.contact, related: ["/contact", "/get-support", "/about"] },
   "/about": { hero: "about.hero", cta: ctas.partner, related: ["/founder", "/what-we-do", "/projects"] },
   "/founder": { hero: "founder.hero", cta: ctas.contact, related: ["/about", "/abuja-declaration", "/tende"] },
@@ -58,10 +64,12 @@ export const pageConfig: Record<string, PageConfig> = {
   "/what-we-do/adult-community": { hero: "adult-community.hero", cta: ctas.community, related: ["/tende", "/what-we-do/family-support", "/events"] },
   "/what-we-do/workplace-inclusion": { hero: "workplace-inclusion.hero", cta: ctas.training, related: ["/learn", "/what-we-do/technology-accessibility", "/partner"] },
   "/what-we-do/*": { hero: "program.hero", cta: ctas.support, related: ["/what-we-do", "/get-support", "/partner"] },
+  "/our-work/education-technology": { hero: "technology-accessibility.hero", cta: ctas.training, related: ["/what-we-do/inclusive-education", "/what-we-do/technology-accessibility", "/learn"] },
   "/projects": { hero: "projects.hero", cta: ctas.events, related: ["/abuja-declaration", "/projects/access-fund", "/impact"] },
   "/projects/access-fund": { hero: "access-fund.hero", cta: ctas.fund, related: ["/projects", "/abuja-declaration", "/events/lagos-awareness-walk"] },
   "/abuja-declaration": { hero: "abuja-declaration.hero", cta: ctas.partner, related: ["/projects", "/impact", "/founder"] },
   "/impact": { hero: "impact.hero", cta: ctas.partner, related: ["/projects", "/media", "/abuja-declaration"] },
+  "/impact/annual-reports": { hero: "impact.hero", cta: ctas.partner, related: ["/impact", "/events/reports", "/media"] },
   "/events": { hero: "events.hero", cta: ctas.contact, related: ["/projects", "/learn", "/get-involved"] },
   "/events/past": { hero: "events.hero", cta: ctas.events, related: ["/projects", "/impact", "/media"] },
   "/events/reports": { hero: "events.hero", cta: ctas.events, related: ["/events/past", "/projects", "/impact"] },
@@ -69,6 +77,8 @@ export const pageConfig: Record<string, PageConfig> = {
   "/learn": { hero: "learn.hero", cta: ctas.training, related: ["/what-we-do/inclusive-education", "/what-we-do/workplace-inclusion", "/what-we-do/technology-accessibility"] },
   "/get-support": { hero: "get-support.hero", cta: ctas.contact, related: ["/what-we-do/family-support", "/projects/access-fund", "/tende"] },
   "/partner": { hero: "partner.hero", cta: ctas.contact, related: ["/impact", "/projects/access-fund", "/get-involved"] },
+  "/donate": { hero: "donate.hero", cta: ctas.contact, related: ["/impact", "/projects/access-fund", "/partner"] },
+  "/tanaa": { hero: "tanaa.hero", cta: ctas.partner, related: ["/partner", "/impact", "/events/past"] },
   "/get-involved": { hero: "get-involved.hero", cta: ctas.partner, related: ["/events", "/projects/access-fund", "/projects"] },
   "/contact": { hero: "contact.hero", cta: ctas.support, related: ["/about", "/get-involved", "/events"] },
   "/community": { hero: "community.hero", cta: ctas.community, related: ["/what-we-do/adult-community", "/tende", "/events"] },

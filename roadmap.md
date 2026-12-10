@@ -1,5 +1,50 @@
 # DOE master brief implementation
 
+## December 2026 Prompt 6: accessibility and launch
+- [x] Audit all public pages and fix accessibility, reflow, media/document disclosure and image loading.
+- [x] Add per-route metadata, sitemap and robots.
+- [ ] Add approved Open Graph/Twitter share image (blocked on DOE image choice).
+- [x] Add accessible honeypot and server validation to public submission flows, preserving existing records.
+- [x] Verify forms, downloads, links, keyboard navigation and small phone/200% text layouts. See prompt-6-launch-report.md.
+- [x] Deliver changed-page list, remaining launch blockers and complete DOE placeholder inventory.
+- [ ] Update vulnerable dependencies after a compatibility pass (security follow-up).
+
+
+## December 2026 Prompt 5: media and governance
+- [x] Add coverage text cards, press releases, media enquiry and pending press kit without removing connected media.
+- [x] Add seven footer-linked draft governance templates with factual hosting/analytics disclosure and confidential complaints/access reporting.
+- [x] Verify forms, private read protection, footer routes, media and responsive layouts; assess cookie-banner condition. 81 tests passed; three real submissions read back; anonymous complaints read returns no rows; eight axe scans clean. No tracking/analytics cookies found, so no banner added. See prompt-5-verification.md.
+- [ ] DOE to approve legal/governance wording, confidential complaint handling, press materials and coverage metadata (blocked on DOE approval/assets).
+
+## December 2026 Prompt 4: Partner, Donate and TANAA
+- [x] Build Partner with six icon cards, validated enquiry, placeholder downloads and hidden prospectus.
+- [x] Add Donate with designated areas, one-time/monthly controls and an explicitly pending official payment link.
+- [x] Add /tanaa with scoped campaign colours, pending details and sponsorship/speaker/delegate interest forms; retain the legacy URL.
+- [x] Verify stored enquiries, input validation, controls, downloads and desktop/mobile views. 76 tests passed; all four forms saved real tests, server rejected invalid input, test rows removed; see prompt-4-verification.md.
+- [ ] Enable and verify owner/visitor enquiry emails after daughterofellen.org is verified in the existing Resend account (blocked: provider rejects the unverified root domain; no notification delivery claimed).
+- [ ] DOE to supply payment account/link, approved profile/summary/prospectus and assembly purpose/pillars/details (blocked on DOE materials).
+
+## December 2026 Prompt 3: Our Impact and Accountability
+- [x] Build /impact with approved 2026 figures in one quarterly-editable data file and retain the existing main-navigation destination.
+- [x] Add reporting period, verified programme PDF downloads, annual report placeholders, existing real-photo gallery and consent-only stories.
+- [x] Verify statistics, consent filtering, PDF links, navigation, gallery and mobile/desktop layouts. 60 tests passed; three PDF exports verified, both main menus and photo lightbox checked; no overflow or runtime errors, and no axe AA findings in either theme. See prompt-3-verification.md.
+- [ ] DOE to supply annual report downloads, quarterly cut-off/source reports and consent-approved stories (blocked on DOE materials).
+
+## December 2026 Prompt 2: existing page content
+- [x] Correct staffing, mission/community audiences, independent identity and short founder copy; mark declaration, legal, titles, community spelling and unsourced statistics as unconfirmed.
+- [x] Add Access Fund email/enquiry form using the existing submission and email flow, retaining WhatsApp.
+- [x] Synchronise AI masterclass date/time/duration/attendance and ensure completed events and legacy listings lead to Past Events.
+- [x] Test the real enquiry submission and content/event flows; 48 tests pass, corrected pages and legacy redirects checked, real test enquiry stored with optional phone empty. See prompt-2-verification.md for evidence and limits.
+- [ ] DOE to confirm founder titles, Tende/Tend spelling, CAC/legal wording, declaration status and unsourced statistics (blocked on DOE confirmation).
+
+## December 2026 Prompt 1: navigation and brand system
+- [x] Restructure shared menus and add footer policy links while preserving legacy URLs, media, forms and admin flows.
+- [x] Add clearly pending destinations for Education & Technology, TANAA 1.0, Annual Reports, Privacy, Safeguarding and Terms.
+- [x] Apply Inter UI/headings, Source Sans 3 body, approved palette aliases and 2px copper focus outlines.
+- [x] Verify keyboard menus, report and pending routes, font loading, photo expansion and phone/tablet layouts. All four hero backings exceed 7.6:1 white-text contrast; sampled pages have no axe AA findings in either theme. Automated tests and preview compilation pass; see prompt-1-verification.md.
+- [ ] DOE to approve content for pending pages, legal policies, annual reports and TANAA details (blocked on DOE content).
+- [ ] Donate currently opens the existing funding inquiry section; online donation processing needs a separately approved payment setup (blocked on DOE payment requirements).
+
 - [x] Phase 0: Deliver full brief audit, URL inventory and verification flags.
 - [x] Phases 1–2, first core presentation pass: approved messaging/palette, six-menu header, footer, homepage, About, mission/vision, foundations/approach, support/program landings, education, technology, workplace, partner and Access Fund presentation.
 - [x] Verify first-pass core navigation, existing routes, desktop/mobile, reduced motion, images, video and error reports; launch QA remains deferred as documented.
@@ -28,9 +73,16 @@
 - [ ] DOE to confirm whether the Lagos walk spending figure and budget sheet should be public (left off the site; blocked on DOE decision).
 
 ## December 2026 incremental rebrand
+- [x] Tidy homepage alignment, heading sizes, pathway and project grids, founder spacing and final action/newsletter band without changing copy or section order.
+- [x] Replace founder portraits with the supplied December photo and regenerate cache-versioned favicons from the official DOE logo.
 - [x] Apply the website brief's Ocean/Copper palette, Inter typography and supplied logos without redesigning.
 - [x] Improve keyboard access, labels, contrast, titles, motion and accessible media presentation.
 - [x] Add accessibility statement, branded missing-page view and independent-host routing guidance.
 - [x] Verify required pages with automated accessibility, selective tests and desktop/mobile preview checks; see rebrand-verification.md.
 - [ ] Review screen-reader, caption/document access, physical-device zoom and external production hosting before claiming WCAG compliance (blocked on manual launch review and external hosting access).
 - [ ] Supply an approved absolute HTTPS social-share image URL and approve final logo clear space (blocked on DOE assets/approval).
+
+## Brief corrections (8 Dec 2026)
+- [x] TANAA now uses Deep Ocean hero, white text, Heritage Copper dividers and Prompt 1 buttons.
+- [ ] DOE to approve Deep Copper #8F5636 for small text (blocked on DOE).
+- [ ] DOE designer to update brand deck slides 4 and 5 (Midnight Blue/Teal/Lime) to the website palette (blocked on DOE).

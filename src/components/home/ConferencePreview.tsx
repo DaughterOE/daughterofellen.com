@@ -26,12 +26,12 @@ const ConferencePreview = () => (
       <ScrollReveal delay={200}>
         <div className="mt-10">
           <a
-            href="https://event.getbookt.io/living-it-inclusion-accessibility-stigma-and-the-search-for-support"
+            href="/events/living-it-webinar#report"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block rounded-md bg-secondary px-10 py-4 font-body text-sm font-semibold text-secondary-foreground transition-all duration-300"
           >
-            Register for the Webinar
+            View the Report
           </a>
         </div>
       </ScrollReveal>

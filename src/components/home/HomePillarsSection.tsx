@@ -7,7 +7,7 @@ const pillars = [
   },
   {
     title: "Why It Matters",
-    desc: "Nigeria is home to an estimated 30 million persons living with disabilities. Most go undiagnosed, unsupported, and unseen. The cost of inaction is generational. We refuse to accept it.",
+    desc: "Nigeria disability population estimate and dated source: [TO CONFIRM]. Most go undiagnosed, unsupported, and unseen. The cost of inaction is generational. We refuse to accept it.",
   },
   {
     title: "How You Can Help",

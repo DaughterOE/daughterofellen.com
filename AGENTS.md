@@ -15,3 +15,13 @@
 - Keep native form constraints and shared inline feedback in useFormFeedback, because accessible errors must not change submission or authentication workflows.
 - Assign route titles and the existing page main landmark in the scroll-restoration helper, because every legacy page needs a consistent skip target without introducing nested main elements.
 - Keep the supplied logo variants and compact favicon as local, source-controlled images, because the rebrand must remain portable to independent hosting.
+- Define pending pages once in a typed registry and use it for routes and the inner-page configuration, because unapproved destinations must work without inventing content or services.
+
+- Route Access Fund enquiries through the shared submitForm flow and existing contact submissions inbox, because enquiry records and notifications must not create a separate funding application workflow.
+- Keep quarterly impact figures, reporting metadata, annual downloads and consent-gated stories in src/lib/impactData.ts; derive programme report links and photos from the existing event registry, because impact updates must stay editable without duplicating evidence or exposing unapproved stories.
+- Validate new partnership and TANAA enquiries with the shared Zod schema in both browser and submit-enquiry; store them in the existing admin inbox and record idempotent verified-domain email sends, because inputs and notification recipients must not be trusted from the client.
+- Keep governance routes and section definitions in a typed registry separate from general pending pages, because draft policies need consistent footer destinations and factual service disclosures without claiming approved legal wording.
+- Route media, complaint and accessibility reports through the shared validated enquiry endpoint; exclude complaint identity and content from owner notification bodies and reply-to headers, because confidential reports belong only in the protected admin inbox.
+- Send public legacy form submissions through validated server endpoints with a non-focusable honeypot, because browser checks and direct table inserts cannot stop automated or malformed submissions.
+- Keep route titles, descriptions and canonical/social metadata in one registry rendered through Helmet, because each public URL needs consistent search metadata on the client-rendered app.
+- TANAA uses the institutional palette with no page colour overrides and keeps its legacy URL as a redirect, because the corrected brief removed the teal/lime campaign scheme.

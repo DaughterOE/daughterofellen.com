@@ -21,8 +21,9 @@ const AbujaDeclaration = () => (
 
     <ContentBand>
       <ImageTextRow slot="abuja-declaration.body1" title="What Is the Abuja Declaration">
-        <p>The Abuja Declaration on Neurodivergence Inclusion is a policy commitment document co-created by delegates at the inaugural Daughter of Ellen Conference. It is not a statement produced in isolation by a single organization. It is a declaration of collective responsibility, shaped by the voices of parents, educators, employers, policymakers, clinicians, and neurodivergent individuals themselves.</p>
-        <p>The Declaration will be formally adopted at the close of the inaugural conference and submitted to relevant government ministries and the National Assembly. It represents the first structured, civil-society-led attempt to define what neurodivergence inclusion should look like in Nigeria, and to hold institutions accountable for delivering it.</p>
+        <p>The Abuja Declaration on Neurodivergence Inclusion is a proposed policy commitment document intended to bring together the voices of parents, educators, employers, policymakers, clinicians, neurodivergent individuals and persons with disabilities.</p>
+        <p>Its co-creation, adoption and submission status have not yet been confirmed by DOE.</p>
+        <p className="font-semibold">[STATUS TO BE CONFIRMED BY DOE]</p>
       </ImageTextRow>
     </ContentBand>
 
@@ -35,7 +36,7 @@ const AbujaDeclaration = () => (
 
     <ContentBand>
       <ImageTextRow slot="abuja-declaration.body2" title="How the Declaration Lives Beyond the Conference" reverse>
-        <p>Following its adoption, the Abuja Declaration will be:</p>
+        <p>Subject to DOE confirming its adoption and next steps, the proposed plans are for the Abuja Declaration to be:</p>
       </ImageTextRow>
       <div className="mt-10"><NumberedSteps items={nextSteps.map(title => ({ title }))} /></div>
     </ContentBand>

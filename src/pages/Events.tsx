@@ -8,7 +8,7 @@ import Countdown from "@/components/Countdown";
 import { type EventReport, events, isUpcoming, reportPath, upcomingEvents } from "@/lib/events";
 import NotFound from "./NotFound";
 
-const Tabs = ({ active }: { active: "upcoming" | "past" | "reports" }) => <nav aria-label="Events" className="mb-10 flex gap-6 border-b border-border">
+const Tabs = ({ active }: { active: "upcoming" | "past" | "reports" }) => <nav aria-label="Events" className="mb-10 flex flex-wrap gap-x-6 gap-y-4 border-b border-border">
   {([["upcoming", "Upcoming Events", "/events"], ["past", "Past Events", "/events/past"], ["reports", "Event Reports", "/events/reports"]] as const).map(([key, label, to]) =>
     <Link key={key} to={to} aria-current={active === key ? "page" : undefined} className={`-mb-px border-b-2 pb-3 font-semibold ${active === key ? "border-secondary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>{label}</Link>)}
 </nav>;
@@ -39,7 +39,7 @@ export const EventReports = () => {
     <section className="section-padding bg-background"><div className="mx-auto max-w-4xl"><Tabs active="reports" />
       <div className="space-y-6">{list.map(e => <article key={e.slug} className="rounded-md border border-border bg-card p-8">
         <p className="text-sm uppercase tracking-[0.2em] text-secondary-text">{e.label} · {e.date}</p>
-        <h3 className="mt-3 font-heading text-2xl font-bold">{e.report!.title}</h3>
+        <h2 className="mt-3 font-heading text-2xl font-bold">{e.report?.title}</h2>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Button asChild><Link to={reportPath(e.slug)}>Read the Report</Link></Button>
           {e.reportUrl && <Button asChild variant="link" className="px-0"><a href={e.reportUrl} target="_blank" rel="noopener noreferrer">Open the Original Document</a></Button>}
@@ -79,17 +79,22 @@ export const EventDetail = () => {
       <div className="space-y-12">
         <div><p className="text-sm uppercase tracking-[0.2em] text-secondary-text">{event.label}</p><h2 className="mt-3 font-heading text-2xl">Theme: {event.theme}</h2>
           <dl className="mt-6 grid gap-4 sm:grid-cols-3"><div><dt className="text-xs uppercase tracking-wider text-muted-foreground">Date</dt><dd>{event.date}</dd></div><div><dt className="text-xs uppercase tracking-wider text-muted-foreground">Time</dt><dd>{event.time}</dd></div><div><dt className="text-xs uppercase tracking-wider text-muted-foreground">Venue</dt><dd>{event.venue}</dd></div></dl>
+          {(event.durationHours !== undefined || event.participants !== undefined) && <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+            {event.durationHours !== undefined && <div><dt className="text-xs uppercase tracking-wider">Duration</dt><dd>{event.durationHours} hours</dd></div>}
+            {event.participants !== undefined && <div><dt className="text-xs uppercase tracking-wider">Participants</dt><dd>{event.participants}</dd></div>}
+          </dl>}
+          {event.confirmationNote && <p className="mt-4">{event.confirmationNote}</p>}
           {upcoming && <div className="mt-8"><Countdown startsAt={event.startsAt} tone="light" /></div>}
           {upcoming && <Button asChild size="lg" className="mt-8"><a href={event.link} target="_blank" rel="noopener noreferrer">{event.cta}</a></Button>}
           {!upcoming && event.report && <Button asChild size="lg" className="mt-8"><a href="#report">View the Report</a></Button>}
         </div>
         <div><h2 className="mb-6 font-heading text-2xl">{event.slug === "ai-for-accessibility" ? "Facilitators" : "Guest Speakers"}</h2>
-          {event.speakers.length ? <ul className="grid gap-6 sm:grid-cols-2">{event.speakers.map(s => <li key={s.name} className="flex items-center gap-4">{s.photo && <img src={s.photo} alt={s.name} className="h-20 w-20 rounded-md object-cover" />}<div><p className="font-semibold">{s.name}</p><p className="text-sm text-muted-foreground">{s.title}</p></div></li>)}</ul>
+          {event.speakers.length ? <ul className="grid gap-6 sm:grid-cols-2">{event.speakers.map(s => <li key={s.name} className="flex items-center gap-4">{s.photo && <img src={s.photo} alt={`Portrait of ${s.name}`} loading="lazy" decoding="async" className="h-20 w-20 rounded-md object-cover" />}<div><p className="font-semibold">{s.name}</p><p className="text-sm text-muted-foreground">{s.title}</p></div></li>)}</ul>
             : <p className="text-muted-foreground">Speaker details will be published here.</p>}
         </div>
         {!upcoming && <div><h2 className="mb-4 font-heading text-2xl">Event Summary</h2><p className="leading-relaxed text-muted-foreground">{event.recap ?? "The event recap will be published here."}</p></div>}
       </div>
-      {event.image ? <img src={event.image} alt={event.imageAlt ?? `Flyer for ${event.title}`} className="w-full self-start rounded-md object-contain" /> : <SiteImg slot="events.body2" className="aspect-[4/5] w-full self-start rounded-md" />}
+      {event.image ? <img src={event.image} alt={event.imageAlt ?? `Flyer for ${event.title}`} loading="lazy" decoding="async" className="w-full self-start rounded-md object-contain" /> : <SiteImg slot="events.body2" className="aspect-[4/5] w-full self-start rounded-md" />}
     </div></section>
     {!upcoming && <section id="report" className="section-padding scroll-mt-28 bg-tint"><div className="mx-auto max-w-[1200px]">
       <p className="mb-3 font-body text-sm uppercase tracking-[0.2em] text-secondary-text">Event Report</p>

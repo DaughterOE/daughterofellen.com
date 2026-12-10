@@ -15,13 +15,14 @@ export default {
     extend: {
       fontFamily: {
         heading: ['Inter', 'Arial', 'sans-serif'],
-        body: ['Inter', 'Arial', 'sans-serif'],
+        body: ['Source Sans 3', 'Arial', 'sans-serif'],
       },
       colors: {
         ocean: "hsl(var(--ocean))",
         copper: "hsl(var(--copper))",
         "copper-text": "hsl(var(--copper-text))",
         mineral: "hsl(var(--mineral))",
+        white: "hsl(var(--white))",
         "warm-white": "hsl(var(--warm-white))",
         authority: { DEFAULT: "hsl(var(--authority))", foreground: "hsl(var(--authority-foreground))" },
         tint: "hsl(var(--tint))",

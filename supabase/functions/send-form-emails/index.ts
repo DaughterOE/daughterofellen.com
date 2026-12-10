@@ -1,6 +1,8 @@
 // Sends two emails via Resend for any form submission:
 // 1. Confirmation to the person who filled the form
 // 2. Notification to info@daughterofellen.org with all submitted data
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { legacyFormSchema } from "../_shared/legacyFormSchema.ts";
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -11,7 +13,7 @@ const NOTIFY_TO = 'info@daughterofellen.org';
 const FROM = 'Daughter of Ellen <info@daughterofellen.org>';
 
 function escapeHtml(s: string) {
-  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] ?? c));
 }
 
 function row(label: string, value: unknown) {
@@ -28,14 +30,15 @@ async function sendEmail(apiKey: string, payload: Record<string, unknown>) {
   });
   const text = await res.text();
   if (!res.ok) {
-    console.error('Resend error', res.status, text);
-    throw new Error(`Resend ${res.status}: ${text}`);
+    console.error('Email provider rejected the send', res.status);
+    throw new Error(`Email provider returned ${res.status}`);
   }
   return text;
 }
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
+  if (req.method !== 'POST') return new Response('Use POST.', { status: 405, headers: corsHeaders });
 
   const apiKey = Deno.env.get('RESEND_API_KEY');
   if (!apiKey) {
@@ -55,13 +58,20 @@ Deno.serve(async (req) => {
     });
   }
 
-  const { formSource = 'website', fullName = '', email = '', phone, subject, message, extra } = body || {};
-  if (!email || typeof email !== 'string') {
+  const { submissionId, ...input } = body || {};
+  const parsed = legacyFormSchema.safeParse({ ...input, id: submissionId });
+  if (!parsed.success) {
     return new Response(JSON.stringify({ error: 'email is required' }), {
       status: 400,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   }
+  const { formSource, fullName, email, phone, subject, message, extra } = parsed.data;
+  const url = Deno.env.get('SUPABASE_URL'), key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (!url || !key) return new Response('Unavailable.', { status: 503, headers: corsHeaders });
+  const db = createClient(url, key);
+  const { data: stored } = await db.from('contact_submissions').select('email,full_name,form_source').eq('id', submissionId).maybeSingle();
+  if (!stored || stored.email !== email || stored.full_name !== fullName || stored.form_source !== formSource) return new Response('Saved submission required.', { status: 400, headers: corsHeaders });
 
   const submitterName = fullName || 'Friend';
 

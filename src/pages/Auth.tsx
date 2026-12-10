@@ -46,7 +46,7 @@ const Auth = () => {
           <p className="mt-2 text-sm text-muted-foreground">
             Sign in to manage media features and view form submissions.
           </p>
-          <form noValidate onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form noValidate aria-label="Administrator sign in" onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
               <Label htmlFor="email">Email (required)</Label>
               <Input autoComplete="email" {...a11y.field("email")} id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -60,13 +60,13 @@ const Auth = () => {
             </Button>
             {a11y.error("email")}{a11y.error("password")}{a11y.feedback}
           </form>
-          <button
+          <Button variant="link"
             type="button"
             className="mt-4 text-xs text-muted-foreground underline"
             onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
           >
             {mode === "signin" ? "Need an account? Sign up" : "Have an account? Sign in"}
-          </button>
+          </Button>
         </div>
       </section>
     </main>

@@ -1,14 +1,27 @@
-import { ActionLink, CalloutBand, ContentBand, TextCards, ImageTextRow, PageHeading, ProgramGrid } from "@/components/InstitutionalLayout";
-import { brand } from "@/lib/institutionalContent";
-const partnerTypes = [
-  { title: "Corporate" }, { title: "School" }, { title: "Government" },
-  { title: "NGO" }, { title: "Funder" }, { title: "Technical" },
-];
-const Partner = () => <main className="pt-24"><PageHeading title="Partner With Us" description={brand.descriptor} parent={{label: "Get Involved", path: "/get-involved"}} />
-  <ContentBand><ImageTextRow slot="partner.body1" title="Build Inclusion Together"><p>Corporate, school, government, NGO, funder and technical partnerships.</p><div className="flex flex-wrap gap-4 pt-2"><ActionLink to="mailto:partnerships@daughterofellen.org?subject=Partnership%20Enquiry">Start a Partnership Inquiry</ActionLink><ActionLink to="/impact" secondary>View Impact</ActionLink></div></ImageTextRow></ContentBand>
-  <ContentBand tone="tint"><TextCards items={partnerTypes} /></ContentBand>
-  <CalloutBand tone="muted">{brand.support}</CalloutBand>
-  <ContentBand title="Our Delivery Areas"><ProgramGrid /></ContentBand>
-  <ContentBand tone="muted"><ImageTextRow slot="partner.body2" title="Fund the Access Fund" reverse><div><ActionLink to="/projects/access-fund">Explore the Access Fund</ActionLink></div></ImageTextRow></ContentBand>
+import { Building2, Landmark, GraduationCap, Globe2, Cpu, Users } from "lucide-react";
+import { ActionLink, CalloutBand, ContentBand, ImageTextRow, PageHeading } from "@/components/InstitutionalLayout";
+import EnquiryForm from "@/components/EnquiryForm";
+import { Button } from "@/components/ui/button";
+import { partnerDownloads, partnershipTypes, tanaa } from "@/lib/engagementContent";
+const icons = [Building2, Landmark, GraduationCap, Globe2, Cpu, Users];
+const Partner = () => <main className="pt-24">
+  <PageHeading title="Let's Build a More Inclusive Future." description="We work with organisations seeking to advance neurodiversity, disability inclusion, accessibility and equitable participation." crumb="Partner With Us" parent={{ label: "Get Involved", path: "/get-involved" }} action={<ActionLink to="/partner#partnership-opportunities" secondary>Explore Partnership Opportunities</ActionLink>} />
+  <ContentBand title="Partnership opportunities" id="partnership-opportunities">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{partnershipTypes.map((type, index) => {
+      const Icon = icons[index];
+      return <article key={type} className="flex flex-col gap-6 rounded-md border border-border bg-card p-7">
+        {Icon && <Icon aria-hidden="true" className="h-9 w-9 text-secondary-text" strokeWidth={1.5} />}
+        <h3 className="font-heading text-xl">{type}</h3>
+      </article>;
+    })}</div>
+  </ContentBand>
+  <ContentBand tone="tint"><ImageTextRow slot="partner.body1" title="Work with DOE"><p>We work with organisations seeking to advance neurodiversity, disability inclusion, accessibility and equitable participation.</p><p><a href="mailto:partnerships@daughterofellen.org" className="break-all text-secondary-text underline">partnerships@daughterofellen.org</a></p><div><ActionLink to="/impact" secondary>Explore Our Impact</ActionLink></div></ImageTextRow></ContentBand>
+  <ContentBand title="Partnership enquiry" id="partnership-enquiry"><EnquiryForm source="partnership-enquiry" /></ContentBand>
+  <CalloutBand>Let's Build a More Inclusive Future.</CalloutBand>
+  <ContentBand title="Partnership resources" tone="muted">
+    <p className="mb-6 max-w-3xl text-lg text-muted-foreground">[APPROVED CORPORATE PROFILE AND IMPACT SUMMARY TO BE PROVIDED BY DOE]</p>
+    <div className="flex flex-wrap gap-4">{partnerDownloads.map(file => <Button asChild key={file.title} variant="outline" className="h-auto min-h-11 whitespace-normal"><a href={file.href} download>Download {file.title} (placeholder)</a></Button>)}</div>
+    {tanaa.prospectus && <div className="mt-6"><ActionLink to={tanaa.prospectus}>Download TANAA Prospectus</ActionLink></div>}
+  </ContentBand>
 </main>;
 export default Partner;

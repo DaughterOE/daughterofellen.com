@@ -17,17 +17,17 @@ export function ActionLink({ to, children, secondary = false }: { to: string; ch
 }
 
 /** Image from a managed slot. Admins can replace it from /admin/images. */
-export function SiteImg({ slot, className = "", eager = false }: { slot: SiteImageSlot; className?: string; eager?: boolean }) {
+export function SiteImg({ slot, className = "", eager = false, decorative = false }: { slot: SiteImageSlot; className?: string; eager?: boolean; decorative?: boolean }) {
   const image = useSiteImage(slot);
-  return <img src={image.src} alt={image.alt} loading={eager ? "eager" : "lazy"} decoding="async" className={`object-cover ${image.position ?? "object-center"} ${className}`} />;
+  return <img src={image.src} alt={decorative ? "" : image.alt} loading={eager ? "eager" : "lazy"} decoding="async" className={`object-cover ${image.position ?? "object-center"} ${className}`} />;
 }
 
 /** Inner page banner: full-width image, brand gradient, breadcrumb, title and one-line intro. */
-export function PageHeading({ title, description, parent, slot, crumb }: { title: string; description?: string; parent?: { label: string; path: string }; slot?: SiteImageSlot; crumb?: string }) {
+export function PageHeading({ title, description, parent, slot, crumb, eyebrow, action }: { title: string; description?: string; parent?: { label: string; path: string }; slot?: SiteImageSlot; crumb?: string; eyebrow?: string; action?: ReactNode }) {
   const { pathname } = useLocation();
   const heroSlot = slot ?? getPageConfig(pathname)?.hero ?? "about.hero";
   return <header className="relative isolate flex min-h-[35vh] items-end overflow-hidden bg-authority text-authority-foreground md:min-h-[50vh]">
-    <SiteImg slot={heroSlot} eager className="absolute inset-0 -z-20 h-full w-full" />
+    <SiteImg slot={heroSlot} eager decorative className="absolute inset-0 -z-20 h-full w-full" />
     <div aria-hidden="true" className="page-hero-scrim absolute inset-0 -z-10" />
     <div className={`${contentWidth} px-6 pb-10 pt-16 md:px-12 md:pb-14`}>
       <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-sm text-authority-foreground/85">
@@ -35,9 +35,11 @@ export function PageHeading({ title, description, parent, slot, crumb }: { title
         {parent && <><Link to={parent.path} className="hover:underline underline-offset-4">{parent.label}</Link><span aria-hidden="true">/</span></>}
         <span aria-current="page" className="text-authority-foreground">{crumb ?? title}</span>
       </nav>
+      {eyebrow && <p className="mb-4 font-heading text-sm font-semibold uppercase tracking-widest text-authority-foreground/90">{eyebrow}</p>}
       <h1 className="max-w-4xl font-heading text-4xl leading-tight md:text-5xl">{title}</h1>
       <div className="my-5 h-1 w-16 bg-secondary" />
       {description && <p className="max-w-3xl text-lg leading-relaxed text-authority-foreground/90">{description}</p>}
+      {action && <div className="mt-6">{action}</div>}
     </div>
   </header>;
 }
@@ -86,12 +88,13 @@ export function CalloutBand({ children, source, tone = "tint" }: { children: Rea
 
 export type TextCardItem = { title: string; description?: ReactNode; to?: string; action?: string };
 
-export function TextCards({ items, columns = 3 }: { items: TextCardItem[]; columns?: 2 | 3 | 4 }) {
+export function TextCards({ items, columns = 3, headingLevel = 3 }: { items: TextCardItem[]; columns?: 2 | 3 | 4; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const cols = columns === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
   return <div className={`grid gap-5 ${cols}`}>
     {items.map(item => {
       const body = <>
-        <h3 className="border-t-2 border-copper pt-4 font-heading text-xl leading-snug">{item.title}</h3>
+        <Heading className="border-t-2 border-copper pt-4 font-heading text-xl leading-snug">{item.title}</Heading>
         {item.description && <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{item.description}</p>}
         {item.to && <span className="mt-5 inline-block text-sm font-semibold text-secondary-text underline-offset-4 group-hover:underline">{item.action ?? "Explore"}</span>}
       </>;
@@ -105,11 +108,12 @@ export function TextCards({ items, columns = 3 }: { items: TextCardItem[]; colum
   </div>;
 }
 
-export function NumberedSteps({ items }: { items: { title: string; description?: ReactNode }[] }) {
+export function NumberedSteps({ items, headingLevel = 3 }: { items: { title: string; description?: ReactNode }[]; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
     {items.map((item, i) => <li key={item.title} className="border-t-2 border-copper pt-5">
       <span className="font-heading text-3xl text-secondary-text">{String(i + 1).padStart(2, "0")}</span>
-      <h3 className="mt-2 font-heading text-xl leading-snug">{item.title}</h3>
+      <Heading className="mt-2 font-heading text-xl leading-snug">{item.title}</Heading>
       {item.description && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>}
     </li>)}
   </ol>;
@@ -117,7 +121,7 @@ export function NumberedSteps({ items }: { items: { title: string; description?:
 
 export function Foundations({ heading = true, tone = "default" }: { heading?: boolean; tone?: Tone }) {
   return <ContentBand title={heading ? "Our Foundations" : undefined} tone={tone}>
-    <NumberedSteps items={foundations.map(item => ({ title: item.title, description: item.description }))} />
+    <NumberedSteps headingLevel={heading ? 3 : 2} items={foundations.map(item => ({ title: item.title, description: item.description }))} />
   </ContentBand>;
 }
 

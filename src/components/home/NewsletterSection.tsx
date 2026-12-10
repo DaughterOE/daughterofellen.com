@@ -32,26 +32,27 @@ export const NewsletterForm = ({ className = "mt-8 flex flex-col items-center ga
   };
 
   return (
-          <form noValidate onSubmit={handleSubmit} className={`${className} flex-wrap items-end`}>
-            <div className="min-w-0 flex-1">
+          <form noValidate aria-label="Newsletter subscription" onSubmit={handleSubmit} className={`${className} flex-wrap items-end`}>
+            <div className="w-full min-w-0 flex-1 sm:w-auto">
             <label htmlFor="newsletter-email" className="mb-2 block text-base">Email address (required)</label>
             <input
               id="newsletter-email"
               autoComplete="email"
               {...a11y.field("newsletter-email")}
               type="email"
+              maxLength={255}
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
-              className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-all duration-300 input-gold-focus focus:outline-none sm:max-w-sm"
+              className="w-full rounded-md border border-border bg-background px-4 py-3 text-base text-foreground transition-colors duration-200 input-gold-focus focus:outline-none"
             />
             {a11y.error("newsletter-email")}
             </div>
             <Button
               type="submit"
               disabled={loading}
-              className="shrink-0 rounded-md bg-secondary px-8 py-3 font-body text-sm font-semibold text-secondary-foreground transition-all duration-300 disabled:opacity-60"
+              className="shrink-0 rounded-md bg-secondary px-8 py-3 text-sm font-semibold text-secondary-foreground transition-all duration-300 disabled:opacity-60"
             >
               {loading ? "..." : "Subscribe"}
             </Button>

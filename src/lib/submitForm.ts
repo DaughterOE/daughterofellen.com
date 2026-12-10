@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { legacyFormSchema } from "../../supabase/functions/_shared/legacyFormSchema";
 
 export type FormPayload = {
   formSource: string;
@@ -16,29 +17,10 @@ export type FormPayload = {
  * via Resend.
  */
 export async function submitForm(payload: FormPayload): Promise<{ ok: boolean; error?: string }> {
-  const composedMessage =
-    payload.message ||
-    (payload.extra
-      ? Object.entries(payload.extra)
-          .map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : v}`)
-          .join("\n")
-      : "");
-
-  const id = crypto.randomUUID();
-
-  const { error } = await supabase.from("contact_submissions").insert({
-    id,
-    full_name: payload.fullName,
-    email: payload.email,
-    phone: payload.phone ?? null,
-    subject: payload.subject ?? null,
-    message: composedMessage || "(no message)",
-    form_source: payload.formSource,
-  });
-
-  if (error) {
-    return { ok: false, error: error.message };
-  }
+  const parsed = legacyFormSchema.safeParse({ ...payload, id: crypto.randomUUID(), website: "" });
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check your details." };
+  const { data, error } = await supabase.functions.invoke("submit-website-form", { body: parsed.data });
+  if (error || !data?.ok) return { ok: false, error: "Your submission could not be saved." };
 
   // Fire-and-forget: send confirmation to submitter + notification to info@
   void supabase.functions.invoke("send-form-emails", {
@@ -48,8 +30,9 @@ export async function submitForm(payload: FormPayload): Promise<{ ok: boolean; e
       email: payload.email,
       phone: payload.phone || undefined,
       subject: payload.subject || undefined,
-      message: composedMessage || undefined,
+      message: payload.message || undefined,
       extra: payload.extra,
+      submissionId: data.id,
     },
   });
 

@@ -1,5 +1,4 @@
 import ScrollReveal from "@/components/ScrollReveal";
-import CountUp from "@/components/CountUp";
 
 const stats = [
   { value: 30, suffix: " million", label: "Estimated persons living with disabilities in Nigeria" },
@@ -16,8 +15,7 @@ const StatsSection = () => (
           <ScrollReveal key={i} delay={i * 120}>
             <div className="rounded-xl border border-border bg-card p-8 text-center transition-all duration-500 hover:border-secondary hover:-translate-y-1">
               <div className="font-heading text-4xl font-bold text-secondary">
-                {stat.prefix && <span>{stat.prefix}</span>}
-                <CountUp end={stat.value} suffix={stat.suffix} />
+                [TO CONFIRM]
               </div>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{stat.label}</p>
             </div>

@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { ActionLink, CalloutBand, ContentBand, Foundations, TextCards, ImageTextRow, PageHeading, ProgramGrid } from "@/components/InstitutionalLayout";
 import { brand, communityUrl, programs } from "@/lib/institutionalContent";
+import { impactData, programmeReportDownloads } from "@/lib/impactData";
 import type { SiteImageSlot } from "@/lib/siteImages";
 import NotFound from "@/pages/NotFound";
 
@@ -26,7 +27,7 @@ export function OurApproach() {
 
 export function GetSupport() {
   return <main className="pt-24"><PageHeading title="Get Support" description={brand.support} />
-    <ContentBand><TextCards columns={2} items={[
+    <ContentBand><TextCards headingLevel={2} columns={2} items={[
       { title: "Parents & Caregivers", description: programs[0].description, to: "/what-we-do/family-support", action: "Parent & Family Resources" },
       { title: "Neurodivergent & Disabled Adults", description: brand.adult, to: "/what-we-do/adult-community", action: "Explore Adult Community" },
       { title: "Access Fund", description: programs[5].description, to: "/projects/access-fund", action: "Access Fund Information" },
@@ -101,10 +102,53 @@ export function Learn() {
   </main>;
 }
 
-export function Impact() {
-  return <main className="pt-24"><PageHeading title="Impact & Evidence" description={programs[7].description} />
-    <ContentBand><ImageTextRow slot="impact.body1" title="Building the evidence"><p>DOE should prove work without overstating maturity. Reach, participation, outputs and outcomes are distinct measures.</p><div className="flex flex-wrap gap-4 pt-2"><ActionLink to="/events/past">Explore Past Events</ActionLink><ActionLink to="/media" secondary>View Media Features</ActionLink></div></ImageTextRow></ContentBand>
-    <CalloutBand>Reach, participation, outputs and outcomes are distinct measures.</CalloutBand>
-    <ContentBand tone="muted"><ImageTextRow slot="impact.body2" title="Evidence & Partnership" reverse><div className="flex flex-wrap gap-4"><ActionLink to="/partner">Partner With Us</ActionLink><ActionLink to={inquiry("Research and Evidence Inquiry")} secondary>Contact DOE About Evidence</ActionLink></div></ImageTextRow></ContentBand>
+export function EducationTechnology() {
+  return <main className="pt-24">
+    <PageHeading title="Education & Technology" description={brand.technology} parent={{ label: "Our Work", path: "/what-we-do" }} />
+    <ContentBand>
+      <ImageTextRow slot="technology-accessibility.body1" title="Inclusive Education and Accessible Technology">
+        <p>{brand.services}</p>
+        <div className="flex flex-wrap gap-4 pt-2">
+          <ActionLink to="/what-we-do/inclusive-education">Inclusive Education</ActionLink>
+          <ActionLink to="/what-we-do/technology-accessibility" secondary>Technology &amp; Accessibility</ActionLink>
+        </div>
+      </ImageTextRow>
+    </ContentBand>
+    <CalloutBand>Technology can remove barriers, or reproduce them.</CalloutBand>
+    <ContentBand title="Focus Areas" tone="muted"><TextCards items={technologyModules} /></ContentBand>
+    <ContentBand title="2026 Education & Technology Reports">
+      <TextCards columns={2} items={[
+        { title: "AI for Accessibility Masterclass", description: "7 August 2026, 6 to 9 p.m. WAT, three hours, 366 participants.", to: "/events/ai-for-accessibility#report", action: "Read the Report" },
+        { title: "November 2026 School Outreach", description: "Building more inclusive learning environments in Lagos and Abuja.", to: "/events/school-outreach-november-2026#report", action: "Read the Report" },
+      ]} />
+    </ContentBand>
+  </main>;
+}
+
+export function AnnualReports() {
+  const reports = programmeReportDownloads();
+  return <main className="pt-24">
+    <PageHeading title="Annual Reports" description={impactData.note} parent={{ label: "Our Impact", path: "/impact" }} />
+    <ContentBand title="Annual Reports">
+      {impactData.annualReports.length ? <div className="divide-y divide-border">{impactData.annualReports.map(report => <article key={report.downloadUrl} className="flex flex-wrap items-center justify-between gap-6 py-6">
+        <div><p className="text-sm text-secondary-text">{report.period}</p><h3 className="mt-2 font-heading text-xl">{report.title}</h3></div>
+        <ActionLink to={report.downloadUrl}>Download Annual Report</ActionLink>
+      </article>)}</div> : <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-muted-foreground">
+        <p>[ANNUAL REPORT DOWNLOADS TO BE PROVIDED BY DOE]</p>
+        <p>Reporting period: {impactData.year}. Quarterly breakdown and report cut-off date: [TO CONFIRM]</p>
+      </div>}
+    </ContentBand>
+    <ContentBand title="Available 2026 Programme Reports" tone="muted">
+      <div className="divide-y divide-border border-y border-border">
+        {reports.map(report => <article key={report.slug} className="grid gap-5 py-6 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div><p className="mb-1 text-sm text-secondary-text">{report.date}</p><h3 className="max-w-3xl font-heading text-xl leading-snug">{report.title}</h3></div>
+          <div className="flex flex-wrap gap-3">
+            <ActionLink to={report.readUrl} secondary>Read the Report</ActionLink>
+            {report.downloadUrl ? <ActionLink to={report.downloadUrl}>Download PDF</ActionLink> : <p className="self-center text-sm text-muted-foreground">[REPORT DOWNLOAD TO BE PROVIDED]</p>}
+          </div>
+        </article>)}
+      </div>
+      <div className="mt-8"><ActionLink to="/impact">Explore Our Impact</ActionLink></div>
+    </ContentBand>
   </main>;
 }

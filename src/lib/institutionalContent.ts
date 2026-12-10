@@ -8,6 +8,17 @@ export const brand = {
   adult: "A community for neurodivergent adults, including people who are diagnosed, self-identifying or still exploring their neurodivergence, to connect, learn, share experiences and access practical resources without judgment.",
 };
 
+export const organisation = {
+  independent: "Daughter of Ellen is an independent organisation advancing neurodiversity, disability inclusion and accessibility.",
+  staffing: "DOE runs with staff and volunteers.",
+  missionAudience: "DOE works with children, adults, professionals and persons with disabilities.",
+  communityAudience: "Our community welcomes parents, educators, professionals, advocates, neurodivergent adults and persons with disabilities.",
+  founderName: "Eyvonne Eleko",
+  founderTitle: "Founder [TO CONFIRM]",
+  founderSummary: "Eyvonne Eleko's work with DOE is focused on dignity, access, participation and systems change.",
+  communitySpelling: "Community name spelling: Tende vs Tend [TO CONFIRM]",
+};
+
 export const foundations = [
   { title: "Identify & Support Early", description: "We advocate for earlier identification, informed support and access to appropriate services so children and families are not left navigating alone. Early support should be timely, culturally relevant and connected to practical next steps." },
   { title: "Equip Families & Educators", description: "We equip parents, caregivers, educators and institutions with practical knowledge, tools and community so neurodivergent people and persons with disabilities can be supported with dignity and competence." },
@@ -35,36 +46,34 @@ export function programPath(slug: string) {
   return `/what-we-do/${slug}`;
 }
 
-export const navigation = [
-  { label: "About", path: "/about", links: [
-    { label: "Our Story", path: "/about" }, { label: "Mission & Vision", path: "/mission" },
-    { label: "Our Approach", path: "/our-approach" }, { label: "Leadership", path: "/founder" },
-    { label: "Tende by DOE", path: "/tende" }, { label: "Contact", path: "/contact" },
-  ] },
-  { label: "What We Do", path: "/what-we-do", links: [
-    { label: "Explore What We Do", path: "/what-we-do" }, ...deliveryAreas.filter(p => p.slug !== "research-evidence").map(p => ({ label: p.title, path: programPath(p.slug) })),
-  ] },
-  { label: "Learn", path: "/learn", links: [
-    { label: "Learn & Train", path: "/learn" }, { label: "Inclusive Education", path: "/what-we-do/inclusive-education" },
-    { label: "Workplace Inclusion", path: "/what-we-do/workplace-inclusion" }, { label: "Technology & Accessibility", path: "/what-we-do/technology-accessibility" },
-  ] },
-  { label: "Reports", path: "/impact", links: [
-    { label: "Event Reports", path: "/events/reports" }, { label: "Impact Reports", path: "/impact" }, { label: "Media Features", path: "/media" },
-  ] },
-  { label: "Get Involved", path: "/get-involved", links: [
-    { label: "Get Involved", path: "/get-involved" }, { label: "Partner With Us", path: "/partner" },
-    { label: "Fund the Work", path: "/get-involved#fund-the-work" }, { label: "Volunteer", path: "/get-involved#volunteer" },
-  ] },
-  { label: "Events", path: "/events", links: [
-    { label: "Upcoming Events", path: "/events" }, { label: "Past Events", path: "/events/past" },
-    { label: "Event Reports", path: "/events/reports" },
-  ] },
-  { label: "Projects", path: "/projects", links: [
-    { label: "Our Projects", path: "/projects" }, { label: "DOE Access Fund", path: "/projects/access-fund" },
-    { label: "Abuja Declaration", path: "/abuja-declaration" }, { label: "Lagos Awareness Walk", path: "/events/lagos-awareness-walk" },
-  ] },
-];
-
 export const volunteerUrl = "https://doe-serve-connect.base44.app/";
 
 export const communityUrl = "https://chat.whatsapp.com/GsfURXWU8fK6EnWHG8x2CW";
+
+export const navigation = [
+  { label: "About Us", path: "/about", links: [
+    { label: "Who We Are", path: "/about" }, { label: "Mission & Vision", path: "/mission" }, { label: "Our Founder", path: "/about/founder" },
+  ] },
+  { label: "Our Work", path: "/what-we-do", links: [
+    { label: "Programme Portfolio", path: "/what-we-do" }, { label: "Access Fund", path: "/projects/access-fund" },
+    { label: "Education & Technology", path: "/our-work/education-technology" }, { label: "Community Engagement", path: "/community" }, { label: "Advocacy & Policy", path: "/abuja-declaration" },
+  ] },
+  { label: "Our Impact", path: "/impact", links: [
+    { label: "Impact at a Glance", path: "/impact" }, { label: "Programme Reports", path: "/events/reports" },
+    { label: "Annual Reports", path: "/impact/annual-reports" }, { label: "Media Coverage", path: "/media" },
+  ] },
+  { label: "Events", path: "/events", links: [
+    { label: "TANAA 1.0", path: "/tanaa" }, { label: "Upcoming Events", path: "/events" }, { label: "Past Events", path: "/events/past" },
+  ] },
+  { label: "Get Involved", path: "/get-involved", links: [
+    { label: "Partner With Us", path: "/partner" }, { label: "Volunteer", path: volunteerUrl },
+    { label: "Join Our Community", path: communityUrl }, { label: "Donate", path: "/donate" },
+  ] },
+];
+
+export const footerLinks = [
+  { label: "Privacy Policy", path: "/privacy" }, { label: "Cookie Notice", path: "/cookies" },
+  { label: "Safeguarding Statement", path: "/safeguarding" }, { label: "Photography and Media Consent", path: "/photography-media-consent" },
+  { label: "Complaints and Feedback", path: "/complaints" }, { label: "Terms of Use", path: "/terms" },
+  { label: "Accessibility Statement", path: "/accessibility" }, { label: "Contact", path: "/contact" },
+];

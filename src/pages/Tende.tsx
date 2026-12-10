@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { organisation } from "@/lib/institutionalContent";
 import { useEffect } from "react";
 import { ActionLink, CalloutBand, ContentBand, TextCards, ImageTextRow, PageHeading } from "@/components/InstitutionalLayout";
 
@@ -36,6 +37,7 @@ const Tende = () => {
 
     <ContentBand>
       <ImageTextRow slot="tende.body1" title="Who This Space Is For">
+        <p>{organisation.communitySpelling}</p>
         <p>Tende. A name we created for a space we believed needed to exist. A word that sounds like what it means to us: to tend, to care, to do the quiet and necessary work of looking after something that matters.</p>
         <p className="font-heading text-xl italic text-foreground">That something is you.</p>
         <p>Tende by DOE is not a clinical service. It is a community. It is built for anyone navigating burnout, anxiety, depression, grief, or the particular exhaustion that comes from holding everything together for so long that you forgot what it felt like to put anything down.</p>
@@ -51,11 +53,11 @@ const Tende = () => {
 
     <ContentBand>
       <ImageTextRow slot="tende.body2" title="Tende Events" reverse>
-        <p>Our first Tende by DOE gathering takes place in Lagos, Nigeria, bringing people together around rest, recovery and the work of tending to yourself. Tende events are open to anyone who is carrying more than they should carry alone, wherever they are.</p>
+        <p>The 7 November 2026 Tende by DOE gathering was listed in Lagos, Nigeria, bringing people together around rest, recovery and the work of tending to yourself. Tende events are open to anyone who is carrying more than they should carry alone, wherever they are.</p>
         <p>We are also building Tende programming in the United States, beginning with Dallas, Texas.</p>
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <ActionLink to="/join-tende">Join the Tende Community</ActionLink>
-          <ActionLink to="/events/tende-sessions-01-mode" secondary>Register for a Tende Event</ActionLink>
+          <ActionLink to="/events/tende-sessions-01-mode" secondary>View Past Event Details</ActionLink>
           <Link to="/contact" className="px-2 py-2.5 font-body text-sm font-semibold text-foreground underline-offset-4 hover:underline">Contact Us</Link>
         </div>
       </ImageTextRow>
