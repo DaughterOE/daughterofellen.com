@@ -1,12 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { useFormFeedback } from "@/hooks/useFormFeedback";
-import { useState } from "react";
+import { useId, useState } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 import { toast } from "@/hooks/use-toast";
 import { submitForm } from "@/lib/submitForm";
 
 export const NewsletterForm = ({ className = "mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center" }: { className?: string }) => {
   const a11y = useFormFeedback();
+  const emailId = `newsletter-email-${useId()}`;
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -34,11 +35,11 @@ export const NewsletterForm = ({ className = "mt-8 flex flex-col items-center ga
   return (
           <form noValidate aria-label="Newsletter subscription" onSubmit={handleSubmit} className={`${className} flex-wrap items-end`}>
             <div className="w-full min-w-0 flex-1 sm:w-auto">
-            <label htmlFor="newsletter-email" className="mb-2 block text-base">Email address (required)</label>
+            <label htmlFor={emailId} className="mb-2 block text-base">Email address (required)</label>
             <input
-              id="newsletter-email"
+              id={emailId}
               autoComplete="email"
-              {...a11y.field("newsletter-email")}
+              {...a11y.field(emailId)}
               type="email"
               maxLength={255}
               required
@@ -47,12 +48,12 @@ export const NewsletterForm = ({ className = "mt-8 flex flex-col items-center ga
               placeholder="Enter your email address"
               className="w-full rounded-md border border-border bg-background px-4 py-3 text-base text-foreground transition-colors duration-200 input-gold-focus focus:outline-none"
             />
-            {a11y.error("newsletter-email")}
+            {a11y.error(emailId)}
             </div>
             <Button
               type="submit"
               disabled={loading}
-              className="shrink-0 rounded-md bg-secondary px-8 py-3 text-sm font-semibold text-secondary-foreground transition-all duration-300 disabled:opacity-60"
+              className="shrink-0 px-8 py-3 text-base font-semibold disabled:opacity-60"
             >
               {loading ? "..." : "Subscribe"}
             </Button>

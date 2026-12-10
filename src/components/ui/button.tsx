@@ -1,20 +1,23 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
+import { ArrowRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[6px] font-heading text-sm font-semibold ring-offset-background transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "doe-button inline-flex items-center justify-center gap-2 whitespace-normal rounded-lg font-body text-base font-semibold ring-offset-background transition-colors focus-visible:outline focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-copper-text hover:text-authority-foreground",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        default: "bg-accent text-accent-foreground hover:bg-accent/90",
+        primary: "bg-accent text-accent-foreground hover:bg-accent/90",
+        dark: "bg-authority text-authority-foreground hover:bg-authority/90",
+        destructive: "bg-authority text-authority-foreground hover:bg-authority/90",
         outline: "border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-primary-foreground",
-        secondary: "bg-mineral text-ocean hover:bg-ocean hover:text-authority-foreground",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-foreground underline-offset-4 hover:underline",
+        secondary: "border-2 border-primary bg-transparent text-primary",
+        ghost: "text-foreground hover:bg-accent-tint",
+        link: "text-foreground font-bold hover:text-secondary-text",
       },
       size: {
         default: "min-h-11 px-4 py-2",
@@ -37,9 +40,14 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, children, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
-    return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
+    const appearance = variant === "outline" || variant === "secondary" ? "secondary" : variant === "dark" || variant === "destructive" ? "dark" : variant === "link" || variant === "ghost" ? "link" : "primary";
+    const arrow = <ArrowRight aria-hidden="true" strokeWidth={2} />;
+    const content = variant === "link" && asChild && React.isValidElement<{ children?: React.ReactNode }>(children)
+      ? React.cloneElement(children, {}, <>{children.props.children}{arrow}</>)
+      : <>{children}{variant === "link" && !asChild && arrow}</>;
+    return <Comp data-variant={appearance} className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props}>{asChild && variant !== "link" ? children : content}</Comp>;
   },
 );
 Button.displayName = "Button";

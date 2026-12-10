@@ -153,7 +153,7 @@ const Inner = () => {
               <div className="my-8 w-full max-w-2xl rounded-2xl bg-background p-6 max-h-[90vh] overflow-y-auto">
                 <div className="flex items-center justify-between">
                   <h2 className="font-heading text-xl font-bold">{editing.id ? "Edit" : "Add"} Media Feature</h2>
-                  <button onClick={() => setEditing(null)} className="text-sm font-semibold">Close</button>
+                  <Button variant="link" onClick={() => setEditing(null)} className="text-sm font-semibold">Close</Button>
                 </div>
                 <div className="mt-6 grid gap-4">
                   <div className="grid grid-cols-2 gap-3">

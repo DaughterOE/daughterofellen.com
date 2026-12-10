@@ -7,7 +7,7 @@
 - Keep normal route scroll restoration instant and honor explicit section hashes, because involvement pathways link to distinct sections rather than the page top.
 - Retain the original hero video and a browser-compatible WebM derivative with pause and reduced-motion controls, because codec support and accessible motion must not remove existing media functionality.
 - Store static website images as real files in src/assets or public/images and reference them with Vite imports or public paths, because independent deployments must not depend on platform-specific image serving. Preserve backend-managed media storage integrations.
-- Build every inner page from the shared InstitutionalLayout template (image banner, alternating ContentBand tones, ImageTextRow, IconCards/NumberedSteps, Callout) and register its route in src/lib/pageConfig.ts, because the bottom CTA band and "You might also like" row render automatically from that config.
+- Build every inner page from the shared InstitutionalLayout template (PageHeading, alternating ContentBand tones, ImageTextRow, TextCards/NumberedSteps, Callout) and register its route in src/lib/pageConfig.ts, because the bottom CTA band and "You might also like" row render automatically from that config.
 - Reference inner page photos through named slots in src/lib/siteImages.ts (SiteImg/useSiteImage), because admins replace them from /admin/images via the site_images table without code changes.
 - Keep events, speakers and full event reports as typed data in src/lib/events.ts and render reports on /events/:slug#report, because homepage, events pages and Projects report buttons must stay in sync from one source.
 
@@ -22,7 +22,9 @@
 - Validate new partnership and TANAA enquiries with the shared Zod schema in both browser and submit-enquiry; store them in the existing admin inbox and record idempotent verified-domain email sends, because inputs and notification recipients must not be trusted from the client.
 - Keep governance routes and section definitions in a typed registry separate from general pending pages, because draft policies need consistent footer destinations and factual service disclosures without claiming approved legal wording.
 - Route media, complaint and accessibility reports through the shared validated enquiry endpoint; exclude complaint identity and content from owner notification bodies and reply-to headers, because confidential reports belong only in the protected admin inbox.
-- Send public legacy form submissions through validated server endpoints with a non-focusable honeypot, because browser checks and direct table inserts cannot stop automated or malformed submissions.
+- Send public legacy form submissions through validated server endpoints with a non-focusable honeypot and no client insert policies on contact or community submissions, because direct writes bypass validation.
 - Keep route titles, descriptions and canonical/social metadata in one registry rendered through Helmet, because each public URL needs consistent search metadata on the client-rendered app.
 - TANAA uses the institutional palette with no page colour overrides and keeps its legacy URL as a redirect, because the corrected brief removed the teal/lime campaign scheme.
-- Gate the public site behind the Coming Soon page with COMING_SOON_ENABLED in src/lib/comingSoon.ts; previews and admin/auth paths stay open, because the owner edits content before launch.
+- Keep the public website open to visitors on every host, because the owner has finished the pre-launch editing phase that the Coming Soon gate was for.
+- Derive the homepage 2026 speaker grid from speakers in src/lib/events.ts (event order, deduplicated, portrait required) and keep the site in light theme only, because the homepage redesign removed the theme toggle and must not show unconfirmed speakers.
+- Apply visual refreshes through semantic CSS tokens, shared Button/Card/InstitutionalLayout/VisualSystem components and legacy aliases; preserve gloss values and the bottom-right mark, because all routes must stay consistent without changing copy, URLs or form logic.

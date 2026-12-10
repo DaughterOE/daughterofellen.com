@@ -18,7 +18,7 @@ export const routeMetadata: Record<string, { title: string; description: string 
   },
   "/accessibility": {
     "title": "Accessibility Statement",
-    "description": "Daughter of Ellen: Accessibility Statement. Draft content pending legal and governance review."
+    "description": "Daughter of Ellen: Accessibility Statement. How Daughter of Ellen approaches this area."
   },
   "/community": {
     "title": "Community",
@@ -26,7 +26,7 @@ export const routeMetadata: Record<string, { title: string; description: string 
   },
   "/complaints": {
     "title": "Complaints and Feedback",
-    "description": "Daughter of Ellen: Complaints and Feedback. Draft content pending legal and governance review."
+    "description": "Daughter of Ellen: Complaints and Feedback. How Daughter of Ellen approaches this area."
   },
   "/contact": {
     "title": "Contact",
@@ -34,7 +34,7 @@ export const routeMetadata: Record<string, { title: string; description: string 
   },
   "/cookies": {
     "title": "Cookie Notice",
-    "description": "Daughter of Ellen: Cookie Notice. Draft content pending legal and governance review."
+    "description": "Daughter of Ellen: Cookie Notice. How Daughter of Ellen approaches this area."
   },
   "/donate": {
     "title": "Support Our Work: Donate",
@@ -106,7 +106,7 @@ export const routeMetadata: Record<string, { title: string; description: string 
   },
   "/photography-media-consent": {
     "title": "Photography and Media Consent",
-    "description": "Daughter of Ellen: Photography and Media Consent. Draft content pending legal and governance review."
+    "description": "Daughter of Ellen: Photography and Media Consent. How Daughter of Ellen approaches this area."
   },
   "/pillars": {
     "title": "Our Foundations",
@@ -114,7 +114,7 @@ export const routeMetadata: Record<string, { title: string; description: string 
   },
   "/privacy": {
     "title": "Privacy Policy",
-    "description": "Daughter of Ellen: Privacy Policy. Draft content pending legal and governance review."
+    "description": "Daughter of Ellen: Privacy Policy. How Daughter of Ellen approaches this area."
   },
   "/projects": {
     "title": "Our Projects",
@@ -126,7 +126,7 @@ export const routeMetadata: Record<string, { title: string; description: string 
   },
   "/safeguarding": {
     "title": "Safeguarding Statement",
-    "description": "Daughter of Ellen: Safeguarding Statement. Draft content pending legal and governance review."
+    "description": "Daughter of Ellen: Safeguarding Statement. How Daughter of Ellen approaches this area."
   },
   "/tanaa": {
     "title": "TANAA 1.0",
@@ -138,7 +138,7 @@ export const routeMetadata: Record<string, { title: string; description: string 
   },
   "/terms": {
     "title": "Terms of Use",
-    "description": "Daughter of Ellen: Terms of Use. Draft content pending legal and governance review."
+    "description": "Daughter of Ellen: Terms of Use. How Daughter of Ellen approaches this area."
   },
   "/vision": {
     "title": "Our Vision",

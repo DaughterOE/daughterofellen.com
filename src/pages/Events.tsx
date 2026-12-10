@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import Countdown from "@/components/Countdown";
 import { type EventReport, events, isUpcoming, reportPath, upcomingEvents } from "@/lib/events";
 import NotFound from "./NotFound";
+import { PhotoEmptyState, PortraitCard } from "@/components/VisualSystem";
+import recentPhoto from "@/assets/lagos-city/IMG_5953.jpg";
 
 const Tabs = ({ active }: { active: "upcoming" | "past" | "reports" }) => <nav aria-label="Events" className="mb-10 flex flex-wrap gap-x-6 gap-y-4 border-b border-border">
   {([["upcoming", "Upcoming Events", "/events"], ["past", "Past Events", "/events/past"], ["reports", "Event Reports", "/events/reports"]] as const).map(([key, label, to]) =>
@@ -17,7 +19,7 @@ const Events = () => {
   const list = upcomingEvents();
   return <main className="pt-24"><PageHeading title="Upcoming Events" description="Convenings, workshops, and webinars advancing inclusion for neurodivergent individuals and persons with disabilities." />
     <section id="upcoming" className="section-padding bg-background"><div className="mx-auto max-w-4xl"><Tabs active="upcoming" />
-      <div className="space-y-8">{list.length ? list.map(e => <EventCard key={e.slug} event={e} />) : <p className="text-muted-foreground">No upcoming events are listed.</p>}</div>
+      <div className="space-y-8">{list.length ? list.map(e => <EventCard key={e.slug} event={e} />) : <PhotoEmptyState image={recentPhoto} alt="Participants at the Walk for Neurodiversity and Disability Inclusion in Lagos" title="Recent highlight" links={[{to: "/events/past", label: "Past Events"}, {to: "/events/reports", label: "Event Reports"}]}><p>No upcoming events are listed.</p></PhotoEmptyState>}</div>
     </div></section>
     <CalloutBand tone="muted">Convenings, workshops, and webinars advancing inclusion for neurodivergent individuals and persons with disabilities.</CalloutBand>
     <ContentBand tone="tint"><ImageTextRow slot="events.body1" title="Join the Community"><p>{brand.support}</p><div className="flex flex-wrap gap-4 pt-2"><ActionLink to={communityUrl}>Join the Community</ActionLink><ActionLink to="/events/past" secondary>Explore Past Events</ActionLink></div></ImageTextRow></ContentBand></main>;
@@ -89,7 +91,7 @@ export const EventDetail = () => {
           {!upcoming && event.report && <Button asChild size="lg" className="mt-8"><a href="#report">View the Report</a></Button>}
         </div>
         <div><h2 className="mb-6 font-heading text-2xl">{event.slug === "ai-for-accessibility" ? "Facilitators" : "Guest Speakers"}</h2>
-          {event.speakers.length ? <ul className="grid gap-6 sm:grid-cols-2">{event.speakers.map(s => <li key={s.name} className="flex items-center gap-4">{s.photo && <img src={s.photo} alt={`Portrait of ${s.name}`} loading="lazy" decoding="async" className="h-20 w-20 rounded-md object-cover" />}<div><p className="font-semibold">{s.name}</p><p className="text-sm text-muted-foreground">{s.title}</p></div></li>)}</ul>
+          {event.speakers.length ? <ul className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3">{event.speakers.map(s => <li key={s.name}><PortraitCard image={s.photo} alt={`Portrait of ${s.name}`} name={s.name} role={s.title} /></li>)}</ul>
             : <p className="text-muted-foreground">Speaker details will be published here.</p>}
         </div>
         {!upcoming && <div><h2 className="mb-4 font-heading text-2xl">Event Summary</h2><p className="leading-relaxed text-muted-foreground">{event.recap ?? "The event recap will be published here."}</p></div>}

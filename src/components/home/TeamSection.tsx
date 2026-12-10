@@ -2,6 +2,7 @@ import { useState } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 import susanMichael from "@/assets/susan-o-michael.jpeg";
 import sainabouManneh from "@/assets/sainabou-manneh.jpeg";
+import { Button } from "@/components/ui/button";
 
 interface TeamMember {
   name: string;
@@ -59,7 +60,7 @@ const TeamCard = ({ member, index }: { member: TeamMember; index: number }) => {
 
   return (
     <ScrollReveal delay={index * 150}>
-      <div className="group overflow-hidden rounded-xl border border-border bg-background transition-all duration-500 hover:border-secondary hover:-translate-y-1">
+      <div className="group shape-portrait overflow-hidden border border-border bg-background transition-all duration-500 hover:border-secondary hover:-translate-y-1">
         <div className="grid md:grid-cols-3">
           <div className="aspect-[3/4] overflow-hidden bg-muted md:aspect-auto">
             {member.img ? (
@@ -83,13 +84,13 @@ const TeamCard = ({ member, index }: { member: TeamMember; index: number }) => {
 
             {expanded && <div className="mt-4">{member.fullBio}</div>}
 
-            <button
+            <Button variant="link"
               onClick={() => setExpanded(!expanded)}
               className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-secondary transition-colors hover:text-foreground"
               aria-expanded={expanded}
             >
               {expanded ? "Read Less" : "Read More"}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

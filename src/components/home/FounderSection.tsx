@@ -16,7 +16,7 @@ const FounderSection = () => (
 
       <ScrollReveal delay={200}>
         <div className="grid gap-12 md:grid-cols-5">
-          <div className="md:col-span-2 overflow-hidden rounded-xl">
+          <div className="md:col-span-2 shape-arch overflow-hidden self-start md:max-w-sm">
             <img
               src={evonAnthony}
               alt="Eyvonne Eleko"

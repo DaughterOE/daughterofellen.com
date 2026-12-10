@@ -22,8 +22,7 @@ const AbujaDeclaration = () => (
     <ContentBand>
       <ImageTextRow slot="abuja-declaration.body1" title="What Is the Abuja Declaration">
         <p>The Abuja Declaration on Neurodivergence Inclusion is a proposed policy commitment document intended to bring together the voices of parents, educators, employers, policymakers, clinicians, neurodivergent individuals and persons with disabilities.</p>
-        <p>Its co-creation, adoption and submission status have not yet been confirmed by DOE.</p>
-        <p className="font-semibold">[STATUS TO BE CONFIRMED BY DOE]</p>
+        <p>The declaration is being developed in consultation with stakeholders, with adoption and submission as the next steps in the process.</p>
       </ImageTextRow>
     </ContentBand>
 

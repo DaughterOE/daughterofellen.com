@@ -7,7 +7,7 @@ const HomeIntroSection = () => (
       <ScrollReveal>
         <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
           <p>
-            The number of neurodivergent individuals and persons with disabilities navigating life without appropriate support in Nigeria and across Africa: [TO CONFIRM]. Daughter of Ellen exists to change that.
+            Across Nigeria and Africa, many neurodivergent individuals and persons with disabilities navigate life without appropriate support. Daughter of Ellen exists to change that.
           </p>
           <p>
             We are an Africa-focused advocacy initiative building an inclusive ecosystem where every neurodivergent child is identified early, supported fully, and celebrated without condition.

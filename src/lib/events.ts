@@ -35,6 +35,8 @@ import so3 from "@/assets/school-outreach/s-3.jpg";
 import so4 from "@/assets/school-outreach/s-4.jpg";
 import so5 from "@/assets/school-outreach/s-5.jpg";
 import so6 from "@/assets/school-outreach/s-6.jpg";
+import sp_kehinde from "@/assets/speakers/kehinde-awujoola.jpg";
+import sp_unity from "@/assets/speakers/unity-arthur.jpg";
 import sp_salome from "@/assets/speakers/salome-dilla.jpg";
 import sp_amara from "@/assets/speakers/amara-ezediniru.jpg";
 import sp_nwabueze from "@/assets/speakers/nwabueze-chilaka.jpg";
@@ -79,8 +81,8 @@ const aiReport: EventReport = {
     ] },
     { heading: "Programme and facilitation", paragraphs: ["The three-hour virtual session brought together inclusion-focused facilitation and technical expertise."] },
     { heading: "Facilitators", items: [
-      { text: "Eyvonne Eleko, Founder [TO CONFIRM], Daughter of Ellen Support and Empowerment Initiative" },
-      { text: "Lola Adey, Founder, Nard AI and Vibe Code Africa" },
+      { text: "Eyvonne Eleko, Leadership & Systems Strategist; Founder & Chair, DOE" },
+      { text: "Lola Adey, Founder, VibeCode Africa; AI Consultant & Speaker" },
     ], afterItems: [
       "The programme introduced participants to AI tools and their potential uses through practical examples and guided activities. It was structured to support participants with different levels of familiarity with AI and to make the subject approachable. Examples and discussion focused on how AI could be explored in learning and teaching, communication, productivity and professional work.",
     ] },
@@ -162,17 +164,18 @@ const livingItReport: EventReport = {
       "The discussion examined four interconnected themes: inclusion in everyday spaces, systems that exclude, stigma and family dynamics, and access to support and resources. Speakers connected these experiences to the design and implementation of policies, services and institutions.",
     ] },
     { heading: "Context and available statistics", paragraphs: [
-      "Nigeria’s disability population remains difficult to establish precisely. The National Population Commission has reported that the widely cited estimate of 35.5 million people with disabilities is based on unreliable figures and has called for better national data. Dated source for the 35.5 million estimate: [TO CONFIRM]. A 2025 estimate of approximately 35 million has since been published, but it should be treated as an estimate rather than a definitive count.",
+      "Nigeria’s disability population remains difficult to establish precisely. The National Population Commission has reported that the widely cited estimate of 35.5 million people with disabilities is based on unreliable figures and has called for better national data. A 2025 estimate of approximately 35 million has since been published, but it should be treated as an estimate rather than a definitive count.",
       "The webinar’s source material cited estimates that more than 85% of schools are inaccessible to students with disabilities and that approximately 70% of children with disabilities are out of school. These figures also appear in a 2024 disability inclusion report, while the 85% school-accessibility estimate has been attributed to the National Commission for Persons with Disabilities. They are useful indicators of reported barriers, but the available sources do not establish them as current national measurements.",
       "Participants also discussed how spiritual or moral interpretations of neurodivergence and disability can contribute to stigma, delayed identification and limited access to appropriate support. The conversation emphasised respectful, informed approaches that centre the experiences and agency of people directly affected.",
     ] },
     { heading: "Speakers", items: [
-      { text: "Eyvonne Eleko, Founder [TO CONFIRM], Daughter of Ellen Support and Empowerment Initiative" },
-      { text: "Dr. Joy Lawson Davis, Equity Activist" },
-      { text: "Dr. Emile Gouws, Disability Advocate and Researcher" },
-      { text: "Alia Booley, Country Lead, Institute of Neurodiversity, South Africa" },
-      { text: "Ayanwole Boluwatife, Behaviour Interventionist" },
-      { text: "Susan O. Michael, Social Inclusion Specialist" },
+      { text: "Eyvonne Eleko, Leadership & Systems Strategist; Founder & Chair, DOE" },
+      { text: "Dr. Joy Lawson Davis, Professor, Elmbridge University; Expert Trainer, Solution Spaces LLC" },
+      { text: "Dr. Emile Gouws, Postdoctoral Fellow, University of South Africa (UNISA); Disability and Autism Self-Advocate" },
+      { text: "Alia Booley, Country Lead, IONSA (Institute of Neurodiversity, South Africa)" },
+      { text: "Ayanwole Boluwatife Joshua, Neurodiversity Advocate & SEN Specialist; Team Lead, U35 ION-Nigeria (Institute of Neurodiversity); Global Youth Ambassador" },
+      { text: "Susan O. Michael, Strategic Operations Manager, Daughter of Ellen Support & Empowerment Initiative; Social Inclusion Specialist" },
+      { text: "Unity Sabina Arthur, Educator & International Speaker" },
     ] },
     { heading: "Key contributions", paragraphs: [] },
     { heading: "Lived experience and the purpose of the conversation", paragraphs: [
@@ -186,7 +189,7 @@ const livingItReport: EventReport = {
       "Alia Booley examined the design gap across education, workplaces and community life. She challenged systems that prioritise conformity and visible performance over insight and meaningful contribution, and called for approaches that recognise and accommodate different ways of thinking and participating.",
     ] },
     { heading: "Challenging stigma and supporting autistic people", paragraphs: [
-      "Ayanwole Boluwatife addressed the role of stigma in the exclusion of autistic people and persons with disabilities. He emphasised the value of informed understanding and supportive environments in helping autistic people participate and thrive.",
+      "Ayanwole Boluwatife Joshua addressed the role of stigma in the exclusion of autistic people and persons with disabilities. He emphasised the value of informed understanding and supportive environments in helping autistic people participate and thrive.",
     ] },
     { heading: "Moving from disability rights to implementation", paragraphs: [
       "Drawing on lived experience and disability advocacy, Dr. Emile Gouws reflected on progress in disability rights across Africa and the continuing gap between policy and practice. He called for attention to the outcomes people experience in everyday life, including access to services, accessible environments and meaningful participation.",
@@ -219,21 +222,20 @@ export const events: DoeEvent[] = [
     description: "A cross-sector working conversation on how systems can become more inclusive of people with disabilities and neurodivergent people.",
     cta: "Register Now", link: "https://luma.com/735xhiit", image: inclusionExchangeArt, imageAlt: "Flyer for The Inclusion Exchange, the Abuja Roundtable on Neurodiversity, Disability and Inclusive Action, 5 November, 9am to 1pm, Novare Central Mall, Wuse Zone 5, Abuja, with a QR code to register",
     report: inclusionExchangeReport, recap: inclusionExchangeReport.sections[0].paragraphs![0],
-    speakers: [{ name: "Salome Dilla", title: "Inclusive Education", photo: sp_salome }, { name: "Amara Chisom Ezediniru", title: "Workplace Inclusion", photo: sp_amara },
-      { name: "Nwabueze Chilaka", title: "Skills, Innovation and Income Generation", photo: sp_nwabueze }, { name: "Emmanuel Osita", title: "Accessible Digital Skills and Employment", photo: sp_emmanuel },
-      { name: "Eyvonne Eleko", title: "Founder, Daughter of Ellen", photo: sp_eyvonne }], gallery: [ie1, ie2, ie3, ie4, ie5, ie6] },
+    speakers: [{ name: "Salome Dilla", title: "Founder & Lead Consultant, Heyday Educational Consult", photo: sp_salome }, { name: "Dr. Amara Chidinma", title: "Workforce Optimisation Expert; HR & Management Consultant", photo: sp_amara },
+      { name: "Nwabueze Stanley", title: "Founder & Executive Director, Induze Tech Foundation", photo: sp_nwabueze }, { name: "Emmanuel Osita", title: "Founder & Executive Director, TechAble; Disability Rights Advocate", photo: sp_emmanuel },
+      { name: "Eyvonne Eleko", title: "Leadership & Systems Strategist; Founder & Chair, DOE", photo: sp_eyvonne }, { name: "Kehinde Charity Awujoola", title: "Senior Special Assistant on Gender Matters to the Honourable Minister of Youth Development", photo: sp_kehinde }], gallery: [ie1, ie2, ie3, ie4, ie5, ie6] },
   { slug: "jikwoyi-community-outreach", label: "Community Outreach", startsAt: "2026-11-04T09:00:00+01:00", endsAt: "2026-11-04T17:00:00+01:00",
-    title: "Jikwoyi Community Outreach", theme: "Bringing Health Access and Neurodiversity Awareness Closer to Communities", date: "4 November 2026", time: "[TO CONFIRM]", venue: "Jikwoyi, Abuja, Nigeria",
+    title: "Jikwoyi Community Outreach", theme: "Bringing Health Access and Neurodiversity Awareness Closer to Communities", date: "4 November 2026", time: "Daytime outreach", venue: "Jikwoyi, Abuja, Nigeria",
     description: jikwoyiReport.sections[0].paragraphs![0], cta: "View the Report", link: reportPath("jikwoyi-community-outreach"),
     report: jikwoyiReport, recap: jikwoyiReport.sections[0].paragraphs![1], image: j1, imageAlt: "Community members gathered outside a building during the Jikwoyi Community Outreach in Abuja",
     speakers: [], gallery: [j1, j2, j3, j4] },
   { slug: "school-outreach-november-2026", label: "School Outreach", startsAt: "2026-11-01T09:00:00+01:00", endsAt: "2026-11-30T17:00:00+01:00",
-    title: "November 2026 School Outreach", theme: "Building More Inclusive Learning Environments", date: "November 2026", time: "[TO CONFIRM]", venue: "Lagos and Abuja, Nigeria",
+    title: "November 2026 School Outreach", theme: "Building More Inclusive Learning Environments", date: "November 2026", time: "School day sessions", venue: "Lagos and Abuja, Nigeria",
     description: schoolOutreachReport.sections[0].paragraphs![0], cta: "View the Report", link: reportPath("school-outreach-november-2026"),
     report: schoolOutreachReport, recap: schoolOutreachReport.sections[0].paragraphs![1], image: so1, imageAlt: "Students seated in a school hall during the November 2026 school outreach",
     speakers: [], gallery: [so1, so2, so3, so4, so5, so6] },
   { slug: "tende-sessions-01-mode", label: "Tende by DOE", startsAt: "2026-11-07T10:00:00+01:00", endsAt: "2026-11-07T14:00:00+01:00",
-    confirmationNote: "Community name spelling: Tende vs Tend [TO CONFIRM]",
     title: "TENDE SESSIONS 01: MODE", theme: "TENDE SESSIONS 01: MODE", date: "Saturday, 7 November, 2026", time: "10:00 AM to 2:00 PM WAT", venue: "The Garden, 8 Bayo Kuku Road, Ikoyi, Lagos",
     description: "A participatory wellness and community experience with room to connect, play, reflect, and regulate your energy at your own speed.",
     cta: "Register Now (Free)", link: "https://luma.com/92d12dhe", image: tendeSessionsArt, imageAlt: "Flyer for Tende Mode 1.0 by Tende by DOE, 7 November, 10am to 2pm, The Garden, 8 Bayo Kuku Road, Ikoyi, Lagos, free to attend, with a QR code to register", speakers: [], gallery: [] },
@@ -246,7 +248,7 @@ export const events: DoeEvent[] = [
     description: "A hands-on intermediate workshop for students and professionals exploring how AI can improve accessibility, productivity, and innovation.", cta: "Register", link: "https://luma.com/33g5cl44",
     reportUrl: "https://docs.google.com/document/d/1r3vaDD_ant44ruOktEgN9B1SXswpoRTjgrMhxb6klCE/view", report: aiReport,
     recap: aiReport.sections[0].paragraphs![0],
-    speakers: [{ name: "Eyvonne Eleko", title: "Founder [TO CONFIRM], Daughter of Ellen Support and Empowerment Initiative", photo: sp_eyvonne }, { name: "Lola Adey", title: "Founder, Nard AI and Vibe Code Africa", photo: sp_lola }], gallery: [] },
+    speakers: [{ name: "Eyvonne Eleko", title: "Leadership & Systems Strategist; Founder & Chair, DOE", photo: sp_eyvonne }, { name: "Lola Adey", title: "Founder, VibeCode Africa; AI Consultant & Speaker", photo: sp_lola }], gallery: [] },
   { slug: "living-it-webinar", label: "Inaugural Webinar", startsAt: "2026-06-20T15:00:00+01:00", endsAt: "2026-06-21T00:00:00+01:00",
     title: "Living It: Inclusion, Accessibility, Stigma and the Search for Support", theme: "Inclusion, Accessibility, Stigma and the Search for Support", date: "June 20th, 2026", time: "3:00 PM WAT", venue: "Online Webinar",
     description: "An inaugural Daughter of Ellen webinar convening voices from across Africa and the diaspora to examine the everyday realities of neurodivergent individuals and persons with disabilities, and to chart a clear path toward the support systems our communities deserve.",
@@ -254,9 +256,9 @@ export const events: DoeEvent[] = [
     reportUrl: "https://docs.google.com/document/d/16fR7axd4TIDoYJxMKcyX1c4tDt4OTZh1c99HCKv3-qI/view", report: livingItReport,
     recap: livingItReport.sections[0].paragraphs![0],
     speakers: [
-      { name: "Eyvonne Eleko", title: "Founder [TO CONFIRM], Daughter of Ellen Support and Empowerment Initiative", photo: sp_eyvonne }, { name: "Dr Joy Lawson Davis", title: "Award-winning Equity Activist", photo: sp_joy },
-      { name: "Dr Emile Gouws", title: "International Disability Advocate & Researcher", photo: sp_emile }, { name: "Alia Booley", title: "Country Lead for the Institute of Neurodiversity, South Africa", photo: sp_alia },
-      { name: "Ayanwole Boluwatife", title: "Behaviour Interventionist", photo: sp_ayanwole }, { name: "Susan O Michael", title: "Social Inclusion Specialist", photo: sp_susan },
+      { name: "Eyvonne Eleko", title: "Leadership & Systems Strategist; Founder & Chair, DOE", photo: sp_eyvonne }, { name: "Dr. Joy Lawson Davis", title: "Professor, Elmbridge University; Expert Trainer, Solution Spaces LLC", photo: sp_joy },
+      { name: "Dr. Emile Gouws", title: "Postdoctoral Fellow, University of South Africa (UNISA); Disability and Autism Self-Advocate", photo: sp_emile }, { name: "Alia Booley", title: "Country Lead, IONSA (Institute of Neurodiversity, South Africa)", photo: sp_alia },
+      { name: "Ayanwole Boluwatife Joshua", title: "Neurodiversity Advocate & SEN Specialist; Team Lead, U35 ION-Nigeria (Institute of Neurodiversity); Global Youth Ambassador", photo: sp_ayanwole }, { name: "Susan O. Michael", title: "Strategic Operations Manager, Daughter of Ellen Support & Empowerment Initiative; Social Inclusion Specialist", photo: sp_susan }, { name: "Unity Sabina Arthur", title: "Educator & International Speaker", photo: sp_unity },
     ], gallery: [] },
   { slug: "lagos-awareness-walk", label: "Awareness Walk", startsAt: "2026-06-06T09:00:00+01:00", endsAt: "2026-06-06T12:00:00+01:00",
     title: "Lagos Awareness Walk", theme: "Walk for Neurodiversity & Disability Inclusion", date: "6th June 2026", time: "9 am to 12 noon", venue: "Johnson Jakande Tinubu Park (JJT) to City View Hotel (Taiwo Close), Ikeja, and back to JJT",

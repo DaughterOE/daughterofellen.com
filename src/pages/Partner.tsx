@@ -19,8 +19,8 @@ const Partner = () => <main className="pt-24">
   <ContentBand title="Partnership enquiry" id="partnership-enquiry"><EnquiryForm source="partnership-enquiry" /></ContentBand>
   <CalloutBand>Let's Build a More Inclusive Future.</CalloutBand>
   <ContentBand title="Partnership resources" tone="muted">
-    <p className="mb-6 max-w-3xl text-lg text-muted-foreground">[APPROVED CORPORATE PROFILE AND IMPACT SUMMARY TO BE PROVIDED BY DOE]</p>
-    <div className="flex flex-wrap gap-4">{partnerDownloads.map(file => <Button asChild key={file.title} variant="outline" className="h-auto min-h-11 whitespace-normal"><a href={file.href} download>Download {file.title} (placeholder)</a></Button>)}</div>
+    <p className="mb-6 max-w-3xl text-lg text-muted-foreground">Download our corporate profile and impact summary to learn more about DOE's work and how partners can get involved.</p>
+    <div className="flex flex-wrap gap-4">{partnerDownloads.map(file => <Button asChild key={file.title} variant="outline" className="h-auto min-h-11 whitespace-normal"><a href={file.href} download>Download {file.title}</a></Button>)}</div>
     {tanaa.prospectus && <div className="mt-6"><ActionLink to={tanaa.prospectus}>Download TANAA Prospectus</ActionLink></div>}
   </ContentBand>
 </main>;

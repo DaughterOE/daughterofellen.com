@@ -11,7 +11,7 @@ export const contentWidth = "mx-auto w-full max-w-[1200px]";
 export function ActionLink({ to, children, secondary = false }: { to: string; children: ReactNode; secondary?: boolean }) {
   const external = to.startsWith("http") || to.startsWith("mailto:");
   return <Button asChild variant={secondary ? "outline" : "default"} className="h-auto min-h-11 whitespace-normal text-left">
-    {external ? <a href={to} target={to.startsWith("http") ? "_blank" : undefined} rel={to.startsWith("http") ? "noopener noreferrer" : undefined}>{children}{to.startsWith("http") && <span className="sr-only"> (opens in new tab)</span>}</a>
+    {external ? <a href={to} target={to.startsWith("http") ? "_blank" : undefined} rel={to.startsWith("http") ? "noopener noreferrer" : undefined}>{children}</a>
       : <Link to={to}>{children}</Link>}
   </Button>;
 }
@@ -22,24 +22,25 @@ export function SiteImg({ slot, className = "", eager = false, decorative = fals
   return <img src={image.src} alt={decorative ? "" : image.alt} loading={eager ? "eager" : "lazy"} decoding="async" className={`object-cover ${image.position ?? "object-center"} ${className}`} />;
 }
 
-/** Inner page banner: full-width image, brand gradient, breadcrumb, title and one-line intro. */
+/** Shared cream page opening; preserve each managed photograph and breadcrumb. */
 export function PageHeading({ title, description, parent, slot, crumb, eyebrow, action }: { title: string; description?: string; parent?: { label: string; path: string }; slot?: SiteImageSlot; crumb?: string; eyebrow?: string; action?: ReactNode }) {
   const { pathname } = useLocation();
   const heroSlot = slot ?? getPageConfig(pathname)?.hero ?? "about.hero";
-  return <header className="relative isolate flex min-h-[35vh] items-end overflow-hidden bg-authority text-authority-foreground md:min-h-[50vh]">
-    <SiteImg slot={heroSlot} eager decorative className="absolute inset-0 -z-20 h-full w-full" />
-    <div aria-hidden="true" className="page-hero-scrim absolute inset-0 -z-10" />
-    <div className={`${contentWidth} px-6 pb-10 pt-16 md:px-12 md:pb-14`}>
-      <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-sm text-authority-foreground/85">
-        <Link to="/" className="hover:underline underline-offset-4">Home</Link><span aria-hidden="true">/</span>
-        {parent && <><Link to={parent.path} className="hover:underline underline-offset-4">{parent.label}</Link><span aria-hidden="true">/</span></>}
-        <span aria-current="page" className="text-authority-foreground">{crumb ?? title}</span>
+  return <header className="page-heading section-padding">
+    <div className={`${contentWidth} grid items-center gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]`}>
+    <div className="min-w-0">
+      <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        <Link to="/" className="transition-colors hover:text-secondary-text">Home</Link><span aria-hidden="true">/</span>
+        {parent && <><Link to={parent.path} className="transition-colors hover:text-secondary-text">{parent.label}</Link><span aria-hidden="true">/</span></>}
+        <span aria-current="page" className="text-foreground">{crumb ?? title}</span>
       </nav>
-      {eyebrow && <p className="mb-4 font-heading text-sm font-semibold uppercase tracking-widest text-authority-foreground/90">{eyebrow}</p>}
+      {eyebrow && <p className="mb-4 text-sm font-semibold uppercase text-muted-foreground">{eyebrow}</p>}
       <h1 className="max-w-4xl font-heading text-4xl leading-tight md:text-5xl">{title}</h1>
-      <div className="my-5 h-1 w-16 bg-secondary" />
-      {description && <p className="max-w-3xl text-lg leading-relaxed text-authority-foreground/90">{description}</p>}
+      <div className="my-5 h-1 w-16 bg-accent" />
+      {description && <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">{description}</p>}
       {action && <div className="mt-6">{action}</div>}
+    </div>
+    <SiteImg slot={heroSlot} eager decorative className="page-heading-image" />
     </div>
   </header>;
 }
@@ -65,7 +66,7 @@ export function ContentBand({ title, children, tone = "default", id }: { title?:
 export function ImageTextRow({ slot, title, children, reverse = false, portrait = false }: { slot: SiteImageSlot; title?: ReactNode; children: ReactNode; reverse?: boolean; portrait?: boolean }) {
   return <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
     <div className={reverse ? "md:order-2" : undefined}>
-      <SiteImg slot={slot} className={`w-full rounded-md ${portrait ? "aspect-[4/5]" : "aspect-[4/3]"}`} />
+      <SiteImg slot={slot} className={`w-full ${portrait ? "shape-arch aspect-[4/5]" : "shape-landscape aspect-video"}`}  />
     </div>
     <div className={reverse ? "md:order-1" : undefined}>
       {title && <h2 className="mb-5 font-heading text-3xl leading-tight md:text-4xl">{title}</h2>}
@@ -76,7 +77,7 @@ export function ImageTextRow({ slot, title, children, reverse = false, portrait 
 
 /** Highlighted key line for a page. */
 export function Callout({ children, source }: { children: ReactNode; source?: string }) {
-  return <figure className="border-l-4 border-copper bg-background/60 py-2 pl-6 md:pl-10">
+  return <figure className="border-t-2 border-accent py-6">
     <blockquote className="max-w-4xl font-heading text-2xl leading-snug text-foreground md:text-3xl">{children}</blockquote>
     {source && <figcaption className="mt-4 text-sm font-semibold uppercase tracking-widest text-secondary-text">{source}</figcaption>}
   </figure>;
@@ -96,14 +97,14 @@ export function TextCards({ items, columns = 3, headingLevel = 3 }: { items: Tex
       const body = <>
         <Heading className="border-t-2 border-copper pt-4 font-heading text-xl leading-snug">{item.title}</Heading>
         {item.description && <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{item.description}</p>}
-        {item.to && <span className="mt-5 inline-block text-sm font-semibold text-secondary-text underline-offset-4 group-hover:underline">{item.action ?? "Explore"}</span>}
+        {item.to && <span className="mt-5 inline-block text-sm font-semibold text-secondary-text">{item.action ?? "Explore"}</span>}
       </>;
-      const cls = "group flex h-full flex-col rounded-md border border-border bg-background p-6";
+      const cls = "doe-card group flex h-full flex-col rounded-2xl border border-border bg-card p-6";
       if (!item.to) return <article key={item.title} className={cls}>{body}</article>;
       const external = item.to.startsWith("http") || item.to.startsWith("mailto:");
       return external
-        ? <a key={item.title} href={item.to} aria-label={`${item.action ?? "Explore"} ${item.title}${item.to.startsWith("http") ? " (opens in new tab)" : ""}`} target={item.to.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className={cls}>{body}</a>
-        : <Link key={item.title} to={item.to} aria-label={`${item.action ?? "Explore"} ${item.title}`} className={cls}>{body}</Link>;
+        ? <a key={item.title} href={item.to} target={item.to.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className={cls}>{body}</a>
+        : <Link key={item.title} to={item.to} className={cls}>{body}</Link>;
     })}
   </div>;
 }
@@ -132,12 +133,12 @@ export function ProgramGrid() {
 function RelatedCard({ path }: { path: string }) {
   const card = pageCards[path];
   if (!card) return null;
-  return <Link to={path} aria-label={`Learn more about ${card.title}`} className="group flex flex-col overflow-hidden rounded-md border border-border bg-background">
-    <SiteImg slot={card.slot} className="aspect-[3/2] w-full" />
+  return <Link to={path} className="doe-card group shape-landscape flex flex-col overflow-hidden border border-border bg-card">
+    <span className="block overflow-hidden"><SiteImg slot={card.slot} className="aspect-video w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none" /></span>
     <div className="flex flex-1 flex-col p-6">
       <h3 className="font-heading text-xl leading-snug">{card.title}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{card.line}</p>
-      <span className="mt-4 text-sm font-semibold text-secondary-text underline-offset-4 group-hover:underline">Learn more</span>
+      <span className="mt-4 text-sm font-semibold text-secondary-text">Learn more</span>
     </div>
   </Link>;
 }

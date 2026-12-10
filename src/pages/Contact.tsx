@@ -45,7 +45,7 @@ const Contact = () => {
 
       <ContentBand tone="tint">
         <div className="grid gap-12 md:grid-cols-2">
-          <div>
+          <div className="md:order-2">
             <h2 className="mb-6 font-heading text-2xl font-bold text-foreground">Contact Details</h2>
                 
                 <div className="space-y-4 text-sm text-muted-foreground">
@@ -82,7 +82,7 @@ const Contact = () => {
                     </div>
                 </div>
           </div>
-          <div>
+          <div className="md:order-1">
             <h2 className="mb-6 font-heading text-2xl font-bold text-foreground">Get in Touch</h2>
             <form noValidate aria-label="Contact enquiry" onSubmit={handleSubmit} className="space-y-4">
                 <div>

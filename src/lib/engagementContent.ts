@@ -5,7 +5,7 @@ export const givingAreas = ["Community Support", "Inclusive Education", "DOE Acc
 export const givingFrequencies = ["One-time", "Monthly"] as const;
 export const giving = {
   paymentUrl: null as string | null,
-  accountStatus: "[DOE OFFICIAL ORGANISATIONAL PAYMENT LINK TO BE PROVIDED]",
+  accountStatus: "Online giving is being set up. To give now, email info@daughterofellen.org and our team will share DOE's official organisational account details.",
   footer: "Secure payment processing · Organisational account · Appropriate donation acknowledgement",
 };
 export const partnerDownloads = [

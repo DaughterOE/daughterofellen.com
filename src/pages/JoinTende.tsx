@@ -78,7 +78,6 @@ const JoinTende = () => {
       <ContentBand>
         <ImageTextRow slot="join-tende.body1" title="Come as you are.">
           <Callout>You are welcome here.</Callout>
-          <p>{organisation.communitySpelling}</p>
         </ImageTextRow>
       </ContentBand>
 

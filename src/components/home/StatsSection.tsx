@@ -1,10 +1,8 @@
 import ScrollReveal from "@/components/ScrollReveal";
 
-const stats = [
-  { value: 30, suffix: " million", label: "Estimated persons living with disabilities in Nigeria" },
-  { value: 1, suffix: " in 36", label: "Children diagnosed with Autism Spectrum Disorder globally" },
-  { value: 10, suffix: "%", prefix: "<", label: "Nigerian children with disabilities access appropriate support" },
-];
+import { impactData } from "@/lib/impactData";
+
+const stats = [impactData.lead, ...impactData.stats].slice(0, 3);
 
 const StatsSection = () => (
   <section className="section-padding relative overflow-hidden bg-background">
@@ -15,7 +13,7 @@ const StatsSection = () => (
           <ScrollReveal key={i} delay={i * 120}>
             <div className="rounded-xl border border-border bg-card p-8 text-center transition-all duration-500 hover:border-secondary hover:-translate-y-1">
               <div className="font-heading text-4xl font-bold text-secondary">
-                [TO CONFIRM]
+                {stat.value.toLocaleString("en-GB")}{stat.minimum ? "+" : ""}
               </div>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{stat.label}</p>
             </div>

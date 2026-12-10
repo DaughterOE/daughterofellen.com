@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
 import RouteMetadata from "@/components/RouteMetadata";
 import Navbar from "@/components/Navbar";
+import PageReveal from "@/components/PageReveal";
 import Footer from "@/components/Footer";
 import Index from "./pages/Index";
 import { WhatWeDo, OurApproach, GetSupport, Learn, ProgramPage, EducationTechnology, AnnualReports } from "./pages/InstitutionalPages";
@@ -43,11 +44,6 @@ import PendingPage from "@/pages/PendingPage";
 import GovernancePage from "@/pages/GovernancePage";
 import { governancePages } from "@/lib/governance";
 import { pendingPages } from "@/lib/pendingPages";
-import ComingSoon from "@/pages/ComingSoon";
-import { shouldShowComingSoon } from "@/lib/comingSoon";
-
-const showComingSoon = typeof window !== "undefined" && shouldShowComingSoon(window.location.hostname, window.location.pathname);
-
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -55,11 +51,11 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      {showComingSoon ? <ComingSoon /> : (
       <BrowserRouter>
         <ScrollToTop />
         <RouteMetadata />
         <Navbar />
+        <PageReveal />
         <div>
         <Routes>
           {pendingPages.map(page => <Route key={page.path} path={page.path} element={<PendingPage />} />)}
@@ -116,7 +112,6 @@ const App = () => (
         </div>
         <Footer />
       </BrowserRouter>
-      )}
     </TooltipProvider>
   </QueryClientProvider>
 );

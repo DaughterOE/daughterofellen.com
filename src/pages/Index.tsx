@@ -1,124 +1,90 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { StatBlock } from "@/components/VisualSystem";
+import { formatImpactStat, impactData } from "@/lib/impactData";
 import HeroSection from "@/components/home/HeroSection";
+import SpeakersSection from "@/components/home/SpeakersSection";
 import UpcomingEventSection from "@/components/home/UpcomingEventSection";
 import { NewsletterForm } from "@/components/home/NewsletterSection";
 import { ActionLink } from "@/components/InstitutionalLayout";
 import { Button } from "@/components/ui/button";
-import { brand, foundations, organisation, volunteerUrl } from "@/lib/institutionalContent";
-import familyImg from "@/assets/hero-family.jpg";
-import educatorImg from "@/assets/hero-students-lawn.jpg";
-import communityImg from "@/assets/lagos-city/IMG_6082.jpg";
-import employerImg from "@/assets/lagos-city/IMG_5909.jpg";
-import partnerImg from "@/assets/lagos/lagos-8.jpeg";
+import { foundations, organisation, volunteerUrl } from "@/lib/institutionalContent";
 import accessFundImg from "@/assets/access-fund-announcement.jpeg";
-import abujaWalkImg from "@/assets/lagos/lagos-1.jpeg";
+import pathwayImg from "@/assets/school-outreach/s-2.jpg";
+import involvedImg from "@/assets/lagos-city/IMG_5909.jpg";
 import impactImg from "@/assets/lagos-city/IMG_5953.jpg";
 import founderImg from "@/assets/eyvonne-eleko-portrait.jpg";
 
 const audiences = [
-  { label: "I’m a parent or caregiver", line: "Guidance, resources and community for families.", path: "/what-we-do/family-support", image: familyImg, alt: "A parent and child sharing a laptop at home" },
-  { label: "I’m an educator or school", line: "Training and tools for inclusive classrooms.", path: "/what-we-do/inclusive-education", image: educatorImg, alt: "Students studying together on a lawn" },
-  { label: "I’m neurodivergent or disabled", line: "An adult community to connect, learn and share.", path: "/what-we-do/adult-community", image: communityImg, alt: "Walk participants holding a sign that reads Early Support Changes Lives" },
-  { label: "I represent an employer", line: "Support for building inclusive workplaces.", path: "/what-we-do/workplace-inclusion", image: employerImg, alt: "Participants in conversation at a Daughter of Ellen walk" },
-  { label: "I want to partner or fund", line: "Ways to partner with and fund DOE's work.", path: "/partner", image: partnerImg, alt: "Supporters holding signs that read Equal Access, Equal Opportunity" },
+  { label: "I’m a parent or caregiver", line: "Guidance, resources and community for families.", path: "/what-we-do/family-support" },
+  { label: "I’m an educator or school", line: "Training and tools for inclusive classrooms.", path: "/what-we-do/inclusive-education" },
+  { label: "I’m neurodivergent or disabled", line: "An adult community to connect, learn and share.", path: "/what-we-do/adult-community" },
+  { label: "I represent an employer", line: "Support for building inclusive workplaces.", path: "/what-we-do/workplace-inclusion" },
+  { label: "I want to partner or fund", line: "Ways to partner with and fund DOE's work.", path: "/partner" },
 ];
-
-const projects = [
-  { title: "DOE Access Fund", line: "Needs-based support for individuals and families facing access barriers.", path: "/projects/access-fund", image: accessFundImg, alt: "Daughter of Ellen Access Fund announcement", position: "object-top" },
-  { title: "Abuja Declaration and Walk for Neurodiversity", line: "Advocacy and policy work, starting on the streets of Abuja.", path: "/abuja-declaration", image: abujaWalkImg, alt: "Participants carrying the Walk for Neurodiversity and Disability Inclusion banner in Abuja", position: "object-center" },
-  { title: "Impact & Evidence", line: "Tracking outcomes and publishing what DOE learns.", path: "/impact", image: impactImg, alt: "Participants at the Walk for Neurodiversity and Disability Inclusion in Lagos", position: "object-center" },
-];
-
-const SectionTitle = ({ children }: { children: string }) => <h2 className="mb-8 max-w-3xl font-heading text-3xl font-semibold leading-tight md:mb-10 md:text-4xl">{children}</h2>;
 
 const Index = () => <main>
   <HeroSection />
-
-  <section className="section-compact bg-background">
-    <div className="mx-auto max-w-6xl">
-      <SectionTitle>Our Foundations</SectionTitle>
-      <div className="mb-10 max-w-3xl space-y-4 [&>p]:mb-0">
-        <p className="font-heading text-2xl leading-snug md:text-3xl">Inclusion should be designed in, not added later.</p>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{brand.thesis}</p>
-      </div>
-      <div className="grid gap-8 lg:grid-cols-3">
-        {foundations.map((item, i) => <article key={item.title} className="border-t-2 border-copper pt-6">
-          <span className="text-sm text-muted-foreground">0{i + 1}</span>
-          <h3 className="mb-4 mt-3 font-heading text-2xl font-semibold lg:min-h-[4.5rem]">{item.title}</h3>
-          <p className="leading-relaxed text-muted-foreground">{item.description}</p>
-        </article>)}
+  <section aria-label="2026 programme engagements" className="home-impact-strip bg-authority px-6 py-8 text-authority-foreground md:px-12">
+    <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4">
+        {[impactData.lead, ...impactData.stats.slice(0, 3)].map(stat => <StatBlock key={stat.id} value={formatImpactStat(stat)} label={stat.label} />)}
       </div>
     </div>
   </section>
-
-  <UpcomingEventSection compact />
-
-  <section className="section-compact bg-secondary">
-    <div className="mx-auto max-w-6xl">
-      <SectionTitle>Find Your Pathway</SectionTitle>
-      <ul className="grid gap-x-10 lg:grid-cols-2">
+  <section aria-labelledby="pathway-heading" className="section-compact bg-background">
+    <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <div className="flex flex-col gap-6">
+        <h2 id="pathway-heading" className="font-heading font-semibold">Find Your Pathway</h2>
+        <div className="shape-landscape overflow-hidden lg:flex-1"><img src={pathwayImg} alt="Daughter of Ellen school outreach session with students" loading="lazy" data-reveal-img className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto lg:max-h-[26rem]" /></div>
+      </div>
+      <ul className="border-b border-border">
         {audiences.map(item => <li key={item.path} className="border-t border-border">
-          <Link to={item.path} aria-label={`Explore ${item.label}`} className="group grid h-full grid-cols-[5rem_minmax(0,1fr)] items-start gap-5 py-6 sm:grid-cols-[7rem_minmax(0,1fr)]">
-            <span className="photo-zoom block rounded-md"><img src={item.image} alt="" loading="lazy" className="aspect-square w-full object-cover" /></span>
-            <span className="flex h-full flex-col items-start">
-              <span className="block font-heading text-xl font-semibold leading-snug">{item.label}</span>
-              <span className="mt-2 block text-lg leading-relaxed text-muted-foreground">{item.line}</span>
-              <span className="link-underline mt-4 text-base text-secondary-text">Explore</span>
-            </span>
+          <Link to={item.path} className="home-link group flex items-center justify-between gap-6 px-2 py-5 hover:bg-muted/60 hover:text-secondary-text focus-visible:text-secondary-text">
+            <span><span className="block font-heading text-xl font-semibold leading-snug md:text-2xl">{item.label}</span>
+              <span className="mt-1 block text-base leading-relaxed text-muted-foreground">{item.line}</span></span>
+            <span aria-hidden="true" className="home-link text-2xl text-accent group-hover:translate-x-1">→</span>
           </Link>
         </li>)}
       </ul>
     </div>
   </section>
-
-  <section className="section-compact bg-background">
+  <SpeakersSection />
+  <section aria-labelledby="foundations-heading" className="section-compact bg-authority text-authority-foreground">
+    <img src="/images/doe-mark-cream.png" alt="" aria-hidden="true" className="gloss-mark" />
+    <div className="relative z-10 mx-auto max-w-6xl">
+      <h2 id="foundations-heading" className="text-sm font-semibold uppercase text-authority-foreground">Our Foundations</h2>
+      <p className="mb-0 mt-4 max-w-3xl font-heading text-3xl font-bold leading-tight md:text-5xl">Inclusion should be designed in, not added later.</p>
+      <div className="mt-12 grid gap-10 lg:grid-cols-3">
+        {foundations.map((item, i) => <article key={item.title} className="border-t border-authority-foreground/25 pt-6"><span className="foundation-number">0{i + 1}</span><h3 className="mb-3 mt-4 font-heading font-bold">{item.title}</h3><p className="mb-0 text-authority-foreground">{item.description}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="projects-heading" className="section-compact bg-surface">
     <div className="mx-auto max-w-6xl">
-      <SectionTitle>Our Projects</SectionTitle>
-      <div className="grid gap-10 lg:grid-cols-3 lg:gap-8">
-        {projects.map(item => <Link key={item.path} to={item.path} aria-label={`Learn more about ${item.title}`} className="group flex h-full flex-col border-b border-border pb-6">
-          <span className="photo-zoom block rounded-md">
-            <img src={item.image} alt={item.alt} loading="lazy" className={`aspect-[4/3] w-full object-cover ${item.position}`} />
-          </span>
-          <span className="flex flex-1 flex-col items-start pt-6">
-            <span className="block font-heading text-2xl font-semibold leading-snug">{item.title}</span>
-            <span className="mb-6 mt-3 block text-lg leading-relaxed text-muted-foreground">{item.line}</span>
-            <span className="link-underline mt-auto text-base text-secondary-text">Learn more</span>
-          </span>
-        </Link>)}
-      </div>
-      <div className="mt-12"><ActionLink to="/projects" secondary>See all projects</ActionLink></div>
+      <h2 id="projects-heading" className="font-heading font-bold">Our Projects</h2>
+      <div className="mt-10 grid gap-8 md:grid-cols-2">
+        <Link to="/projects/access-fund" className="doe-card group flex flex-col overflow-hidden"><img src={accessFundImg} alt="Daughter of Ellen Access Fund announcement" loading="lazy" className="aspect-video w-full object-cover object-[center_20%]" data-reveal-img /><div className="flex flex-1 flex-col p-7"><h3 className="font-heading font-bold">DOE Access Fund</h3><p className="mt-3 flex-1 text-muted-foreground">Needs-based support for individuals and families facing access barriers.</p><span className="link-underline mt-5">Learn more about the Access Fund</span></div></Link>
+        <Link to="/impact" className="doe-card group flex flex-col overflow-hidden"><img src={impactImg} alt="Participants at the Walk for Neurodiversity and Disability Inclusion in Lagos" loading="lazy" className="aspect-video w-full object-cover" /><div className="flex flex-1 flex-col p-7"><h3 className="font-heading font-bold">Impact &amp; Evidence</h3><p className="mt-3 flex-1 text-muted-foreground">Tracking outcomes and publishing what DOE learns.</p><span className="link-underline mt-5">Explore our impact</span></div></Link>
+      </div><div className="mt-8"><ActionLink to="/projects" secondary>See All Projects</ActionLink></div>
     </div>
   </section>
-
-  <section className="section-compact bg-secondary">
-    <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[minmax(0,300px)_1fr] md:gap-12 lg:gap-16">
-      <img src={founderImg} alt="Eyvonne Eleko" loading="lazy" className="aspect-[3/4] w-full max-w-sm rounded-md object-cover object-top" />
-      <div className="[&>p]:mb-0">
-        <h2 className="font-heading text-3xl font-semibold leading-tight md:text-4xl">Meet Our Founder</h2>
-        <p className="mt-6 font-heading text-2xl">Eyvonne Eleko</p>
-        <p className="mt-1 text-sm font-semibold uppercase tracking-widest text-secondary-text">{organisation.founderTitle}</p>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{organisation.independent} {organisation.founderSummary}</p>
-        <div className="mt-8"><ActionLink to="/founder">Read her story</ActionLink></div>
-      </div>
+  <UpcomingEventSection compact />
+  <section aria-labelledby="founder-heading" className="section-compact bg-surface">
+    <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+      <img src={founderImg} alt="Eyvonne Eleko" loading="lazy" className="aspect-[4/5] w-full shape-portrait object-cover object-top" />
+      <div><h2 id="founder-heading" className="font-heading font-bold">Meet Our Founder</h2><blockquote className="mt-8 border-t-2 border-accent pt-6 font-heading text-2xl font-bold">Designed to Include.</blockquote><p className="mb-0 mt-6 font-heading text-xl font-semibold">Eyvonne Eleko</p><p className="mt-2 text-sm font-semibold uppercase text-secondary-text">{organisation.founderTitle}</p><p className="mt-5 text-muted-foreground">{organisation.independent} {organisation.founderSummary}</p><div className="mt-8"><ActionLink to="/founder">Read Her Story</ActionLink></div></div>
     </div>
   </section>
-
-  <section className="section-compact bg-card">
-    <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:gap-16">
-      <div>
-        <h2 className="mb-6 font-heading text-3xl font-semibold leading-tight md:text-4xl">Get Involved</h2>
-        <div className="flex flex-wrap gap-3">
-          <ActionLink to="/partner">Partner With Us</ActionLink>
-          <ActionLink to="/get-involved#fund-the-work" secondary>Fund the Work</ActionLink>
-          <ActionLink to={volunteerUrl} secondary>Volunteer</ActionLink>
-        </div>
+  <section className="section-compact bg-accent-tint">
+    <div className="mx-auto max-w-6xl">
+      <div className="mb-10 grid items-center gap-8 md:grid-cols-[1fr_320px]"><h2 className="font-heading font-bold">Get Involved</h2><img src={involvedImg} alt="Participants in conversation at a Daughter of Ellen walk" loading="lazy" data-reveal-img className="aspect-video w-full object-cover" /></div>
+      <div className="grid gap-5 md:grid-cols-3">
+        <Button asChild variant="outline" className="doe-card min-h-32 justify-between p-6 text-xl"><Link to="/partner">Partner With Us<ArrowRight aria-hidden="true" /></Link></Button>
+        <Button asChild variant="dark" className="min-h-32 justify-between p-6 text-xl"><Link to="/get-involved#fund-the-work">Fund the Work<ArrowRight aria-hidden="true" /></Link></Button>
+        <Button asChild variant="outline" className="doe-card min-h-32 justify-between p-6 text-xl"><a href={volunteerUrl} target="_blank" rel="noopener noreferrer">Volunteer<ArrowRight aria-hidden="true" /></a></Button>
       </div>
-      <div className="border-t border-border pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
-        <h2 className="mb-6 font-heading text-3xl font-semibold leading-tight md:text-4xl">Stay Connected.</h2>
-        <p className="text-base leading-relaxed text-muted-foreground">Get practical inclusion resources, DOE updates and upcoming training.</p>
-        <NewsletterForm className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row" />
-        <p className="mt-6 text-sm text-muted-foreground">Have a question? <Button asChild variant="link" className="h-auto p-0 align-baseline"><Link to="/contact">Contact Us</Link></Button></p>
-      </div>
+      <div className="mt-12 grid items-end gap-8 border-t border-primary/20 pt-10 lg:grid-cols-2"><div><h2 className="font-heading font-bold">Stay Connected.</h2><p className="mt-4 text-muted-foreground">Get practical inclusion resources, DOE updates and upcoming training.</p><p className="mt-4 text-sm text-muted-foreground">Have a question? <Button asChild variant="link" className="px-0 align-baseline"><Link to="/contact">Contact Us</Link></Button></p></div><NewsletterForm className="flex flex-col gap-3 sm:flex-row" /></div>
     </div>
   </section>
 </main>;

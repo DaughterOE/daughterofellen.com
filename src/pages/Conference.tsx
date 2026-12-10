@@ -80,7 +80,7 @@ const Conference = () => {
                   {[
                     ["Event Name", "Living It: Inclusion, Accessibility, Stigma and the Search for Support"],
                     ["Host Organization", "Daughter of Ellen, an independent organisation"],
-                    ["Webinar Chair", "Eyvonne Eleko, Founder [TO CONFIRM], Daughter of Ellen"],
+                    ["Webinar Chair", "Eyvonne Eleko, Founder, Daughter of Ellen"],
                     ["Format", "Inaugural online webinar"],
                     ["Date", "June 20th, 2026"],
                     ["Time", "3:00 PM WAT (West Africa Time)"],

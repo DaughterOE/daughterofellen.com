@@ -14,9 +14,8 @@ export const organisation = {
   missionAudience: "DOE works with children, adults, professionals and persons with disabilities.",
   communityAudience: "Our community welcomes parents, educators, professionals, advocates, neurodivergent adults and persons with disabilities.",
   founderName: "Eyvonne Eleko",
-  founderTitle: "Founder [TO CONFIRM]",
+  founderTitle: "Founder",
   founderSummary: "Eyvonne Eleko's work with DOE is focused on dignity, access, participation and systems change.",
-  communitySpelling: "Community name spelling: Tende vs Tend [TO CONFIRM]",
 };
 
 export const foundations = [

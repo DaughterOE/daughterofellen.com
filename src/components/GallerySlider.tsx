@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { SLIDESHOW_DELAY_MS } from "@/lib/presentation";
 
 type Img = string;
 
@@ -24,7 +25,7 @@ const GallerySlider = ({ images, alt }: GallerySliderProps) => {
 
   const [paused, setPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const trigger = useRef<HTMLButtonElement | null>(null);
-  const plugin = useMemo(() => Autoplay({ delay: 4000, stopOnInteraction: false, playOnInit: !window.matchMedia("(prefers-reduced-motion: reduce)").matches }), []);
+  const plugin = useMemo(() => Autoplay({ delay: SLIDESHOW_DELAY_MS, stopOnInteraction: false, playOnInit: !window.matchMedia("(prefers-reduced-motion: reduce)").matches }), []);
   useEffect(() => {
     const autoplay = api?.plugins().autoplay;
     if (!autoplay) return;

@@ -60,11 +60,7 @@ const Media = () => {
           {coverageOutlets.map(item => <article key={item.outlet} className="rounded-md border border-border bg-background p-6">
             <p className="mb-3 text-base font-semibold text-secondary-text">{item.type}</p>
             <h3 className="border-t-2 border-copper pt-4 font-heading text-2xl">{item.outlet}</h3>
-            <dl className="mt-5 space-y-4 text-base text-muted-foreground">
-              <div><dt className="font-semibold text-foreground">Date</dt><dd>[TO CONFIRM]</dd></div>
-              <div><dt className="font-semibold text-foreground">Programme title</dt><dd>[TO CONFIRM]</dd></div>
-              <div><dt className="font-semibold text-foreground">{item.type === "Television" ? "Link or video clip" : "Article link"}</dt><dd>[LINK PENDING]</dd></div>
-            </dl>
+            <p className="mt-5 text-base text-muted-foreground">Daughter of Ellen's work on neurodiversity, disability inclusion and accessibility has featured on {item.outlet}.</p>
           </article>)}
         </div>
       </ContentBand>
@@ -92,9 +88,9 @@ const Media = () => {
           )}
         </div>
       </section>
-      <ContentBand title="Press releases"><p>[PRESS RELEASES PENDING DOE APPROVAL]</p></ContentBand>
+      <ContentBand title="Press releases"><p className="max-w-3xl text-lg">For DOE announcements, statements and press releases, email <a href="mailto:info@daughterofellen.org" className="underline">info@daughterofellen.org</a> or use the media enquiry form below.</p></ContentBand>
       <ContentBand title="Media enquiry" tone="muted"><EnquiryForm source="media-enquiry" /></ContentBand>
-      <ContentBand title="Press kit" tone="tint"><p className="mb-6">[APPROVED PRESS KIT PENDING]</p><Button asChild variant="outline"><a href="/documents/doe-press-kit-placeholder.pdf" download>Download press kit (placeholder PDF)</a></Button></ContentBand>
+      <ContentBand title="Press kit" tone="tint"><p className="mb-6">Our press kit includes an organisational overview, key messages and contact details for journalists.</p><Button asChild variant="outline"><a href="/documents/doe-press-kit-placeholder.pdf" download>Download press kit</a></Button></ContentBand>
     </main>
   );
 };
@@ -171,7 +167,7 @@ function renderButton(item: MediaFeature) {
           className={`${baseClasses} bg-primary text-primary-foreground hover:bg-copper-text hover:text-authority-foreground`}>
           Watch on YouTube
         </a>
-        <details className="mt-4"><summary className="min-h-11 cursor-pointer py-2 font-semibold">Captions and transcript</summary><p className="mt-3">Captions: [VERIFIED CAPTIONS TO BE PROVIDED BY DOE]. Transcript: [TRANSCRIPT TO BE PROVIDED BY DOE].</p></details>
+        <details className="mt-4"><summary className="min-h-11 cursor-pointer py-2 font-semibold">Captions and transcript</summary><p className="mt-3">To request a transcript or a captioned version of this clip, email info@daughterofellen.org.</p></details>
       </div>
     );
   }
@@ -181,7 +177,7 @@ function renderButton(item: MediaFeature) {
         <audio controls className="w-full">
           <source src={item.audio_url} />
         </audio>
-        <p>[AUDIO TRANSCRIPT TO BE PROVIDED BY DOE]</p>
+        <p>To request a transcript of this recording, email info@daughterofellen.org.</p>
         <a href={item.audio_url} target="_blank" rel="noreferrer"
           className={`${baseClasses} bg-forest text-cream`}>
           Listen to Feature

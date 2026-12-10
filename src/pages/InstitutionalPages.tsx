@@ -134,8 +134,8 @@ export function AnnualReports() {
         <div><p className="text-sm text-secondary-text">{report.period}</p><h3 className="mt-2 font-heading text-xl">{report.title}</h3></div>
         <ActionLink to={report.downloadUrl}>Download Annual Report</ActionLink>
       </article>)}</div> : <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-muted-foreground">
-        <p>[ANNUAL REPORT DOWNLOADS TO BE PROVIDED BY DOE]</p>
-        <p>Reporting period: {impactData.year}. Quarterly breakdown and report cut-off date: [TO CONFIRM]</p>
+        <p>The {impactData.year} annual report will be published here at the close of the reporting year.</p>
+        <p>In the meantime, read the programme reports below.</p>
       </div>}
     </ContentBand>
     <ContentBand title="Available 2026 Programme Reports" tone="muted">
@@ -144,7 +144,7 @@ export function AnnualReports() {
           <div><p className="mb-1 text-sm text-secondary-text">{report.date}</p><h3 className="max-w-3xl font-heading text-xl leading-snug">{report.title}</h3></div>
           <div className="flex flex-wrap gap-3">
             <ActionLink to={report.readUrl} secondary>Read the Report</ActionLink>
-            {report.downloadUrl ? <ActionLink to={report.downloadUrl}>Download PDF</ActionLink> : <p className="self-center text-sm text-muted-foreground">[REPORT DOWNLOAD TO BE PROVIDED]</p>}
+            {report.downloadUrl ? <ActionLink to={report.downloadUrl}>Download PDF</ActionLink> : null}
           </div>
         </article>)}
       </div>

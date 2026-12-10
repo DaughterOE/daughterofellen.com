@@ -86,3 +86,31 @@
 - [x] TANAA now uses Deep Ocean hero, white text, Heritage Copper dividers and Prompt 1 buttons.
 - [ ] DOE to approve Deep Copper #8F5636 for small text (blocked on DOE).
 - [ ] DOE designer to update brand deck slides 4 and 5 (Midnight Blue/Teal/Lime) to the website palette (blocked on DOE).
+
+## Launch gate (10 Dec 2026)
+- [x] Coming Soon gate removed: the page, its host/path logic and its test are deleted, and the full website is public on every host.
+
+## December 10 whole-site visual refresh
+- [x] Apply shared cream/teal/marigold tokens, typography, buttons, cards, forms, page openings, gloss and mark.
+- [x] Refresh homepage layouts, speaker expansion, event highlights, header and compact newsletter footer without losing existing content or links.
+- [x] Verify 50 public routes at 375px, 768px and 1440px (150 checks, zero findings), keyboard controls, contrast and 87 existing/presentation tests. See visual-refresh-verification.md.
+- [x] DOE requested removal of the new impact strip instead of supplying counts.
+
+- [x] Remove the newly introduced homepage impact strip, per DOE’s answer; retain the existing Impact page.
+
+- [x] Restore the previous photo-and-linked-rows Find Your Pathway layout and make action buttons solid site-wide.
+
+## Selected security fixes (10 Dec 2026)
+- [x] Enable known-leaked password checking.
+- [x] Pin lookup paths on the four selected email queue helpers.
+- [x] Remove direct public contact/community insert policies while retaining validated public forms.
+- [x] Verify contact/community submissions saved, direct writes denied, 10 regression tests passed and selected findings absent on rescan; other findings untouched.
+
+## Impact presentation follow-up
+- [x] Remove new-tab wording, add gloss to all seven Impact number cards, and restore the approved seven-figure teal/marigold strip between the hero and Find Your Pathway.
+- [x] Verify the homepage strip and all seven glossy Impact cards at 375px, 783px and 1440px; no overflow, 11 impact tests passed.
+- [x] Simplify the homepage strip to four headline figures, remove its reporting note and gloss; retain inner Impact page cards.
+
+## Hero-only split refresh
+- [x] Solid cream/teal split, seam-crossing existing photos, shadow, faint DOE signature and hero-only accent/outline buttons.
+- [x] Verify 375px, 783px and 1440px layouts without overflow, unchanged links and functioning pause/play; two presentation tests passed.

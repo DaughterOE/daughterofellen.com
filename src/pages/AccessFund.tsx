@@ -1,4 +1,4 @@
-import { ActionLink, CalloutBand, ContentBand, TextCards, ImageTextRow, PageHeading } from "@/components/InstitutionalLayout";
+import { ActionLink, CalloutBand, ContentBand, TextCards, ImageTextRow, PageHeading, NumberedSteps } from "@/components/InstitutionalLayout";
 import AccessFundEnquiryForm from "@/components/AccessFundEnquiryForm";
 import { organisation } from "@/lib/institutionalContent";
 
@@ -22,7 +22,7 @@ const AccessFund = () => (
         <p>Yet for far too many neurodivergent individuals, persons with disabilities, and their families, these opportunities remain out of reach, not because the need doesn't exist, but because the financial barriers are too great.</p>
         <p>The Daughter of Ellen Access Fund was created to help bridge that gap.</p>
         <p>It is a community investment initiative dedicated to expanding access to essential services and support, ensuring that more individuals and families can receive the care and resources they need to thrive.</p>
-        <p className="border-l-2 border-secondary pl-4 text-base">For the current funding cycle, application status and selection details, contact DOE. Joining the WhatsApp community is not an application or a place on a waitlist.</p>
+        <p className="border-t-2 border-accent pt-4 text-base">For the current funding cycle, application status and selection details, contact DOE. Joining the WhatsApp community is not an application or a place on a waitlist.</p>
         <a href="mailto:info@daughterofellen.org?subject=Access%20Fund%20Inquiry" className="inline-block text-base text-primary underline">Contact DOE About the Access Fund</a>
       </ImageTextRow>
     </ContentBand>
@@ -77,7 +77,7 @@ const AccessFund = () => (
         <p>To ensure you receive timely updates, we encourage you to join the Daughter of Ellen WhatsApp Community.</p>
         <p>Community members receive information about:</p>
       </Prose>
-      <div className="my-8"><TextCards columns={4} items={cards([
+      <div className="my-8"><NumberedSteps items={cards([
         "Access Fund application periods", "Eligibility criteria", "Required documentation", "Available support opportunities",
         "Community resources", "Educational programmes", "Events and announcements",
       ])} /></div>

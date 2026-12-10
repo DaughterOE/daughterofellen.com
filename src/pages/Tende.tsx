@@ -37,7 +37,6 @@ const Tende = () => {
 
     <ContentBand>
       <ImageTextRow slot="tende.body1" title="Who This Space Is For">
-        <p>{organisation.communitySpelling}</p>
         <p>Tende. A name we created for a space we believed needed to exist. A word that sounds like what it means to us: to tend, to care, to do the quiet and necessary work of looking after something that matters.</p>
         <p className="font-heading text-xl italic text-foreground">That something is you.</p>
         <p>Tende by DOE is not a clinical service. It is a community. It is built for anyone navigating burnout, anxiety, depression, grief, or the particular exhaustion that comes from holding everything together for so long that you forgot what it felt like to put anything down.</p>
@@ -58,7 +57,7 @@ const Tende = () => {
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <ActionLink to="/join-tende">Join the Tende Community</ActionLink>
           <ActionLink to="/events/tende-sessions-01-mode" secondary>View Past Event Details</ActionLink>
-          <Link to="/contact" className="px-2 py-2.5 font-body text-sm font-semibold text-foreground underline-offset-4 hover:underline">Contact Us</Link>
+          <Link to="/contact" className="px-2 py-2.5 font-body text-sm font-semibold text-foreground transition-colors hover:text-secondary-text">Contact Us</Link>
         </div>
       </ImageTextRow>
     </ContentBand>

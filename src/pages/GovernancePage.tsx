@@ -1,7 +1,7 @@
 import { useLocation } from "react-router-dom";
-import { CalloutBand, ContentBand, ImageTextRow, PageHeading } from "@/components/InstitutionalLayout";
+import { CalloutBand, ContentBand, PageHeading } from "@/components/InstitutionalLayout";
 import EnquiryForm from "@/components/EnquiryForm";
-import { analyticsDisclosure, draftNotice, governancePages, hostingDisclosure } from "@/lib/governance";
+import { analyticsDisclosure, governancePages, hostingDisclosure } from "@/lib/governance";
 import NotFound from "@/pages/NotFound";
 
 export default function GovernancePage() {
@@ -10,11 +10,9 @@ export default function GovernancePage() {
   if (!page) return <NotFound />;
   const privacy = pathname === "/privacy" || pathname === "/cookies";
   return <main className="pt-24">
-    <PageHeading title={page.title} description={draftNotice} slot={page.hero} />
-    <ContentBand><ImageTextRow slot="about.body1" title="Draft for review"><p className="font-semibold">{draftNotice}</p><p>Approved wording, responsible contact and review date: [TO BE CONFIRMED BY DOE]</p></ImageTextRow></ContentBand>
-    {page.sections.map((title, index) => <ContentBand key={title} title={title} tone={index % 2 ? "tint" : "default"}><p className="text-lg text-muted-foreground">{draftNotice}</p></ContentBand>)}
-    {privacy && <ContentBand title="Current website services: factual review notes" tone="muted">
-      <p>{draftNotice}</p>
+    <PageHeading title={page.title} description={page.intro} slot={page.hero} />
+    {page.sections.map((section, index) => <ContentBand key={section.title} title={section.title} tone={index % 2 ? "tint" : "default"}><p className="max-w-3xl text-lg text-muted-foreground">{section.body}</p></ContentBand>)}
+    {privacy && <ContentBand title="Website services in detail" tone="muted">
       <h3 className="mb-4 mt-8 font-heading text-xl">Hosting and visitor analytics</h3>
       <p>{hostingDisclosure}</p>
       {analyticsDisclosure.map(text => <p key={text}>{text}</p>)}
@@ -24,11 +22,10 @@ export default function GovernancePage() {
       <p>Administrator sign-in stores authentication information in browser storage to keep the session active. The dark/light theme preference is also stored in your browser. These are not advertising or analytics cookies.</p>
       <h3 className="mb-4 mt-8 font-heading text-xl">External services</h3>
       <p>Google Fonts supplies the website fonts and receives requests from your browser. Existing video clips use YouTube's privacy-enhanced embed domain; playing a video connects to YouTube. External Google Docs, event-registration pages, the volunteer portal and WhatsApp receive data when you use their links or services. Their own privacy terms apply.</p>
-      <p>DOE's form-data retention periods, lawful bases, rights procedures and third-party arrangements: {draftNotice}</p>
     </ContentBand>}
-    <CalloutBand>{draftNotice}</CalloutBand>
+    <CalloutBand>Designed to Include.</CalloutBand>
     {page.form && <ContentBand title={page.form === "complaints-feedback" ? "Confidential submission" : "Report an access problem"} tone="muted">
-      {page.form === "complaints-feedback" ? <><p className="mb-6 max-w-3xl text-lg">Submissions are stored in DOE's protected inbox for authorised administrators. Complaint content is not included in email notifications. [CONFIDENTIAL HANDLING AND ESCALATION PROCESS PENDING GOVERNANCE REVIEW]</p></>
+      {page.form === "complaints-feedback" ? <><p className="mb-6 max-w-3xl text-lg">Submissions are stored in DOE's protected inbox for authorised administrators. Complaint content is not included in email notifications.</p></>
         : <p className="mb-6 max-w-3xl text-lg">Tell us the page you were using, the access problem and what would help. Device or assistive-technology details are optional.</p>}
       <EnquiryForm source={page.form} />
     </ContentBand>}

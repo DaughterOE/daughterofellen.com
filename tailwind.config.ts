@@ -14,11 +14,14 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['Inter', 'Arial', 'sans-serif'],
-        body: ['Source Sans 3', 'Arial', 'sans-serif'],
+        heading: ['var(--font-heading)'],
+        body: ['var(--font-body)'],
       },
       colors: {
         ocean: "hsl(var(--ocean))",
+        "primary-muted": "hsl(var(--primary-muted))",
+        "accent-tint": "hsl(var(--accent-tint))",
+        surface: "hsl(var(--white))",
         copper: "hsl(var(--copper))",
         "copper-text": "hsl(var(--copper-text))",
         mineral: "hsl(var(--mineral))",

@@ -8,6 +8,20 @@
       "when": 1793352008491,
       "tag": "0000_create_site_images",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796942058084,
+      "tag": "0001_restrict_conference_registrations",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796944818145,
+      "tag": "0002_secure_selected_email_helpers_and_form_inserts",
+      "breakpoints": true
     }
   ]
 }

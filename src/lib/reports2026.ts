@@ -267,13 +267,13 @@ export const inclusionExchangeReport: EventReport = {
       ]
     },
     {
-      "heading": "Amara Chisom Ezediniru: Workplace Inclusion",
+      "heading": "Dr. Amara Chidinma: Workplace Inclusion",
       "paragraphs": [
         "Addressed workplace belonging, equitable access and the importance of removing barriers to meaningful professional participation."
       ]
     },
     {
-      "heading": "Nwabueze Chilaka: Skills, Innovation and Income Generation",
+      "heading": "Nwabueze Stanley: Skills, Innovation and Income Generation",
       "paragraphs": [
         "Examined the role of skills development and innovation in expanding economic opportunities and supporting income generation."
       ]
@@ -285,7 +285,7 @@ export const inclusionExchangeReport: EventReport = {
       ]
     },
     {
-      "heading": "Eyvonne Eleko: Founder, Daughter of Ellen",
+      "heading": "Eyvonne Eleko: Leadership & Systems Strategist; Founder & Chair, DOE",
       "paragraphs": [
         "Contributed perspectives on lived experience, leadership, representation and the need for systems that recognise and include persons with disabilities.",
         "Together, these contributions reinforced the importance of approaching inclusion across interconnected systems rather than treating it as a single-sector responsibility."
