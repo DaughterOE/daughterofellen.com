@@ -23,11 +23,11 @@ export function SiteImg({ slot, className = "", eager = false, decorative = fals
 }
 
 /** Shared cream page opening; preserve each managed photograph and breadcrumb. */
-export function PageHeading({ title, description, parent, slot, crumb, eyebrow, action }: { title: string; description?: string; parent?: { label: string; path: string }; slot?: SiteImageSlot; crumb?: string; eyebrow?: string; action?: ReactNode }) {
+export function PageHeading({ title, description, parent, slot, crumb, eyebrow, action, showImage = true }: { title: string; description?: string; parent?: { label: string; path: string }; slot?: SiteImageSlot; crumb?: string; eyebrow?: string; action?: ReactNode; showImage?: boolean }) {
   const { pathname } = useLocation();
   const heroSlot = slot ?? getPageConfig(pathname)?.hero ?? "about.hero";
   return <header className="page-heading section-padding">
-    <div className={`${contentWidth} grid items-center gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]`}>
+    <div className={`${contentWidth} ${showImage ? "grid items-center gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : ""}`}>
     <div className="min-w-0">
       <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         <Link to="/" className="transition-colors hover:text-secondary-text">Home</Link><span aria-hidden="true">/</span>
@@ -40,7 +40,7 @@ export function PageHeading({ title, description, parent, slot, crumb, eyebrow, 
       {description && <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">{description}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>
-    <SiteImg slot={heroSlot} eager decorative className="page-heading-image" />
+    {showImage && <SiteImg slot={heroSlot} eager decorative className="page-heading-image" />}
     </div>
   </header>;
 }
