@@ -25,3 +25,4 @@
 - Send public legacy form submissions through validated server endpoints with a non-focusable honeypot, because browser checks and direct table inserts cannot stop automated or malformed submissions.
 - Keep route titles, descriptions and canonical/social metadata in one registry rendered through Helmet, because each public URL needs consistent search metadata on the client-rendered app.
 - TANAA uses the institutional palette with no page colour overrides and keeps its legacy URL as a redirect, because the corrected brief removed the teal/lime campaign scheme.
+- Gate the public site behind the Coming Soon page with COMING_SOON_ENABLED in src/lib/comingSoon.ts; previews and admin/auth paths stay open, because the owner edits content before launch.

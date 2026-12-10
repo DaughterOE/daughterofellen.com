@@ -43,6 +43,10 @@ import PendingPage from "@/pages/PendingPage";
 import GovernancePage from "@/pages/GovernancePage";
 import { governancePages } from "@/lib/governance";
 import { pendingPages } from "@/lib/pendingPages";
+import ComingSoon from "@/pages/ComingSoon";
+import { shouldShowComingSoon } from "@/lib/comingSoon";
+
+const showComingSoon = typeof window !== "undefined" && shouldShowComingSoon(window.location.hostname, window.location.pathname);
 
 const queryClient = new QueryClient();
 
@@ -51,6 +55,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      {showComingSoon ? <ComingSoon /> : (
       <BrowserRouter>
         <ScrollToTop />
         <RouteMetadata />
@@ -111,6 +116,7 @@ const App = () => (
         </div>
         <Footer />
       </BrowserRouter>
+      )}
     </TooltipProvider>
   </QueryClientProvider>
 );
