@@ -18,8 +18,6 @@ const SLIDES = [
   { key: "lawn", label: "Study group photo", src: lawnImage, alt: "Students sitting in a circle on a lawn, studying together around a laptop" },
 ];
 
-const control = "inline-flex h-11 min-w-11 items-center justify-center rounded-md border border-authority-foreground/70 px-3 text-sm font-semibold text-authority-foreground transition-colors duration-200 hover:bg-authority-foreground hover:text-authority";
-
 const HeroSection = () => {
   const video = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(reduced);
@@ -44,8 +42,6 @@ const HeroSection = () => {
     return () => pref.removeEventListener("change", onChange);
   }, []);
 
-  const go = (i: number) => { setPaused(true); setSelected((i + count) % count); };
-
   return <section aria-roledescription="carousel" aria-label="Daughter of Ellen introduction" className="relative isolate overflow-hidden bg-authority text-authority-foreground">
     <div className="absolute inset-0 -z-20">
       {SLIDES.map((slide, i) => <div key={slide.key} aria-hidden={selected !== i} className={cn("absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none", selected === i ? "opacity-100" : "opacity-0")}>
@@ -65,12 +61,6 @@ const HeroSection = () => {
           <Button asChild variant="outline" size="lg" className="border-authority-foreground bg-transparent text-authority-foreground hover:bg-authority-foreground hover:text-authority"><Link to="/learn">Learn &amp; Train</Link></Button>
           <Button asChild variant="outline" size="lg" className="border-authority-foreground bg-transparent text-authority-foreground hover:bg-authority-foreground hover:text-authority"><Link to="/partner">Partner With Us</Link></Button>
         </div>
-      </div>
-      <div role="group" aria-label="Slideshow controls" className="mt-4 flex w-fit flex-wrap items-center gap-2 bg-authority/80 p-2">
-        <Button variant="outline" type="button" className={control} onClick={() => go(selected - 1)} aria-label="Previous slide">Previous</Button>
-        <p className="m-0 flex h-11 min-w-20 items-center justify-center px-2 text-sm font-semibold" aria-live="polite"><span className="sr-only">Slide </span>{selected + 1} / {count}<span className="sr-only">: {SLIDES[selected].label}</span></p>
-        <Button variant="outline" type="button" className={control} onClick={() => go(selected + 1)} aria-label="Next slide">Next</Button>
-        <Button variant="outline" type="button" className={control} onClick={() => setPaused(!paused)} aria-label={paused ? "Play slideshow" : "Pause slideshow"}>{paused ? "Play" : "Pause"}</Button>
       </div>
     </div>
   </section>;
