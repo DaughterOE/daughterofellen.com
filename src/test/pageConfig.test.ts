@@ -44,4 +44,19 @@ describe("inner page template config", () => {
   it("event detail pages fall back to the events template", () => {
     expect(getPageConfig("/events/living-it-webinar")?.hero).toBe("events.hero");
   });
+
+  it("events with their own pictures open with a picture from that event", () => {
+    const own: [string, string][] = [
+      ["/events/jikwoyi-community-outreach", "events.jikwoyi"],
+      ["/events/school-outreach-november-2026", "events.school-outreach"],
+      ["/events/the-inclusion-exchange", "events.inclusion-exchange"],
+      ["/events/lagos-awareness-walk", "events.lagos-walk"],
+      ["/events/tende-sessions-01-mode", "events.tende"],
+      ["/events/creating-inclusive-classrooms", "events.classrooms"],
+    ];
+    for (const [path, slot] of own) {
+      expect(getPageConfig(path)?.hero).toBe(slot);
+      expect(siteImages[slot]).toBeDefined();
+    }
+  });
 });

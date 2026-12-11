@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Instagram, Youtube, MessageCircle } from "lucide-react";
+import { Instagram, Facebook, Youtube, MessageCircle } from "lucide-react";
 import { brand, communityUrl, footerLinks } from "@/lib/institutionalContent";
 import { Button } from "@/components/ui/button";
 import { NewsletterForm } from "@/components/home/NewsletterSection";
@@ -27,7 +27,7 @@ const Footer = () => {
           <nav aria-label={column.title} className="flex flex-wrap gap-x-6 py-2">{column.links.map(item => <Link key={item.path} to={item.path} className="text-authority-foreground hover:text-accent">{item.label}</Link>)}</nav>
         </details>)}
         <details className="footer-details"><summary>Contact</summary><div className="flex flex-wrap items-center gap-x-6 py-2"><a href="mailto:info@daughterofellen.org" className="break-all">info@daughterofellen.org</a><p className="text-sm">Abuja, Federal Capital Territory, Nigeria | Dallas, Texas</p></div></details>
-        <div className="ml-auto flex gap-2">{[{label: "Instagram", href: "https://www.instagram.com/_daughterofellen", Icon: Instagram}, {label: "YouTube", href: "https://www.youtube.com/channel/UCIh1_524EWN_IfS-M5yO0Vw", Icon: Youtube}, {label: "WhatsApp Community", href: communityUrl, Icon: MessageCircle}].map(social => <Button asChild variant="outline" size="icon" key={social.label}><a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Daughter of Ellen on ${social.label}`} title={social.label}><social.Icon aria-hidden="true" strokeWidth={2} /></a></Button>)}</div>
+        <div className="ml-auto flex gap-2">{[{label: "Instagram", href: "https://www.instagram.com/thedoeinitiative?bqrl=czB1aTZyemRzczdw", Icon: Instagram}, {label: "Facebook", href: "https://www.facebook.com/share/1WfLYas6T1/?mibextid=wwXIfr", Icon: Facebook}, {label: "YouTube", href: "https://www.youtube.com/channel/UCIh1_524EWN_IfS-M5yO0Vw", Icon: Youtube}, {label: "WhatsApp Community", href: communityUrl, Icon: MessageCircle}].map(social => <Button asChild variant="outline" size="icon" key={social.label}><a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Daughter of Ellen on ${social.label}`} title={social.label}><social.Icon aria-hidden="true" strokeWidth={2} /></a></Button>)}</div>
       </div>
       <div className="border-t border-authority-foreground/25 pt-4">
         <div className="flex flex-wrap items-start gap-x-6"><details className="footer-details"><summary>Policies and accessibility</summary><nav aria-label="Footer policies and contact" className="flex flex-wrap gap-x-5 text-sm">{footerLinks.filter(item => item.path !== "/contact").map(item => <Link key={item.path} to={item.path} className="text-authority-foreground hover:text-accent">{item.label}</Link>)}</nav></details><Link to="/contact" className="text-sm text-authority-foreground hover:text-accent">Contact</Link></div>

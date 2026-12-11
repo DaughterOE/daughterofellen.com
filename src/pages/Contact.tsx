@@ -75,7 +75,8 @@ const Contact = () => {
                     <div className="flex flex-wrap gap-2 sm:flex-nowrap sm:gap-4">
                       <span className="font-semibold text-foreground w-28 shrink-0">Social</span>
                       <div className="flex flex-wrap gap-3">
-                        <a href="https://www.instagram.com/_daughterofellen" target="_blank" rel="noreferrer" className="underline-sweep text-secondary-text transition-colors hover:text-foreground">Instagram</a>
+                        <a href="https://www.instagram.com/thedoeinitiative?bqrl=czB1aTZyemRzczdw" target="_blank" rel="noreferrer" className="underline-sweep text-secondary-text transition-colors hover:text-foreground">Instagram</a>
+                        <a href="https://www.facebook.com/share/1WfLYas6T1/?mibextid=wwXIfr" target="_blank" rel="noreferrer" className="underline-sweep text-secondary-text transition-colors hover:text-foreground">Facebook</a>
                         <a href="https://www.youtube.com/channel/UCIh1_524EWN_IfS-M5yO0Vw" target="_blank" rel="noreferrer" className="underline-sweep text-secondary-text transition-colors hover:text-foreground">YouTube</a>
                         <a href="https://chat.whatsapp.com/GsfURXWU8fK6EnWHG8x2CW" target="_blank" rel="noreferrer" className="underline-sweep text-secondary-text transition-colors hover:text-foreground">WhatsApp</a>
                       </div>

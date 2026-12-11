@@ -7,6 +7,7 @@ import SpeakersSection from "@/components/home/SpeakersSection";
 import UpcomingEventSection from "@/components/home/UpcomingEventSection";
 import { NewsletterForm } from "@/components/home/NewsletterSection";
 import { ActionLink } from "@/components/InstitutionalLayout";
+import { MissionVision } from "@/components/home/MissionVision";
 import { Button } from "@/components/ui/button";
 import { foundations, organisation, volunteerUrl } from "@/lib/institutionalContent";
 import accessFundImg from "@/assets/access-fund-announcement.jpeg";
@@ -49,7 +50,6 @@ const Index = () => <main>
       </ul>
     </div>
   </section>
-  <SpeakersSection />
   <section aria-labelledby="foundations-heading" className="section-compact bg-authority text-authority-foreground">
     <img src="/images/doe-mark-cream.png" alt="" aria-hidden="true" className="gloss-mark" />
     <div className="relative z-10 mx-auto max-w-6xl">
@@ -60,6 +60,7 @@ const Index = () => <main>
       </div>
     </div>
   </section>
+  <MissionVision />
   <section aria-labelledby="projects-heading" className="section-compact bg-surface">
     <div className="mx-auto max-w-6xl">
       <h2 id="projects-heading" className="font-heading font-bold">Our Projects</h2>
@@ -84,7 +85,12 @@ const Index = () => <main>
         <Button asChild variant="dark" className="min-h-32 justify-between p-6 text-xl"><Link to="/get-involved#fund-the-work">Fund the Work<ArrowRight aria-hidden="true" /></Link></Button>
         <Button asChild variant="outline" className="doe-card min-h-32 justify-between p-6 text-xl"><a href={volunteerUrl} target="_blank" rel="noopener noreferrer">Volunteer<ArrowRight aria-hidden="true" /></a></Button>
       </div>
-      <div className="mt-12 grid items-end gap-8 border-t border-primary/20 pt-10 lg:grid-cols-2"><div><h2 className="font-heading font-bold">Stay Connected.</h2><p className="mt-4 text-muted-foreground">Get practical inclusion resources, DOE updates and upcoming training.</p><p className="mt-4 text-sm text-muted-foreground">Have a question? <Button asChild variant="link" className="px-0 align-baseline"><Link to="/contact">Contact Us</Link></Button></p></div><NewsletterForm className="flex flex-col gap-3 sm:flex-row" /></div>
+    </div>
+  </section>
+  <SpeakersSection />
+  <section aria-labelledby="stay-connected-heading" className="section-compact bg-accent-tint">
+    <div className="mx-auto max-w-6xl">
+      <div className="grid items-end gap-8 lg:grid-cols-2"><div><h2 id="stay-connected-heading" className="font-heading font-bold">Stay Connected.</h2><p className="mt-4 text-muted-foreground">Get practical inclusion resources, DOE updates and upcoming training.</p><p className="mt-4 text-sm text-muted-foreground">Have a question? <Button asChild variant="link" className="px-0 align-baseline"><Link to="/contact">Contact Us</Link></Button></p></div><NewsletterForm className="flex flex-col gap-3 sm:flex-row" /></div>
     </div>
   </section>
 </main>;

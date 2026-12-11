@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { previewSpeakers, SLIDESHOW_DELAY_MS } from "@/lib/presentation";
+import { HERO_VIDEO_DURATION_MS, previewSpeakers, SLIDESHOW_DELAY_MS } from "@/lib/presentation";
 
 describe("refresh presentation controls", () => {
   it("previews the first six speakers, without discarding the remaining entries", () => {
@@ -9,5 +9,8 @@ describe("refresh presentation controls", () => {
   });
   it("allows seven seconds between automatic image changes", () => {
     expect(SLIDESHOW_DELAY_MS).toBe(7000);
+  });
+  it("keeps the hero film on screen for its full 11.31 second length", () => {
+    expect(HERO_VIDEO_DURATION_MS).toBeGreaterThanOrEqual(11400);
   });
 });

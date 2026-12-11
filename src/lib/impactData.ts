@@ -20,7 +20,7 @@ export const impactData: ImpactData = {
   year: 2026,
   headline: "Moving beyond awareness.",
   description: "Building more inclusive communities through education, advocacy, innovation and practical interventions.",
-  note: "Based on available 2026 reports. Engagements are not necessarily unique individuals.",
+  note: "Engagements are not necessarily unique individuals.",
   lead: { id: "engagements", value: 1296, minimum: true, label: "Reported programme engagements" },
   stats: [
     { id: "students-children", value: 600, minimum: true, label: "Students and children reached" },

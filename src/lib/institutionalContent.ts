@@ -11,6 +11,8 @@ export const brand = {
 export const organisation = {
   independent: "Daughter of Ellen is an independent organisation advancing neurodiversity, disability inclusion and accessibility.",
   staffing: "DOE runs with staff and volunteers.",
+  mission: "To advance neurodiversity, disability inclusion and accessibility through evidence-led programmes, practical support, education, innovation and advocacy, creating equitable opportunities and transforming the systems that shape people’s lives.",
+  vision: "A world designed for human diversity, where every person can live with dignity, access equitable opportunities and participate fully in society.",
   missionAudience: "DOE works with children, adults, professionals and persons with disabilities.",
   communityAudience: "Our community welcomes parents, educators, professionals, advocates, neurodivergent adults and persons with disabilities.",
   founderName: "Eyvonne Eleko",

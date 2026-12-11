@@ -21,7 +21,7 @@ export default {
         ocean: "hsl(var(--ocean))",
         "primary-muted": "hsl(var(--primary-muted))",
         "accent-tint": "hsl(var(--accent-tint))",
-        surface: "hsl(var(--white))",
+        surface: "hsl(var(--surface))",
         copper: "hsl(var(--copper))",
         "copper-text": "hsl(var(--copper-text))",
         mineral: "hsl(var(--mineral))",

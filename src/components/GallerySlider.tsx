@@ -1,16 +1,13 @@
-import { useState, useMemo, useRef, useEffect } from "react";
-import Autoplay from "embla-carousel-autoplay";
+import { useState, useRef } from "react";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-  type CarouselApi,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { SLIDESHOW_DELAY_MS } from "@/lib/presentation";
 
 type Img = string;
 
@@ -21,28 +18,12 @@ interface GallerySliderProps {
 
 const GallerySlider = ({ images, alt }: GallerySliderProps) => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [api, setApi] = useState<CarouselApi>();
 
-  const [paused, setPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const trigger = useRef<HTMLButtonElement | null>(null);
-  const plugin = useMemo(() => Autoplay({ delay: SLIDESHOW_DELAY_MS, stopOnInteraction: false, playOnInit: !window.matchMedia("(prefers-reduced-motion: reduce)").matches }), []);
-  useEffect(() => {
-    const autoplay = api?.plugins().autoplay;
-    if (!autoplay) return;
-    if (paused || lightboxIndex !== null) autoplay.stop(); else autoplay.play();
-  }, [paused, lightboxIndex, api]);
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => { if (preference.matches) setPaused(true); };
-    preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
-  }, []);
 
   return (
     <>
       <Carousel
-        setApi={setApi}
-        plugins={[plugin]}
         opts={{ align: "start", loop: true }}
         className="mt-10"
       >
@@ -67,10 +48,8 @@ const GallerySlider = ({ images, alt }: GallerySliderProps) => {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
+        {images.length > 1 && <><CarouselPrevious /><CarouselNext /></>}
       </Carousel>
-      <Button variant="outline" className="mt-4" onClick={() => setPaused(!paused)} aria-label={paused ? "Play gallery slideshow" : "Pause gallery slideshow"}>{paused ? "Play" : "Pause"}</Button>
 
       <DialogPrimitive.Root open={lightboxIndex !== null} onOpenChange={(open) => !open && setLightboxIndex(null)}>
         <DialogPrimitive.Portal>

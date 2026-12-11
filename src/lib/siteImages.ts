@@ -17,6 +17,10 @@ import lagosBanner from "@/assets/lagos-city/IMG_5982.jpg";
 import lagosSign from "@/assets/lagos-city/IMG_6082.jpg";
 import lagosSpeaker from "@/assets/lagos-city/IMG_6103.jpg";
 import lagosSpeaker2 from "@/assets/lagos-city/IMG_6105.jpg";
+import jikwoyiPhoto from "@/assets/jikwoyi-outreach/j-1.jpg";
+import schoolOutreachPhoto from "@/assets/school-outreach/s-1.jpg";
+import inclusionExchangePhoto from "@/assets/inclusion-exchange/ie-1.jpg";
+import tendeFlyer from "@/assets/events/tende-mode-flyer.jpg";
 import family from "@/assets/hero-family.jpg";
 import studentsLawn from "@/assets/hero-students-lawn.jpg";
 import studentsHighfive from "@/assets/hero-students-highfive.jpg";
@@ -90,6 +94,12 @@ export const siteImages = {
   "events.hero": img(lagosSpeaker2, "A speaker addressing walk participants in front of the Daughter of Ellen banner", "Events: banner"),
   "events.body1": img(lagosTalk, "Participants in conversation at a Daughter of Ellen walk", "Upcoming Events: body"),
   "events.body2": img(abuja4, "Daughter of Ellen volunteers at the Abuja walk", "Past Events: body"),
+  "events.jikwoyi": img(jikwoyiPhoto, "Community members gathered outside a building during the Jikwoyi Community Outreach in Abuja", "Jikwoyi Outreach: banner"),
+  "events.school-outreach": img(schoolOutreachPhoto, "Students seated in a school hall during the November 2026 school outreach", "School Outreach: banner"),
+  "events.inclusion-exchange": img(inclusionExchangePhoto, "A speaker addressing participants at The Inclusion Exchange, the Abuja Roundtable on Neurodiversity, Disability and Inclusive Action", "Inclusion Exchange: banner"),
+  "events.lagos-walk": img(lagosSpeaker2, "A Daughter of Ellen speaker addressing walk participants in front of the Walk for Lagos 2026 banner", "Lagos Awareness Walk: banner"),
+  "events.tende": img(tendeFlyer, "Flyer for Tende Sessions 01: MODE by Tende by DOE, 7 November, 10am to 2pm, The Garden, 8 Bayo Kuku Road, Ikoyi, Lagos", "Tende Sessions: banner", "object-top"),
+  "events.classrooms": img(classroomsFlyer, "Event flyer for Creating Inclusive Classrooms, a free teachers' training on 17 October, 2026 at 4:00 PM WAT, live on Zoom", "Creating Inclusive Classrooms: banner", "object-top"),
   "learn.hero": img(studentsLawn, "Students studying together on a lawn", "Learn & Train: banner"),
   "learn.body1": img(stockClassroom2, "A teacher guiding young children drawing around a classroom table", "Learn & Train: body 1"),
   "learn.body2": img(stockWorkplace, "Three colleagues reviewing work together on a laptop", "Learn & Train: body 2"),

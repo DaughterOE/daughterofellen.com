@@ -11,7 +11,7 @@ export function StatBlock({ value, label }: { value: string; label: string }) {
 
 export function PortraitCard({ image, alt, name, role, index = 0 }: { image?: string; alt: string; name: string; role: string; index?: number }) {
   return <div className="portrait-card min-w-0">
-    {image && <div className="shape-portrait overflow-hidden bg-muted"><img src={image} alt={alt} loading="lazy" data-reveal-img data-reveal-index={index} className="aspect-[4/5] w-full object-cover object-top" /></div>}
+    {image && <div className="shape-portrait overflow-hidden bg-muted"><img src={image} alt={alt} loading="lazy" className="aspect-[4/5] w-full object-cover object-top" /></div>}
     <p className="speaker-name mb-0 mt-4 font-heading font-semibold leading-snug">{name}</p>
     <p className="type-label mb-0 mt-2 text-muted-foreground">{role}</p>
   </div>;

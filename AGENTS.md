@@ -5,7 +5,7 @@
 - Treat newly introduced program/support/learning pages as informational inquiry pathways until operational data and backend workflows are approved, because page existence must not imply service availability or completed transactions.
 - Keep phase status, deferred CMS/integration work and launch verification in the root roadmap and user-facing audit report, because partial core delivery is not a launch certification.
 - Keep normal route scroll restoration instant and honor explicit section hashes, because involvement pathways link to distinct sections rather than the page top.
-- Retain the original hero video and a browser-compatible WebM derivative with pause and reduced-motion controls, because codec support and accessible motion must not remove existing media functionality.
+- The homepage hero plays the original full-bleed background film under the blue overlay, then the photos, with a Pause/Play control plus Previous/Next; other carousels stay manual with no pause, because the owner wants pause only on the hero.
 - Store static website images as real files in src/assets or public/images and reference them with Vite imports or public paths, because independent deployments must not depend on platform-specific image serving. Preserve backend-managed media storage integrations.
 - Build every inner page from the shared InstitutionalLayout template (PageHeading, alternating ContentBand tones, ImageTextRow, TextCards/NumberedSteps, Callout) and register its route in src/lib/pageConfig.ts, because the bottom CTA band and "You might also like" row render automatically from that config.
 - Reference inner page photos through named slots in src/lib/siteImages.ts (SiteImg/useSiteImage), because admins replace them from /admin/images via the site_images table without code changes.
@@ -26,5 +26,5 @@
 - Keep route titles, descriptions and canonical/social metadata in one registry rendered through Helmet, because each public URL needs consistent search metadata on the client-rendered app.
 - TANAA uses the institutional palette with no page colour overrides and keeps its legacy URL as a redirect, because the corrected brief removed the teal/lime campaign scheme.
 - Keep the public website open to visitors on every host, because the owner has finished the pre-launch editing phase that the Coming Soon gate was for.
-- Derive the homepage 2026 speaker grid from speakers in src/lib/events.ts (event order, deduplicated, portrait required) and keep the site in light theme only, because the homepage redesign removed the theme toggle and must not show unconfirmed speakers.
+- Derive the homepage 2026 speaker grid from speakers in src/lib/events.ts (event order, deduplicated, portrait required) because the homepage must not show unconfirmed speakers. The header theme toggle persists the choice in localStorage doe-theme; new colour tokens need .dark overrides.
 - Apply visual refreshes through semantic CSS tokens, shared Button/Card/InstitutionalLayout/VisualSystem components and legacy aliases; preserve gloss values and the bottom-right mark, because all routes must stay consistent without changing copy, URLs or form logic.
